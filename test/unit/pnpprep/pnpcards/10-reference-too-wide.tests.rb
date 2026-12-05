@@ -1,0 +1,9 @@
+# frozen_string_literal: true
+
+require_relative 'helpers'
+
+fixture 'Reference Too Wide' do
+  file '10-reference-too-wide.tex'
+  expect_compilation_failure
+  requires_log 'Package pnpcards Error: Reference does not fit horizontally'
+end

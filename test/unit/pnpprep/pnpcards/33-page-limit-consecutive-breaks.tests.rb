@@ -1,0 +1,10 @@
+# frozen_string_literal: true
+
+require_relative 'helpers'
+
+fixture "Page Limit Consecutive Breaks" do
+  file "33-page-limit-consecutive-breaks.tex"
+  expect_compilation_failure
+  requires_log "Package pnpcards Error: Card 1"
+  requires_log 'two-page limit'
+end
