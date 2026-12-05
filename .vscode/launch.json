@@ -13,6 +13,18 @@
             "args": ["rake", "test"],
             "cwd": "${workspaceFolder}",
             "askParameters": false
+        },
+        {
+            "type": "extensionHost",
+            "request": "launch",
+            "name": "Debug LatexTesting Test Explorer",
+            "args": [
+                "--extensionDevelopmentPath=${workspaceFolder}/gems/latextesting/vscode"
+            ],
+            "outFiles": [
+                "${workspaceFolder}/gems/latextesting/vscode/out/**/*.js"
+            ],
+            "preLaunchTask": "LatexTesting: Compile extension"
         }
     ]
 }

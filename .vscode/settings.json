@@ -1,0 +1,5 @@
+{
+  "latextesting.projectRoot": ".",
+  "latextesting.testRoot": "test",
+  "latextesting.outputDir": "out"
+}

@@ -69,6 +69,15 @@ PnP-Prep/
   project configuration.
 - The Dockerfile gives the `texlive` user write access to RubyGems' global
   home, allowing it to install gems and write to the global gem cache.
+- Node.js 22 is installed as a devcontainer feature for developing, testing,
+  and packaging the LatexTesting VS Code Test Explorer. Runtime test discovery
+  and execution use the Ruby bundle directly; the adapter does not invoke Rake.
+- The adapter source and local VSIX build are under
+  `gems/latextesting/vscode/`. PnP-Prep has workspace settings, tasks, and an
+  extension-development launch entry under `.vscode/`; setup details are in
+  `doc/latextesting-integration.md`.
+- The LatexTesting submodule has its own `.devcontainer/` definition for
+  standalone gem and adapter development outside PnP-Prep.
 - Konfiguration in `.devcontainer/`
 - KiroCrew wird beim Start automatisch via `start-kirocrew` gestartet
 - Die Host-Konfiguration von GitHub Copilot CLI (`~/.copilot`) wird nach `/home/texlive/.copilot` eingebunden, damit Copilot im Devcontainer die Host-Einstellungen laden und Änderungen persistent speichern kann.

@@ -66,6 +66,22 @@ not stop later tests in that fixture.
 The runner prints `PASS`, `PASSED`, `FAIL`, or `MANUAL TEST SKIPPED` per test.
 All root `rake test` tasks exit with status 1 if any selected test fails.
 
+## VS Code Test Explorer
+
+The LatexTesting Test Explorer is maintained in the LatexTesting repository at
+`gems/latextesting/vscode/` and is packaged as a local VSIX. It discovers
+definition files and presents files, fixtures, and tests in VS Code's Testing
+view. Test execution uses a JSON bridge and `bundle exec ruby` directly; it
+does not require Rake. Manual tests stay non-interactive and appear as skipped.
+
+The devcontainer installs Node.js 22 for local extension development and VSIX
+packaging. From `gems/latextesting/vscode/`, run `npm ci`, `npm test`, and
+`npm run package`, then install `latextesting.vsix` into the active VS Code
+environment. See the [LatexTesting Test Explorer guide](../gems/latextesting/doc/user/vscode-test-explorer.md)
+for exact prerequisites, installation steps, settings, and run workflows.
+The [adapter developer guide](../gems/latextesting/doc/developer/vscode-adapter.md)
+covers the JSON bridge and unit tests.
+
 ## TeX Live Docker and Devcontainer
 
 LatexTesting is designed to run in a TeX Live Docker container, including the
@@ -81,8 +97,9 @@ installs `ruby-dev`, `rake`, `bundler`, `build-essential`, and `libssl-dev` for
 Ruby and native gem dependencies. The root bundle includes LatexTesting's
 RSpec and HexaPDF dependencies; HexaPDF is needed by tests that inspect
 generated PDFs. Git is also needed to initialize the LatexTesting submodule.
-GitHub CLI and Ruby LSP are useful devcontainer/editor tools but are not
-required to execute the tests.
+Node.js 22 and npm are included for building/testing the VS Code adapter; they
+are not required at runtime by the installed extension. GitHub CLI and Ruby LSP
+are useful devcontainer/editor tools but are not required to execute the tests.
 
 For a Debian/Ubuntu-based custom image, install the Ruby headers, Bundler,
 Rake, build tools, OpenSSL development headers, `latexmk`, and the TeX Live

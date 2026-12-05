@@ -25,6 +25,15 @@ and log filenames. See
 [`doc/latextesting-integration.md`](../doc/latextesting-integration.md) for
 the TeX Live Docker/devcontainer prerequisites.
 
+The LatexTesting Test Explorer is maintained in
+`gems/latextesting/vscode/` and installed from a local VSIX. It discovers
+fixture definitions and runs the Ruby framework directly without Rake; manual
+tests display as skipped. Node.js 22 is included in the PnP-Prep devcontainer
+for extension development and packaging. Setup and prerequisites are documented
+in [`doc/latextesting-integration.md`](../doc/latextesting-integration.md) and
+the LatexTesting user/developer guides. LatexTesting also has a standalone
+devcontainer so its framework and adapter can be developed without PnP-Prep.
+
 LatexTesting's `run` defaults to short `.`/`F`/`S` output, enabled failure
 details and summary, and a `testresults.xml` JUnit report in the current
 working directory (`junit_report` overrides the path). Its other output modes

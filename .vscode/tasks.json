@@ -1,0 +1,36 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "LatexTesting: Compile extension",
+      "type": "shell",
+      "command": "npm",
+      "args": ["run", "compile"],
+      "options": {
+        "cwd": "${workspaceFolder}/gems/latextesting/vscode"
+      },
+      "problemMatcher": "$tsc"
+    },
+    {
+      "label": "LatexTesting: Test extension",
+      "type": "shell",
+      "command": "npm",
+      "args": ["test"],
+      "options": {
+        "cwd": "${workspaceFolder}/gems/latextesting/vscode"
+      },
+      "group": "test",
+      "problemMatcher": []
+    },
+    {
+      "label": "LatexTesting: Package VSIX",
+      "type": "shell",
+      "command": "npm",
+      "args": ["run", "package"],
+      "options": {
+        "cwd": "${workspaceFolder}/gems/latextesting/vscode"
+      },
+      "problemMatcher": []
+    }
+  ]
+}

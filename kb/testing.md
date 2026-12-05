@@ -49,6 +49,17 @@ disambiguated when normalization produces collisions.
 The VS Code **Debug Tests** configuration runs the same task through Bundler
 with `bundle exec rake test`.
 
+The LatexTesting Test Explorer is maintained in the LatexTesting repository at
+`gems/latextesting/vscode/` and can be installed from a locally built VSIX.
+It discovers files/fixtures/tests in the VS Code Testing view and runs the
+Ruby framework directly without Rake. Manual tests are non-interactive and
+shown as skipped. Build and install instructions and the complete dependency
+list are in
+[LatexTesting's VS Code guide](../gems/latextesting/doc/user/vscode-test-explorer.md);
+the bridge and developer workflow are documented in
+[the adapter guide](../gems/latextesting/doc/developer/vscode-adapter.md).
+The devcontainer includes Node.js 22 for building and packaging the extension.
+
 Test definitions and LaTeX fixtures are kept together under `test/`,
 separated into unit and integration test directories.
 
