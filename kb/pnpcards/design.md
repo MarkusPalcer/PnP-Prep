@@ -16,6 +16,11 @@
 | Vorderseite Body-Höhe | `\textheight - 15mm - 2mm` | `\pnpcards@frontbodyheight` |
 | Rückseite Body-Höhe | `\textheight` | `\pnpcards@backbodyheight` |
 
+Die Ruby-Tests leiten Seiten-, Titel-, Inhalts- und Referenz-Boundaries aus einer
+Seitengröße ab, statt A6-spezifische Boundary-Konstanten zu pflegen. Die
+Seitengröße wird als Hash mit `width` und `height` übergeben; die Ergebnisse
+verwenden kurze Namen ohne `expected`-Präfix.
+
 ## Seitenstruktur
 
 **Vorderseite (Seite 1 jeder Karte):**
@@ -46,9 +51,3 @@ Titel bleiben einzeilig und werden pro Karte proportional bis zur verfügbaren B
 
 Der Body des `card`-Environments wird beim Einlesen direkt in eine offene `\vbox` gesetzt und erst nach vollständigem Einlesen geteilt und ausgegeben. Text, Absätze, Formatierung, Listen, `tabular` und direkt eingebundene Grafiken sind automatisiert geprüft. Inline-`\verb` ist im Environment getestet; die Kurzform `\Card` tokenisiert ihr Inhaltsargument vorher und verspricht dafür kein rohes `\verb`. `fancyvrb`-gespeicherter Verbatim-Inhalt ist als Workaround geprüft. Floats, Fußnoten und Randnotizen erhalten keine Unterstützungsgarantie.
 
-## Spätere Erweiterungen (nicht jetzt)
-
-- GitHub-Ticket #9
-  - Automatische Imposition und Ausgabe druckfertiger A4-Seiten (2 verschiedene Druckmodi)
-  - Manuelle A5-Karten
-  - Automatisches Umschalten auf A5-Karten, wenn Text zu lang

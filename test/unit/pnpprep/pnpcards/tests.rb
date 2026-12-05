@@ -3,29 +3,6 @@
 require 'open3'
 require 'tmpdir'
 
-EXPECTED_PAGE_BORDER = 5.0 # Millimeters
-EXPECTED_AREA_MARGIN = 2.0 # Millimeters
-
-EXPECTED_PAGE_BOUNDARY = LatexTesting::Boundary.new(left: 0.0, top: 0.0, bottom: 105.0, right: 148.0).freeze
-EXPECTED_TITLE_BOUNDARY = LatexTesting::Boundary.new(
-  left: EXPECTED_PAGE_BORDER,
-  top: EXPECTED_PAGE_BORDER,
-  height: 15.0,
-  right: EXPECTED_PAGE_BOUNDARY.right - EXPECTED_PAGE_BORDER
-).freeze
-EXPECTED_FRONT_CONTENT_BOUNDARY = LatexTesting::Boundary.new(
-  left: EXPECTED_PAGE_BORDER,
-  top: EXPECTED_TITLE_BOUNDARY.bottom + EXPECTED_AREA_MARGIN,
-  right: EXPECTED_PAGE_BOUNDARY.right - EXPECTED_PAGE_BORDER,
-  bottom: EXPECTED_PAGE_BOUNDARY.bottom - EXPECTED_PAGE_BORDER
-).freeze
-EXPECTED_BACK_CONTENT_BOUNDARY = LatexTesting::Boundary.new(
-  left: EXPECTED_PAGE_BORDER,
-  top: EXPECTED_PAGE_BORDER,
-  right: EXPECTED_PAGE_BOUNDARY.right - EXPECTED_PAGE_BORDER,
-  bottom: EXPECTED_PAGE_BOUNDARY.bottom - EXPECTED_PAGE_BORDER
-).freeze
-
 LAYOUT_BOUNDARY_TOLERANCE = 0.01 # Millimeters
 LAYOUT_BOUNDARY_WITH_TOLERANCE = lambda do |boundary|
   LatexTesting::Boundary.new(
@@ -35,9 +12,58 @@ LAYOUT_BOUNDARY_WITH_TOLERANCE = lambda do |boundary|
     bottom: boundary.bottom + LAYOUT_BOUNDARY_TOLERANCE
   ).freeze
 end
-EXPECTED_TITLE_BOUNDARY_WITH_TOLERANCE = LAYOUT_BOUNDARY_WITH_TOLERANCE.call(EXPECTED_TITLE_BOUNDARY)
-EXPECTED_FRONT_CONTENT_BOUNDARY_WITH_TOLERANCE = LAYOUT_BOUNDARY_WITH_TOLERANCE.call(EXPECTED_FRONT_CONTENT_BOUNDARY)
-EXPECTED_BACK_CONTENT_BOUNDARY_WITH_TOLERANCE = LAYOUT_BOUNDARY_WITH_TOLERANCE.call(EXPECTED_BACK_CONTENT_BOUNDARY)
+
+A6_PAGE_SIZE = { width: 148.0, height: 105.0 }.freeze
+EXPECTED_PAGE_BORDER = 5.0 # Millimeters
+EXPECTED_AREA_MARGIN = 2.0 # Millimeters
+BOUNDARIES_FOR_PAGE_SIZE = lambda do |page_size|
+  page = LatexTesting::Boundary.new(
+    left: 0.0, top: 0.0, bottom: page_size.fetch(:height), right: page_size.fetch(:width)
+  ).freeze
+  title = LatexTesting::Boundary.new(
+    left: EXPECTED_PAGE_BORDER,
+    top: EXPECTED_PAGE_BORDER,
+    height: 15.0,
+    right: page.right - EXPECTED_PAGE_BORDER
+  ).freeze
+  front_content = LatexTesting::Boundary.new(
+    left: EXPECTED_PAGE_BORDER,
+    top: title.bottom + EXPECTED_AREA_MARGIN,
+    right: page.right - EXPECTED_PAGE_BORDER,
+    bottom: page.bottom - EXPECTED_PAGE_BORDER
+  ).freeze
+  back_content = LatexTesting::Boundary.new(
+    left: EXPECTED_PAGE_BORDER,
+    top: EXPECTED_PAGE_BORDER,
+    right: page.right - EXPECTED_PAGE_BORDER,
+    bottom: page.bottom - EXPECTED_PAGE_BORDER
+  ).freeze
+  reference_width = 15.0
+  title_with_reference = LatexTesting::Boundary.new(
+    left: EXPECTED_PAGE_BORDER,
+    top: EXPECTED_PAGE_BORDER,
+    width: page.width - (2 * EXPECTED_PAGE_BORDER) - EXPECTED_AREA_MARGIN - reference_width,
+    height: 15.0
+  ).freeze
+  reference = LatexTesting::Boundary.new(
+    left: title_with_reference.right + EXPECTED_AREA_MARGIN,
+    top: EXPECTED_PAGE_BORDER,
+    width: reference_width,
+    height: 15.0
+  ).freeze
+
+  {
+    page: page,
+    title: title,
+    front_content: front_content,
+    back_content: back_content,
+    title_with_tolerance: LAYOUT_BOUNDARY_WITH_TOLERANCE.call(title),
+    front_content_with_tolerance: LAYOUT_BOUNDARY_WITH_TOLERANCE.call(front_content),
+    back_content_with_tolerance: LAYOUT_BOUNDARY_WITH_TOLERANCE.call(back_content),
+    title_with_reference: title_with_reference,
+    reference: reference
+  }.freeze
+end
 
 HEADER_COLOR = [0.75, 0, 0].freeze
 CONTENT_COLOR = [0, 0, 0.75].freeze
@@ -90,9 +116,7 @@ RASTERIZED_PAGE_HAS_NONWHITE_PIXELS = lambda do |pdf_path, page_number, forbidde
     header_position += delimiter == 13 && image.getbyte(header_position + 1) == 10 ? 2 : 1
     expected_pixel_bytes = header_tokens[1].to_i * header_tokens[2].to_i * 3
     pixels = image.byteslice(header_position, expected_pixel_bytes)
-    unless pixels&.bytesize == expected_pixel_bytes
-      raise "Ghostscript produced an incomplete PPM raster for PDF page #{page_number}"
-    end
+    raise "Ghostscript produced an incomplete PPM raster for PDF page #{page_number}" unless pixels&.bytesize == expected_pixel_bytes
 
     if forbidden_title_width
       width = header_tokens[1].to_i
@@ -114,12 +138,6 @@ RASTERIZED_PAGE_HAS_NONWHITE_PIXELS = lambda do |pdf_path, page_number, forbidde
   end
 end
 
-EXPECTED_TITLE_WITH_REFERENCE_BOUNDARY = LatexTesting::Boundary.new(
-  left: EXPECTED_PAGE_BORDER,
-  top: EXPECTED_PAGE_BORDER,
-  width: 121.0,
-  height: 15.0
-).freeze
 PDF_TEST_TEXT_LINE = Struct.new(:text, :boundary)
 PDF_TEXT_IN_DRAW_ORDER = lambda do |page|
   processor = HexaPDF::Content::SmartTextExtractor::TextRunProcessor.new
@@ -169,6 +187,7 @@ PDF_TEXT_LINE_IN_AREA = lambda do |page, expected_text, left_mm:, right_mm:, top
       line << run
       text += run.string
       break unless expected_text.start_with?(text)
+
       if text == expected_text
         runs = line
         break
@@ -188,13 +207,6 @@ PDF_TEXT_LINE_IN_AREA = lambda do |page, expected_text, left_mm:, right_mm:, top
     )
   )
 end
-EXPECTED_REFERENCE_BOUNDARY = LatexTesting::Boundary.new(
-  left: EXPECTED_PAGE_BORDER + EXPECTED_TITLE_WITH_REFERENCE_BOUNDARY.width + EXPECTED_AREA_MARGIN,
-  top: EXPECTED_PAGE_BORDER,
-  width: 15.0,
-  height: 15.0
-).freeze
-
 fixture 'Page Splitting' do
   file '01-page-splitting.tex'
 
@@ -265,14 +277,15 @@ end
 
 fixture 'A6 Geometry' do
   file '02-a6-geometry.tex'
+  boundaries = BOUNDARIES_FOR_PAGE_SIZE.call(A6_PAGE_SIZE)
 
   test('The PDF has eight pages.') { expect(generated_pdf.pages.count).to eq(8) }
 
   test 'All pages are A6 landscape format (148 mm x 105 mm).' do
     generated_pdf.pages.each do |page|
-      expect(page.convert_unit(page.boundary.width, LatexTesting::TargetUnit::MILLIMETERS)).to be_within(LAYOUT_BOUNDARY_TOLERANCE).of(EXPECTED_PAGE_BOUNDARY.width)
+      expect(page.convert_unit(page.boundary.width, LatexTesting::TargetUnit::MILLIMETERS)).to be_within(LAYOUT_BOUNDARY_TOLERANCE).of(boundaries[:page].width)
       expect(page.convert_unit(page.boundary.height,
-                               LatexTesting::TargetUnit::MILLIMETERS)).to be_within(LAYOUT_BOUNDARY_TOLERANCE).of(EXPECTED_PAGE_BOUNDARY.height)
+                               LatexTesting::TargetUnit::MILLIMETERS)).to be_within(LAYOUT_BOUNDARY_TOLERANCE).of(boundaries[:page].height)
     end
   end
 
@@ -291,7 +304,7 @@ fixture 'A6 Geometry' do
 
     front_content_lines.each do |line|
       boundary = page.convert_unit(line.boundary, LatexTesting::TargetUnit::MILLIMETERS)
-      matcher = be_within(EXPECTED_FRONT_CONTENT_BOUNDARY_WITH_TOLERANCE)
+      matcher = be_within(boundaries[:front_content_with_tolerance])
       expect(boundary).to matcher, -> { "#{line.text}: #{matcher.failure_message}" }
     end
   end
@@ -314,7 +327,7 @@ fixture 'A6 Geometry' do
 
     continuation_lines.each do |line|
       boundary = page.convert_unit(line.boundary, LatexTesting::TargetUnit::MILLIMETERS)
-      matcher = be_within(EXPECTED_BACK_CONTENT_BOUNDARY_WITH_TOLERANCE)
+      matcher = be_within(boundaries[:back_content_with_tolerance])
       expect(boundary).to matcher, -> { "#{line.text}: #{matcher.failure_message}" }
     end
   end
@@ -325,7 +338,7 @@ fixture 'A6 Geometry' do
     expect(first_content_line).not_to be_nil, 'page 1: first content line is missing'
 
     line_boundary = page.convert_unit(first_content_line.boundary, LatexTesting::TargetUnit::MILLIMETERS)
-    offset = line_boundary.top - EXPECTED_FRONT_CONTENT_BOUNDARY.top
+    offset = line_boundary.top - boundaries[:front_content].top
     expect(offset).to be_between(0, 1).inclusive, "page 1: first content line offset is #{offset} mm"
   end
 
@@ -337,7 +350,7 @@ fixture 'A6 Geometry' do
       next unless first_content_line
 
       line_boundary = page.convert_unit(first_content_line.boundary, LatexTesting::TargetUnit::MILLIMETERS)
-      offset = line_boundary.top - EXPECTED_BACK_CONTENT_BOUNDARY.top
+      offset = line_boundary.top - boundaries[:back_content].top
       expect(offset).to be_between(0, 1).inclusive, "page #{page_index + 1}: first content line offset is #{offset} mm"
     end
   end
@@ -350,13 +363,13 @@ fixture 'A6 Geometry' do
   test 'Header is 5 mm from the top of page 1.' do
     page = generated_pdf.pages[4]
     expect(page.convert_unit(page.boundary.top - page.frames.single { |candidate| candidate.color == HEADER_COLOR }.top,
-                             LatexTesting::TargetUnit::MILLIMETERS)).to be_within(LAYOUT_BOUNDARY_TOLERANCE).of(EXPECTED_TITLE_BOUNDARY.top)
+                             LatexTesting::TargetUnit::MILLIMETERS)).to be_within(LAYOUT_BOUNDARY_TOLERANCE).of(boundaries[:title].top)
   end
 
   test 'Header is 5 mm from the left of page 1.' do
     page = generated_pdf.pages[4]
     expect(page.convert_unit(page.frames.single { |candidate| candidate.color == HEADER_COLOR }.left - page.boundary.left,
-                             LatexTesting::TargetUnit::MILLIMETERS)).to be_within(LAYOUT_BOUNDARY_TOLERANCE).of(EXPECTED_TITLE_BOUNDARY.left)
+                             LatexTesting::TargetUnit::MILLIMETERS)).to be_within(LAYOUT_BOUNDARY_TOLERANCE).of(boundaries[:title].left)
   end
 
   test 'Header is 5 mm from the right of page 1.' do
@@ -368,7 +381,7 @@ fixture 'A6 Geometry' do
   test 'Header is 15 mm tall.' do
     page = generated_pdf.pages[4]
     expect(page.convert_unit(page.frames.single { |candidate| candidate.color == HEADER_COLOR }.height,
-                             LatexTesting::TargetUnit::MILLIMETERS)).to be_within(LAYOUT_BOUNDARY_TOLERANCE).of(EXPECTED_TITLE_BOUNDARY.height)
+                             LatexTesting::TargetUnit::MILLIMETERS)).to be_within(LAYOUT_BOUNDARY_TOLERANCE).of(boundaries[:title].height)
   end
 
   test 'There is a 2 mm gap between the header and front content.' do
@@ -422,14 +435,14 @@ fixture 'A6 Geometry' do
   end
 
   test 'Layout boundaries allow the tolerance on every edge.' do
-    boundaries = [
-      [EXPECTED_TITLE_BOUNDARY, EXPECTED_TITLE_BOUNDARY_WITH_TOLERANCE],
-      [EXPECTED_FRONT_CONTENT_BOUNDARY, EXPECTED_FRONT_CONTENT_BOUNDARY_WITH_TOLERANCE],
-      [EXPECTED_BACK_CONTENT_BOUNDARY, EXPECTED_BACK_CONTENT_BOUNDARY_WITH_TOLERANCE]
+    boundary_pairs = [
+      [boundaries[:title], boundaries[:title_with_tolerance]],
+      [boundaries[:front_content], boundaries[:front_content_with_tolerance]],
+      [boundaries[:back_content], boundaries[:back_content_with_tolerance]]
     ]
     edge_directions = { left: -1, top: -1, right: 1, bottom: 1 }
 
-    boundaries.each do |expected, tolerated|
+    boundary_pairs.each do |expected, tolerated|
       edge_directions.each do |edge, direction|
         at_tolerance = LatexTesting::Boundary.new(
           **expected.to_h.merge(edge => expected[edge] + direction * LAYOUT_BOUNDARY_TOLERANCE)
@@ -453,7 +466,7 @@ fixture 'A6 Geometry' do
         next unless title_lines.one?
 
         boundary = page.convert_unit(title_lines.first.boundary, LatexTesting::TargetUnit::MILLIMETERS)
-        expect(boundary).to be_within(EXPECTED_TITLE_BOUNDARY_WITH_TOLERANCE), "page #{page_index + 1}"
+        expect(boundary).to be_within(boundaries[:title_with_tolerance]), "page #{page_index + 1}"
       end
     end
   end
@@ -467,7 +480,7 @@ fixture 'A6 Geometry' do
         next unless marker_lines.one?
 
         boundary = page.convert_unit(marker_lines.first.boundary, LatexTesting::TargetUnit::MILLIMETERS)
-        expect(boundary).to be_within(EXPECTED_FRONT_CONTENT_BOUNDARY_WITH_TOLERANCE), "page #{page_index + 1}"
+        expect(boundary).to be_within(boundaries[:front_content_with_tolerance]), "page #{page_index + 1}"
       end
     end
   end
@@ -481,7 +494,7 @@ fixture 'A6 Geometry' do
         next unless marker_lines.one?
 
         boundary = page.convert_unit(marker_lines.first.boundary, LatexTesting::TargetUnit::MILLIMETERS)
-        expect(boundary).to be_within(EXPECTED_BACK_CONTENT_BOUNDARY_WITH_TOLERANCE), "page #{page_index + 1}"
+        expect(boundary).to be_within(boundaries[:back_content_with_tolerance]), "page #{page_index + 1}"
       end
     end
   end
@@ -495,7 +508,7 @@ fixture 'A6 Geometry' do
         next unless first_content_line
 
         line_boundary = page.convert_unit(first_content_line.boundary, LatexTesting::TargetUnit::MILLIMETERS)
-        offset = line_boundary.top - EXPECTED_FRONT_CONTENT_BOUNDARY.top
+        offset = line_boundary.top - boundaries[:front_content].top
         expect(offset).to be_between(0, 1).inclusive, "page #{page_index + 1}: first front line offset is #{offset} mm"
       end
     end
@@ -510,7 +523,7 @@ fixture 'A6 Geometry' do
         next unless first_content_line
 
         line_boundary = page.convert_unit(first_content_line.boundary, LatexTesting::TargetUnit::MILLIMETERS)
-        offset = line_boundary.top - EXPECTED_BACK_CONTENT_BOUNDARY.top
+        offset = line_boundary.top - boundaries[:back_content].top
         expect(offset).to be_between(0, 1).inclusive, "page #{page_index + 1}: first back line offset is #{offset} mm"
       end
     end
@@ -591,6 +604,7 @@ end
 
 fixture 'Supported Card Contents' do
   file '24-supported-card-contents.tex'
+  boundaries = BOUNDARIES_FOR_PAGE_SIZE.call(A6_PAGE_SIZE)
 
   test 'Both APIs preserve text, paragraphs, formatting, lists, and tables in card order.' do
     expect(generated_pdf.pages.count).to eq(8)
@@ -622,7 +636,7 @@ fixture 'Supported Card Contents' do
 
       lines.each do |line|
         boundary = front.convert_unit(line.boundary, LatexTesting::TargetUnit::MILLIMETERS)
-        expect(boundary).to be_within(EXPECTED_FRONT_CONTENT_BOUNDARY_WITH_TOLERANCE)
+        expect(boundary).to be_within(boundaries[:front_content_with_tolerance])
       end
     end
 
@@ -643,9 +657,9 @@ fixture 'Supported Card Contents' do
   test 'All pages from both APIs retain A6 landscape dimensions.' do
     generated_pdf.pages.each do |page|
       expect(page.convert_unit(page.boundary.width, LatexTesting::TargetUnit::MILLIMETERS))
-        .to be_within(LAYOUT_BOUNDARY_TOLERANCE).of(EXPECTED_PAGE_BOUNDARY.width)
+        .to be_within(LAYOUT_BOUNDARY_TOLERANCE).of(boundaries[:page].width)
       expect(page.convert_unit(page.boundary.height, LatexTesting::TargetUnit::MILLIMETERS))
-        .to be_within(LAYOUT_BOUNDARY_TOLERANCE).of(EXPECTED_PAGE_BOUNDARY.height)
+        .to be_within(LAYOUT_BOUNDARY_TOLERANCE).of(boundaries[:page].height)
     end
   end
 
@@ -780,6 +794,7 @@ end
 
 fixture 'Reference Rendering' do
   file '08-reference-rendering.tex'
+  boundaries = BOUNDARIES_FOR_PAGE_SIZE.call(A6_PAGE_SIZE)
 
   test 'Normal and debug reference cards keep their page count and front/back order.' do
     expect(generated_pdf.pages.count).to eq(24)
@@ -795,7 +810,7 @@ fixture 'Reference Rendering' do
     return if reference_line.nil?
 
     reference_boundary = page.convert_unit(reference_line.boundary, LatexTesting::TargetUnit::MILLIMETERS)
-    expect(reference_boundary).to be_within(LAYOUT_BOUNDARY_WITH_TOLERANCE.call(EXPECTED_REFERENCE_BOUNDARY))
+    expect(reference_boundary).to be_within(LAYOUT_BOUNDARY_WITH_TOLERANCE.call(boundaries[:reference]))
   end
 
   test 'An explicit two-line reference keeps both lines in order and within the reference area.' do
@@ -806,13 +821,13 @@ fixture 'Reference Rendering' do
     expect(reference_lines.map { |line| line.text.gsub(/\s+/, '') }).to eq(%w[WdZ.567 Wdz.567])
     return unless reference_lines.length == 2
 
-    boundaries = reference_lines.map do |line|
+    reference_boundaries = reference_lines.map do |line|
       page.convert_unit(line.boundary, LatexTesting::TargetUnit::MILLIMETERS)
     end
-    boundaries.each do |boundary|
-      expect(boundary).to be_within(LAYOUT_BOUNDARY_WITH_TOLERANCE.call(EXPECTED_REFERENCE_BOUNDARY))
+    reference_boundaries.each do |boundary|
+      expect(boundary).to be_within(LAYOUT_BOUNDARY_WITH_TOLERANCE.call(boundaries[:reference]))
     end
-    expect(boundaries[1].top).to be > boundaries[0].top
+    expect(reference_boundaries[1].top).to be > reference_boundaries[0].top
   end
 
   test 'A naturally wrapped reference remains complete on two lines.' do
@@ -868,7 +883,7 @@ fixture 'Reference Rendering' do
     %i[left top right bottom].each do |edge|
       expect(reference_boundary[edge]).to be_within(LAYOUT_BOUNDARY_TOLERANCE).of(no_reference_boundary[edge])
     end
-    expect(reference_boundary).to be_within(EXPECTED_FRONT_CONTENT_BOUNDARY_WITH_TOLERANCE)
+    expect(reference_boundary).to be_within(boundaries[:front_content_with_tolerance])
   end
 
   test 'Debug frames identify the reference area only when a reference exists.' do
@@ -897,8 +912,8 @@ fixture 'Reference Rendering' do
     title_boundary = frame_boundary.call(title_frame)
     reference_boundary = frame_boundary.call(reference_frame)
 
-    expect(title_boundary).to be_within(LAYOUT_BOUNDARY_WITH_TOLERANCE.call(EXPECTED_TITLE_WITH_REFERENCE_BOUNDARY))
-    expect(reference_boundary).to be_within(LAYOUT_BOUNDARY_WITH_TOLERANCE.call(EXPECTED_REFERENCE_BOUNDARY))
+    expect(title_boundary).to be_within(LAYOUT_BOUNDARY_WITH_TOLERANCE.call(boundaries[:title_with_reference]))
+    expect(reference_boundary).to be_within(LAYOUT_BOUNDARY_WITH_TOLERANCE.call(boundaries[:reference]))
     expect(reference_boundary.left - title_boundary.right).to be_within(LAYOUT_BOUNDARY_TOLERANCE).of(EXPECTED_AREA_MARGIN)
 
     full_page = generated_pdf.pages[14]
@@ -956,6 +971,7 @@ end
 
 fixture 'Reference Near Boundary' do
   file '14-reference-near-boundary.tex'
+  boundaries = BOUNDARIES_FOR_PAGE_SIZE.call(A6_PAGE_SIZE)
   test('Near-width one- and two-line references compile on their own fronts.') do
     expect(generated_pdf.pages.count).to eq(4)
   end
@@ -971,11 +987,11 @@ fixture 'Reference Near Boundary' do
 
       actual_lines.each do |line|
         boundary = page.convert_unit(line.boundary, LatexTesting::TargetUnit::MILLIMETERS)
-        expect(boundary.left).to be >= EXPECTED_REFERENCE_BOUNDARY.left - LAYOUT_BOUNDARY_TOLERANCE
-        expect(boundary.right).to be <= EXPECTED_REFERENCE_BOUNDARY.right + LAYOUT_BOUNDARY_TOLERANCE
-        expect(boundary.right).to be_within(1.5).of(EXPECTED_REFERENCE_BOUNDARY.right)
-        expect(boundary.top).to be >= EXPECTED_REFERENCE_BOUNDARY.top - LAYOUT_BOUNDARY_TOLERANCE
-        expect(boundary.bottom).to be <= EXPECTED_REFERENCE_BOUNDARY.bottom + LAYOUT_BOUNDARY_TOLERANCE
+        expect(boundary.left).to be >= boundaries[:reference].left - LAYOUT_BOUNDARY_TOLERANCE
+        expect(boundary.right).to be <= boundaries[:reference].right + LAYOUT_BOUNDARY_TOLERANCE
+        expect(boundary.right).to be_within(1.5).of(boundaries[:reference].right)
+        expect(boundary.top).to be >= boundaries[:reference].top - LAYOUT_BOUNDARY_TOLERANCE
+        expect(boundary.bottom).to be <= boundaries[:reference].bottom + LAYOUT_BOUNDARY_TOLERANCE
       end
     end
     [1, 3].each { |page_index| expect(generated_pdf.pages[page_index].text_lines).to be_empty }
@@ -984,6 +1000,7 @@ end
 
 fixture 'Reference Card Sequence' do
   file '15-reference-card-sequence.tex'
+  boundaries = BOUNDARIES_FOR_PAGE_SIZE.call(A6_PAGE_SIZE)
   test 'Each card has only its own reference and reference frame, never on the back.' do
     expect(generated_pdf.pages.count).to eq(18)
     expected = [nil, nil, nil, nil, 'Alpha', 'Bravo', 'MacroRef', nil, 'Charlie']
@@ -1001,9 +1018,9 @@ fixture 'Reference Card Sequence' do
   test 'All pages in the normal and debug reference sequence retain A6 landscape dimensions.' do
     generated_pdf.pages.each do |page|
       expect(page.convert_unit(page.boundary.width, LatexTesting::TargetUnit::MILLIMETERS))
-        .to be_within(LAYOUT_BOUNDARY_TOLERANCE).of(EXPECTED_PAGE_BOUNDARY.width)
+        .to be_within(LAYOUT_BOUNDARY_TOLERANCE).of(boundaries[:page].width)
       expect(page.convert_unit(page.boundary.height, LatexTesting::TargetUnit::MILLIMETERS))
-        .to be_within(LAYOUT_BOUNDARY_TOLERANCE).of(EXPECTED_PAGE_BOUNDARY.height)
+        .to be_within(LAYOUT_BOUNDARY_TOLERANCE).of(boundaries[:page].height)
     end
   end
 
@@ -1033,6 +1050,7 @@ end
 
 fixture 'Title Boundaries' do
   file '18-title-boundaries.tex'
+  boundaries = BOUNDARIES_FOR_PAGE_SIZE.call(A6_PAGE_SIZE)
 
   test 'Normal titles scale from one 10 pt bold line and are height-limited with or without a reference.' do
     expect(generated_pdf.pages.count).to eq(10)
@@ -1059,7 +1077,7 @@ fixture 'Title Boundaries' do
       width = index.zero? ? 138.0 : 121.0
       title = PDF_TEXT_LINE_IN_AREA.call(
         generated_pdf.pages[index], 'Title', left_mm: 5.0, right_mm: 5.0 + width,
-        top_mm: 5.0, bottom_mm: 30.0
+                                             top_mm: 5.0, bottom_mm: 30.0
       )
       expect(title).not_to be_nil
       expect(generated_pdf.pages[index + 1].text_lines).to be_empty
@@ -1076,19 +1094,19 @@ fixture 'Title Boundaries' do
       boundary = page.convert_unit(title_line.boundary, LatexTesting::TargetUnit::MILLIMETERS)
       if index == 6
         title_frame = page.frames.single { |frame| frame.color == HEADER_COLOR }
-        expect(boundary.left).to be_within(LAYOUT_BOUNDARY_TOLERANCE).of(EXPECTED_TITLE_WITH_REFERENCE_BOUNDARY.left)
+        expect(boundary.left).to be_within(LAYOUT_BOUNDARY_TOLERANCE).of(boundaries[:title_with_reference].left)
         expect(page.convert_unit(title_frame.left - page.boundary.left, LatexTesting::TargetUnit::MILLIMETERS))
-          .to be_within(LAYOUT_BOUNDARY_TOLERANCE).of(EXPECTED_TITLE_WITH_REFERENCE_BOUNDARY.left)
+          .to be_within(LAYOUT_BOUNDARY_TOLERANCE).of(boundaries[:title_with_reference].left)
         expect(page.convert_unit(title_frame.width, LatexTesting::TargetUnit::MILLIMETERS))
-          .to be_within(LAYOUT_BOUNDARY_TOLERANCE).of(EXPECTED_TITLE_WITH_REFERENCE_BOUNDARY.width)
+          .to be_within(LAYOUT_BOUNDARY_TOLERANCE).of(boundaries[:title_with_reference].width)
         expect(page.convert_unit(page.boundary.top - title_frame.top, LatexTesting::TargetUnit::MILLIMETERS))
-          .to be_within(LAYOUT_BOUNDARY_TOLERANCE).of(EXPECTED_TITLE_WITH_REFERENCE_BOUNDARY.top)
+          .to be_within(LAYOUT_BOUNDARY_TOLERANCE).of(boundaries[:title_with_reference].top)
         expect(page.convert_unit(title_frame.height, LatexTesting::TargetUnit::MILLIMETERS))
-          .to be_within(LAYOUT_BOUNDARY_TOLERANCE).of(EXPECTED_TITLE_WITH_REFERENCE_BOUNDARY.height)
+          .to be_within(LAYOUT_BOUNDARY_TOLERANCE).of(boundaries[:title_with_reference].height)
         expect(page.convert_unit(page.boundary.right - title_frame.right, LatexTesting::TargetUnit::MILLIMETERS))
-          .to be_within(LAYOUT_BOUNDARY_TOLERANCE).of(EXPECTED_PAGE_BOUNDARY.right - EXPECTED_TITLE_WITH_REFERENCE_BOUNDARY.right)
+          .to be_within(LAYOUT_BOUNDARY_TOLERANCE).of(boundaries[:page].right - boundaries[:title_with_reference].right)
       else
-        expect(boundary).to be_within(EXPECTED_TITLE_BOUNDARY_WITH_TOLERANCE)
+        expect(boundary).to be_within(boundaries[:title_with_tolerance])
       end
     end
   end
@@ -1096,6 +1114,7 @@ end
 
 fixture 'Title Width Fitting' do
   file '19-title-too-wide.tex'
+  boundaries = BOUNDARIES_FOR_PAGE_SIZE.call(A6_PAGE_SIZE)
 
   test 'A title 0.1 mm wider than its area is scaled to fit.' do
     expect(generated_pdf.pages.count).to eq(2)
@@ -1106,7 +1125,7 @@ fixture 'Title Width Fitting' do
     return if title.nil?
 
     boundary = generated_pdf.pages[0].convert_unit(title.boundary, LatexTesting::TargetUnit::MILLIMETERS)
-    expect(boundary).to be_within(TITLE_TEXT_BOUNDARY_WITH_TOLERANCE.call(EXPECTED_TITLE_BOUNDARY))
+    expect(boundary).to be_within(TITLE_TEXT_BOUNDARY_WITH_TOLERANCE.call(boundaries[:title]))
     expect(generated_pdf.pages[1].text_lines).to be_empty
   end
 end
@@ -1227,7 +1246,7 @@ fixture 'Title Exact 7 pt' do
       width = index.zero? ? 138.0 : 121.0
       title = PDF_TEXT_LINE_IN_AREA.call(
         generated_pdf.pages[page_index], 'EXACTSEVEN', left_mm: 5.0, right_mm: 5.0 + width,
-        top_mm: 5.0, bottom_mm: 21.0
+                                                       top_mm: 5.0, bottom_mm: 21.0
       )
       expect(title).not_to be_nil
       next if title.nil?
@@ -1358,6 +1377,7 @@ end
 
 fixture 'Title Scaling' do
   file '41-title-scaling.tex'
+  boundaries = BOUNDARIES_FOR_PAGE_SIZE.call(A6_PAGE_SIZE)
 
   test 'Short titles grow beyond 10 pt and remain height-limited with or without a reference.' do
     expect(generated_pdf.pages.count).to eq(8)
@@ -1426,7 +1446,7 @@ fixture 'Title Scaling' do
       next if title.nil?
 
       boundary = page.convert_unit(title.boundary, LatexTesting::TargetUnit::MILLIMETERS)
-      area = [0, 4].include?(page_index) ? EXPECTED_TITLE_BOUNDARY : EXPECTED_TITLE_WITH_REFERENCE_BOUNDARY
+      area = [0, 4].include?(page_index) ? boundaries[:title] : boundaries[:title_with_reference]
       expect(boundary.left).to be >= area.left - LAYOUT_BOUNDARY_TOLERANCE
       expect(boundary.right).to be <= area.right + LAYOUT_BOUNDARY_TOLERANCE
       expect(RASTERIZED_PAGE_HAS_NONWHITE_PIXELS.call(pdf_path, page_index + 1, forbidden_title_width: width)).to be(false)
@@ -1470,6 +1490,7 @@ end
 
 fixture 'Reference Page Splitting' do
   file '12-reference-page-splitting.tex'
+  boundaries = BOUNDARIES_FOR_PAGE_SIZE.call(A6_PAGE_SIZE)
 
   test 'References remain on their own fronts for explicit and natural breaks.' do
     expect(generated_pdf.pages.count).to eq(16)
@@ -1516,7 +1537,7 @@ fixture 'Reference Page Splitting' do
           )
           next unless line
 
-          area = index.zero? ? EXPECTED_FRONT_CONTENT_BOUNDARY_WITH_TOLERANCE : EXPECTED_BACK_CONTENT_BOUNDARY_WITH_TOLERANCE
+          area = index.zero? ? boundaries[:front_content_with_tolerance] : boundaries[:back_content_with_tolerance]
           expect(page.convert_unit(line.boundary, LatexTesting::TargetUnit::MILLIMETERS)).to be_within(area)
           line
         end
@@ -1556,16 +1577,17 @@ end
 
 fixture 'Page Limit Boundary' do
   file '26-page-limit-boundary.tex'
+  boundaries = BOUNDARIES_FOR_PAGE_SIZE.call(A6_PAGE_SIZE)
 
   test 'Exactly two pages contain all boundary markers in order.' do
     expect(generated_pdf.pages.count).to eq(2)
-    expect(generated_pdf.pages[0].text_lines.map(&:text)).to eq(['Boundary', 'FRONTTOP', 'FRONTBOTTOM'])
-    expect(generated_pdf.pages[1].text_lines.map(&:text)).to eq(['BACKTOP', 'BACKBOTTOM'])
+    expect(generated_pdf.pages[0].text_lines.map(&:text)).to eq(%w[Boundary FRONTTOP FRONTBOTTOM])
+    expect(generated_pdf.pages[1].text_lines.map(&:text)).to eq(%w[BACKTOP BACKBOTTOM])
   end
 
   test 'Each marker remains within its respective page area.' do
     generated_pdf.pages.each_with_index do |page, index|
-      area = index.zero? ? EXPECTED_FRONT_CONTENT_BOUNDARY_WITH_TOLERANCE : EXPECTED_BACK_CONTENT_BOUNDARY_WITH_TOLERANCE
+      area = index.zero? ? boundaries[:front_content_with_tolerance] : boundaries[:back_content_with_tolerance]
       page.text_lines.select { |line| line.text.start_with?('FRONT', 'BACK') }.each do |line|
         expect(page.convert_unit(line.boundary, LatexTesting::TargetUnit::MILLIMETERS)).to be_within(area)
       end
