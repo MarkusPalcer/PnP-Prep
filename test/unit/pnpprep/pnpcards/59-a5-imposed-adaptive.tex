@@ -1,0 +1,28 @@
+\documentclass[a5imposed]{pnpcards}
+
+\begin{document}
+\Card{Pending A6}{A6-FIRST-FRONT\newpage A6-FIRST-BACK}
+\begin{a5card}{Immediate A5}
+A5-IMMEDIATE-FRONT
+\newpage
+A5-IMMEDIATE-BACK
+\end{a5card}
+\typeout{A5-IMMEDIATE-PAGES:\thepage}
+\begin{a6card}{Completing A6}
+A6-SECOND-FRONT
+\newpage
+A6-SECOND-BACK
+\end{a6card}
+\typeout{A6-PAIR-PAGES:\thepage}
+\begin{card}{Adaptive A5 fallback}
+FALLBACK-FRONT
+\rule{0pt}{100mm}
+\newpage
+FALLBACK-BACK
+\rule{0pt}{100mm}
+\end{card}
+\begin{card}{Natural overflow fallback}
+NATURAL-FALLBACK
+\rule{0pt}{170mm}
+\end{card}
+\end{document}

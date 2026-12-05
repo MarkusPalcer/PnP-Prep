@@ -2,4 +2,9 @@
 \ProvidesPackage{pnpcards-layout-a6cards}[2026/12/05 A6 landscape layout]
 
 \RequirePackage[a6paper,landscape,margin=5mm,noheadfoot]{geometry}
-\newcommand{\pnpcards@SetupLayout}{}
+\newcommand{\pnpcards@SetupLayout}{%
+    \pnpcards@supportsAFivefalse
+    \pnpcards@supportsASixtrue
+    \RenewDocumentEnvironment{card}{+O{} m}%
+        {\pnpcards@CardStart{a6}{##1}{##2}}{\pnpcards@CardEnd}%
+}

@@ -61,10 +61,17 @@
 \newbox\pnpcards@referenceinspection
 \newbox\pnpcards@titlebox
 \newbox\pnpcards@minimumtitlebox
+\newbox\pnpcards@fitcontent
+\newbox\pnpcards@fitfront
+\newbox\pnpcards@fitback
 \newif\ifpnpcards@referencewide
 \newif\ifpnpcards@hasreference
 \newif\ifpnpcards@titleminimumwidthfailure
 \newif\ifpnpcards@titleminimumheightfailure
+\newif\ifpnpcards@adaptivecard
+\newif\ifpnpcards@cardfits
+\newif\ifpnpcards@supportsAFive
+\newif\ifpnpcards@supportsASix
 \def\pnpcards@reference{}
 
 \ExplSyntaxOn
@@ -389,6 +396,10 @@
 }
 
 \newcommand{\pnpcards@OutputCard}{%
+    \pnpcards@OutputSequentialCard
+}
+
+\newcommand{\pnpcards@OutputSequentialCard}{%
     \thispagestyle{empty}%
     \nointerlineskip
     \box\pnpcards@frontpage
@@ -397,79 +408,174 @@
     \newpage
 }
 
-% Public card environment.
-% Usage: \begin{card}[Referenz]{Titel} ... \end{card}
-%   #1 (optional) = short reference shown top-right on the front (e.g. "WdZ 102")
-%   #2            = card title
-% The body is typeset in an open box; rendering begins after it is fully read.
-% \newpage inside the body is treated as an explicit page break to the back side.
-\NewDocumentEnvironment{card}{+O{} m}{%
+\newcommand{\pnpcards@CardStart}[3]{%
     \begingroup
+        \pnpcards@adaptivecardfalse
+        \def\pnpcards@cardmode{#1}%
+        \def\pnpcards@aFiveMode{a5}%
+        \def\pnpcards@adaptiveMode{adaptive}%
+        \ifx\pnpcards@cardmode\pnpcards@aFiveMode
+            \ifpnpcards@supportsAFive
+                \pnpcards@cardheight=\textheight
+                \let\pnpcards@OutputCard\pnpcards@OutputSequentialCard
+            \else
+                \PackageError{pnpcards}{a5card is not available in this layout}%
+                    {Use a5card only with the a5cards or a5imposed layout.}%
+            \fi
+        \else\ifx\pnpcards@cardmode\pnpcards@aSixMode
+            \ifpnpcards@supportsASix
+            \else
+                \PackageError{pnpcards}{a6card is not available in this layout}%
+                    {Use a6card only with the a6cards or a5imposed layout.}%
+            \fi
+        \else\ifx\pnpcards@cardmode\pnpcards@adaptiveMode
+            \pnpcards@adaptivecardtrue
+        \fi\fi\fi
+        \pnpcards@UpdateCardMeasurements
         \global\advance\pnpcards@cardindex by 1
         \global\pnpcards@breakcount=0
-        \pnpcards@SetReference{#1}%
-        \def\pnpcards@cardtitle{#2}%
-        \edef\pnpcards@cardtitletext{\detokenize{#2}}%
+        \pnpcards@SetReference{#2}%
+        \def\pnpcards@cardtitle{#3}%
+        \edef\pnpcards@cardtitletext{\detokenize{#3}}%
         \setlength{\pnpcards@cardtextwidth}{\textwidth}%
         \setbox\pnpcards@cardcontent=\vbox\bgroup
             \hsize=\pnpcards@cardtextwidth
             \parindent=0pt
             \parskip=0pt
             \let\newpage\pnpcards@CardExplicitBreak
-}{%
-        \par
-        \egroup
-        \ifnum\pnpcards@breakcount>1
-            \pnpcards@PageLimitError
-        \fi
-        \setbox\pnpcards@frontcontent=\vsplit\pnpcards@cardcontent to \pnpcards@frontbodyheight
-        \pnpcards@CheckSplitHeight\pnpcards@frontcontent\pnpcards@frontbodyheight
-        \edef\pnpcards@actualbreak{\splitbotmark}%
-        \def\pnpcards@expectedbreak{EXPLICIT-CARD-BREAK}%
-        \newif\ifpnpcards@explicitbreak
-        \pnpcards@explicitbreakfalse
-        \ifx\pnpcards@actualbreak\pnpcards@expectedbreak
-            \pnpcards@explicitbreaktrue
-        \fi
-        \pnpcards@PrintFront{\pnpcards@cardtitle}{\pnpcards@frontcontent}%
-        \ifpnpcards@explicitbreak
-            % Explicit \newpage: back side holds the content after the break.
-            % The remainder box may be void if \newpage was the last thing.
-            \ifvoid\pnpcards@cardcontent
-                \setbox\pnpcards@backpage=\vbox to \pnpcards@cardheight{}%
-            \else
-                \setbox\pnpcards@backcontent=\vsplit\pnpcards@cardcontent to \pnpcards@backbodyheight
-                \pnpcards@CheckSplitHeight\pnpcards@backcontent\pnpcards@backbodyheight
-                \pnpcards@PrintBack{\pnpcards@backcontent}%
-                \ifvoid\pnpcards@cardcontent
-                \else
-                    \pnpcards@PageLimitError
-                \fi
-            \fi
+}
+
+\newcommand{\pnpcards@TestSplitHeight}[2]{%
+    \setbox\pnpcards@splitinspection=\vbox to #2{\unvcopy#1}%
+    \ifnum\badness>10000
+        \pnpcards@cardfitsfalse
+    \fi
+}
+
+% Test on a copy so an A5 fallback can render the original captured content.
+\newcommand{\pnpcards@TestCardFit}{%
+    \pnpcards@cardfitstrue
+    \ifnum\pnpcards@breakcount>1
+        \pnpcards@cardfitsfalse
+    \fi
+    \setbox\pnpcards@fitcontent=\copy\pnpcards@cardcontent
+    \setbox\pnpcards@fitfront=\vsplit\pnpcards@fitcontent to \pnpcards@frontbodyheight
+    \pnpcards@TestSplitHeight\pnpcards@fitfront\pnpcards@frontbodyheight
+    \edef\pnpcards@testbreak{\splitbotmark}%
+    \def\pnpcards@expectedbreak{EXPLICIT-CARD-BREAK}%
+    \ifx\pnpcards@testbreak\pnpcards@expectedbreak
+        \ifvoid\pnpcards@fitcontent
         \else
-            % Natural overflow path (same as before).
-            \ifvoid\pnpcards@cardcontent
-                \setbox\pnpcards@backpage=\vbox to \pnpcards@cardheight{}%
+            \setbox\pnpcards@fitback=\vsplit\pnpcards@fitcontent to \pnpcards@backbodyheight
+            \pnpcards@TestSplitHeight\pnpcards@fitback\pnpcards@backbodyheight
+            \ifvoid\pnpcards@fitcontent
             \else
-                \setbox\pnpcards@backcontent=\vsplit\pnpcards@cardcontent to \pnpcards@backbodyheight
-                \pnpcards@CheckSplitHeight\pnpcards@backcontent\pnpcards@backbodyheight
-                \edef\pnpcards@actualbreak{\splitbotmark}%
-                \ifx\pnpcards@actualbreak\pnpcards@expectedbreak
-                    \pnpcards@PageLimitError
-                \fi
-                \pnpcards@PrintBack{\pnpcards@backcontent}%
-                \ifvoid\pnpcards@cardcontent
-                \else
-                    \pnpcards@PageLimitError
-                \fi
+                \pnpcards@cardfitsfalse
             \fi
         \fi
-        \pnpcards@OutputCard
+    \else
+        \ifvoid\pnpcards@fitcontent
+        \else
+            \setbox\pnpcards@fitback=\vsplit\pnpcards@fitcontent to \pnpcards@backbodyheight
+            \pnpcards@TestSplitHeight\pnpcards@fitback\pnpcards@backbodyheight
+            \edef\pnpcards@testbreak{\splitbotmark}%
+            \ifx\pnpcards@testbreak\pnpcards@expectedbreak
+                \pnpcards@cardfitsfalse
+            \fi
+            \ifvoid\pnpcards@fitcontent
+            \else
+                \pnpcards@cardfitsfalse
+            \fi
+        \fi
+    \fi
+}
+
+\newcommand{\pnpcards@RenderCard}{%
+    \ifnum\pnpcards@breakcount>1
+        \pnpcards@PageLimitError
+    \fi
+    \setbox\pnpcards@frontcontent=\vsplit\pnpcards@cardcontent to \pnpcards@frontbodyheight
+    \pnpcards@CheckSplitHeight\pnpcards@frontcontent\pnpcards@frontbodyheight
+    \edef\pnpcards@actualbreak{\splitbotmark}%
+    \def\pnpcards@expectedbreak{EXPLICIT-CARD-BREAK}%
+    \newif\ifpnpcards@explicitbreak
+    \pnpcards@explicitbreakfalse
+    \ifx\pnpcards@actualbreak\pnpcards@expectedbreak
+        \pnpcards@explicitbreaktrue
+    \fi
+    \pnpcards@PrintFront{\pnpcards@cardtitle}{\pnpcards@frontcontent}%
+    \ifpnpcards@explicitbreak
+        % Explicit \newpage: back side holds the content after the break.
+        % The remainder box may be void if \newpage was the last thing.
+        \ifvoid\pnpcards@cardcontent
+            \setbox\pnpcards@backpage=\vbox to \pnpcards@cardheight{}%
+        \else
+            \setbox\pnpcards@backcontent=\vsplit\pnpcards@cardcontent to \pnpcards@backbodyheight
+            \pnpcards@CheckSplitHeight\pnpcards@backcontent\pnpcards@backbodyheight
+            \pnpcards@PrintBack{\pnpcards@backcontent}%
+            \ifvoid\pnpcards@cardcontent
+            \else
+                \pnpcards@PageLimitError
+            \fi
+        \fi
+    \else
+        % Natural overflow path (same as before).
+        \ifvoid\pnpcards@cardcontent
+            \setbox\pnpcards@backpage=\vbox to \pnpcards@cardheight{}%
+        \else
+            \setbox\pnpcards@backcontent=\vsplit\pnpcards@cardcontent to \pnpcards@backbodyheight
+            \pnpcards@CheckSplitHeight\pnpcards@backcontent\pnpcards@backbodyheight
+            \edef\pnpcards@actualbreak{\splitbotmark}%
+            \ifx\pnpcards@actualbreak\pnpcards@expectedbreak
+                \pnpcards@PageLimitError
+            \fi
+            \pnpcards@PrintBack{\pnpcards@backcontent}%
+            \ifvoid\pnpcards@cardcontent
+            \else
+                \pnpcards@PageLimitError
+            \fi
+        \fi
+    \fi
+    \pnpcards@OutputCard
+}
+
+\newcommand{\pnpcards@CardEnd}{%
+    \par
+    \egroup
+    \ifpnpcards@adaptivecard
+        \pnpcards@TestCardFit
+        \ifpnpcards@cardfits
+            \pnpcards@RenderCard
+        \else
+            \pnpcards@cardheight=\textheight
+            \pnpcards@UpdateCardMeasurements
+            \let\pnpcards@OutputCard\pnpcards@OutputSequentialCard
+            \pnpcards@RenderCard
+        \fi
+    \else
+        \pnpcards@RenderCard
+    \fi
     \endgroup
-}{}
+}
+
+\NewDocumentEnvironment{card}{+O{} m}{\pnpcards@CardStart{a6}{#1}{#2}}{\pnpcards@CardEnd}
+\NewDocumentEnvironment{a5card}{+O{} m}{\pnpcards@CardStart{a5}{#1}{#2}}{\pnpcards@CardEnd}
+\NewDocumentEnvironment{a6card}{+O{} m}{\pnpcards@CardStart{a6}{#1}{#2}}{\pnpcards@CardEnd}
 
 \newcommand{\Card}[3][]{%
     \begin{card}[#1]{#2}%
         #3%
     \end{card}%
+}
+
+\newcommand{\BigCard}[3][]{%
+    \begin{a5card}[#1]{#2}%
+        #3%
+    \end{a5card}%
+}
+
+\newcommand{\SmallCard}[3][]{%
+    \begin{a6card}[#1]{#2}%
+        #3%
+    \end{a6card}%
 }

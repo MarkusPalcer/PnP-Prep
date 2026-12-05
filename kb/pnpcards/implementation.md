@@ -19,8 +19,10 @@
 | Klassenoption `a6cards` | Verwendet A6 quer (148 × 105 mm); Standard, wenn keine Layoutoption angegeben ist |
 | Klassenoption `a5cards` | Verwendet A5 hochkant (148 × 210 mm) |
 | Klassenoption `a5imposed` | Zwei A6-Karten untereinander auf A5 hochkant; Vorderseiten gemeinsam, dann Rückseiten |
-| `\begin{card}[Referenz]{Titel} ... \end{card}` | Öffentlich – setzt den Body beim Einlesen direkt in eine Box und rendert nach `\end{card}`; Referenz optional |
-| `\Card[Referenz]{Titel}{Inhalt}` | Öffentliche Kurzform, die an die `card`-Umgebung delegiert; das Inhaltsargument wird vorher tokenisiert |
+| `\begin{a5card}[Referenz]{Titel} ... \end{a5card}` / `\BigCard` | Explizite A5-Karte in `a5cards` und `a5imposed` |
+| `\begin{a6card}[Referenz]{Titel} ... \end{a6card}` / `\SmallCard` | Explizite A6-Karte in `a6cards` und `a5imposed` |
+| `\begin{card}[Referenz]{Titel} ... \end{card}` | Alias je nach Layout; wählt in `a5imposed` A6 oder A5 nach Overflow |
+| `\Card[Referenz]{Titel}{Inhalt}` | Öffentliche Kurzform für den jeweiligen `card`-Alias; das Inhaltsargument wird vorher tokenisiert |
 | `\EnableCardDebugFrames` | Zeigt farbige Rahmen: Titel rot, Referenz magenta, Vorderseiteninhalt blau, Rückseiteninhalt grün |
 
 Klassenoptionen stehen in der üblichen LaTeX-Position, zum Beispiel
@@ -86,5 +88,23 @@ graue 1px hohe Schnittlinie. Das Layout verwendet für jeden Platz weiterhin
 - Titelboxen werden einzeilig ausgehend von 10 pt proportional auf Breite und Höhe eingepasst, auch oberhalb von 10 pt. Unter 7 pt folgt ein Fehler; exakt 7 pt sind zulässig. Formatierungen und feste Boxen werden mitskaliert, Titelmakros nur einmal ausgeführt. Eine Nulldimension begrenzt den Faktor nicht.
 - Text, Absätze, Formatierung, Listen, Tabellen und direkt eingebundene Grafiken sind automatisiert geprüft. Inline-`\verb` ist im Environment geprüft, nicht allgemein im `\Card`-Inhaltsargument.
 - `fancyvrb` mit `\SaveVerbatim`/`\UseVerbatim` ist als Verbatim-Workaround positiv geprüft. Floats, Fußnoten und Randnotizen erhalten keine Unterstützungsgarantie.
+
+### Explizite Kartengrößen und adaptive Ausgabe
+
+`a5cards` bietet `a5card` und verwendet `card` als Alias dafür; `a6cards`
+bietet `a6card` und verwendet `card` als Alias dafür. In `a5imposed` stehen
+`a5card` und `a6card` explizit zur Verfügung. Die Kurzbefehle heißen
+`\BigCard` (A5) und `\SmallCard` (A6). `\Card` folgt weiterhin dem `card`-Alias
+des jeweiligen Layouts.
+
+Imposed-`card` prüft zuerst, ob der unskalierte Body auf die zwei A6-Seiten
+passt. Bei Überlauf wird er als vollständige zweiseitige A5-Karte ausgegeben;
+explizite Seitenumbrüche bleiben an derselben Stelle. Passt der Body auch auf
+A5 nicht, bleibt der Build-Fehler mit Kartenindex und Titel bestehen.
+A5-Karten werden sofort ausgegeben; unvollständige A6-Paare bleiben bis zum
+zweiten A6-Mitglied oder bis zum Dokumentende zurückgestellt. Dadurch kann die
+Ausgabereihenfolge von der Quellreihenfolge abweichen. Body-Font-Resizing und
+Mindest-/Erforderlich-Fontgrößen-Diagnostik sind für ein separates Ticket
+vorgesehen.
 
 

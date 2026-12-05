@@ -69,5 +69,9 @@
     \setlength{\pnpcards@cardheight}{95mm}%
     \pnpcards@UpdateCardMeasurements
     \renewcommand{\pnpcards@OutputCard}{\pnpcards@CollectImposedCard}%
+    \pnpcards@supportsAFivetrue
+    \pnpcards@supportsASixtrue
+    \RenewDocumentEnvironment{card}{+O{} m}%
+        {\pnpcards@CardStart{adaptive}{##1}{##2}}{\pnpcards@CardEnd}%
     \AtEndDocument{\pnpcards@FlushImposedCards}%
 }

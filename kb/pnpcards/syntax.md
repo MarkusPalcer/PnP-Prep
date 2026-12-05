@@ -27,6 +27,31 @@ zwei Karten oder am Dokumentende ausgegeben.
 
 ## Karten
 
+### Explizite A5-/A6-Umgebungen
+
+```latex
+% a5cards: a5card und card sind gleichwertig
+\begin{a5card}{A5-Titel} ... \end{a5card}
+\BigCard{A5-Titel}{Inhalt}
+
+% a6cards: a6card und card sind gleichwertig
+\begin{a6card}{A6-Titel} ... \end{a6card}
+\SmallCard{A6-Titel}{Inhalt}
+
+% a5imposed: explizite Größen oder automatische Auswahl
+\begin{a6card}{A6-Titel} ... \end{a6card}
+\begin{a5card}{A5-Titel} ... \end{a5card}
+\begin{card}{Automatisch} ... \end{card}
+```
+
+`\BigCard` bezeichnet eine A5-Karte und `\SmallCard` eine A6-Karte. In
+`a5imposed` passt `card` den unskalierten Inhalt zuerst auf zwei A6-Seiten ein
+und verwendet bei Überlauf zwei volle A5-Seiten. Explizite `\newpage`-Umbrüche
+bleiben dabei erhalten; übersteigt der Inhalt auch die A5-Kapazität, schlägt
+der Build fehl. Body-Font-Resizing ist nicht Teil dieses Verhaltens und wird
+separat implementiert. A5-Karten werden sofort ausgegeben; eine unvollständige
+A6-Paar-Ausgabe bleibt zurückgestellt und kann daher später im PDF erscheinen.
+
 ```latex
 % Kurze Karte – passt auf Vorderseite, Rückseite bleibt leer
 \begin{card}[WdZ. 567 \linebreak Wdz. 567]{Überschrift}

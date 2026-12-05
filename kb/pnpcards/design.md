@@ -62,6 +62,21 @@ bleibt der untere Platz leer; die Schnittlinie bleibt vorhanden. Ein Seitenpaar
 wird ausgegeben, sobald zwei Karten gesammelt wurden, oder beim Dokumentende,
 wenn noch eine Karte aussteht.
 
+In `a5imposed` sammelt `a6card` weiterhin zwei Karten für den A5-Druckbogen.
+`a5card` gibt vollständige A5-Vorder- und Rückseiten sofort aus. Der
+layoutabhängige Alias `card` wählt A6, wenn der Inhalt bei unveränderter
+Schriftgröße auf beide A6-Seiten passt, und fällt andernfalls auf zwei
+vollständige A5-Seiten zurück. Explizite `\newpage`-Umbrüche bleiben beim
+Rückfall erhalten. Inhalte, die auch beide A5-Seiten übersteigen, verursachen
+einen Kompilierungsfehler.
+
+Ein unvollständiges A6-Paar bleibt zurückgestellt, während A5-Karten sofort
+ausgegeben werden. Eine A5-Ausgabe kann daher vor dem früher begonnenen,
+unvollständigen A6-Paar erscheinen. `a5cards` und `a6cards` stellen
+entsprechend `a5card` beziehungsweise `a6card` bereit und verwenden `card` als
+Alias. Body-Font-Resizing und zugehörige Mindest-/Erforderlich-Größenfehler
+sind für ein separates Ticket vorgesehen.
+
 Der Referenzbereich erscheint nur für eine nicht leere Referenz auf der eigenen Vorderseite und hat im Debug-Modus einen eigenen Rahmen. Fehlende, leere, reine Leerraum- und `\relax`-Referenzen gelten als nicht gesetzt. Die Referenz wird unskaliert mit 9 pt und 11 pt Zeilenabstand auf höchstens zwei Zeilen gesetzt; `WdZ. 567` passt einzeilig und `WdZ. 567 \linebreak Wdz. 567` zweizeilig. Expliziter und automatischer Umbruch sind möglich; nicht passende oder zu lange Referenzen werden abgewiesen.
 
 Titel bleiben einzeilig und werden pro Karte proportional bis zur verfügbaren Breite oder Höhe vergrößert oder verkleinert. Die feste Basisgröße beträgt 10 pt, die effektive Mindestgröße 7 pt; eine Obergrenze von 10 pt gibt es nicht. Ohne Referenz sind 138 mm, mit Referenz 121 mm verfügbar. Ein Titel, der selbst bei 7 pt nicht passt, verursacht einen gezielten Fehler. Ein leerer Titel bleibt leer; Referenz, Rahmen und Body werden nicht mitskaliert.

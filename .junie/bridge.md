@@ -5,9 +5,13 @@ linked pages. For `pnpcards`, the class dispatcher is
 `tex/latex/pnpcards/pnpcards.cls`; the shared engine and per-layout modules are
 in the same directory. It supports A6 landscape by default, A5 portrait with
 `\documentclass[a5cards]{pnpcards}`, and A5 imposed two-up output with
-`\documentclass[a5imposed]{pnpcards}`. The imposed mode keeps A6 card areas,
-prints both fronts followed by both backs, adds a gray 1px center cutline, and
-leaves the lower slot blank for an odd final card.
+`\documentclass[a5imposed]{pnpcards}`. Use `a6card`/`\SmallCard` for A6 and
+`a5card`/`\BigCard` for A5; `card` aliases the single-size layout and
+auto-selects A6 then A5 in imposed mode. Imposed A6 cards are paired and
+deferred, while full-page A5 cards print immediately. The imposed mode keeps
+A6 card areas, prints both fronts followed by both backs, adds a gray 1px
+center cutline, and leaves the lower slot blank for an odd final card.
+Body-font resizing is not implemented.
 
 Development and test changes follow the TDD and Red-Green-Refactor guidance in
 [`kb/semantic-anchors.md`](../kb/semantic-anchors.md). Run focused fixtures
