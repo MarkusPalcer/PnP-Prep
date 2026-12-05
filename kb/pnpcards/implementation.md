@@ -8,9 +8,16 @@
 
 | Befehl / Umgebung | Beschreibung |
 |---|---|
+| Klassenoption `a6cards` | Verwendet A6 quer (148 × 105 mm); Standard, wenn keine Layoutoption angegeben ist |
+| Klassenoption `a5cards` | Verwendet A5 hochkant (148 × 210 mm) |
 | `\begin{card}[Referenz]{Titel} ... \end{card}` | Öffentlich – setzt den Body beim Einlesen direkt in eine Box und rendert nach `\end{card}`; Referenz optional |
 | `\Card[Referenz]{Titel}{Inhalt}` | Öffentliche Kurzform, die an die `card`-Umgebung delegiert; das Inhaltsargument wird vorher tokenisiert |
 | `\EnableCardDebugFrames` | Zeigt farbige Rahmen: Titel rot, Referenz magenta, Vorderseiteninhalt blau, Rückseiteninhalt grün |
+
+Klassenoptionen stehen in der üblichen LaTeX-Position, zum Beispiel
+`\documentclass[a5cards]{pnpcards}`. Die Auswahl der Seitengeometrie erfolgt vor
+dem Laden von `geometry`; Layoutmaße für Inhaltsboxen werden anschließend aus
+`\textwidth` und `\textheight` abgeleitet.
 
 ### Interne Helfer
 

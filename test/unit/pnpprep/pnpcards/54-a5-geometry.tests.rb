@@ -18,7 +18,7 @@ fixture 'A5 Geometry (Explicit)' do
 
   test 'The page 1 title is within the expected title boundary.' do
     page = generated_pdf.pages[4]
-    title_lines = page.text_lines.select { |line| line.text == 'A6 geometry' }
+    title_lines = page.text_lines.select { |line| line.text == 'A5 geometry' }
     expect(title_lines.count).to eq(1)
 
     expect(RASTERIZED_PAGE_HAS_NONWHITE_PIXELS.call(pdf_path, 5, forbidden_title_width: 138.0)).to be(false)

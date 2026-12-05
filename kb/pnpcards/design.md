@@ -6,7 +6,7 @@
 
 | Größe | Wert | LaTeX-Variable |
 |---|---|---|
-| Seitenformat | A6, Querformat | `geometry`: `a6paper,landscape` |
+| Layoutoptionen | `a6cards` (Standard): A6 quer, 148 × 105 mm; `a5cards`: A5 hochkant, 148 × 210 mm | Klassenoptionen |
 | Rand | max. 5 mm | `margin=5mm` |
 | Titelbereich | 15 mm | `\pnpcards@titleheight` |
 | Titelbreite | 138 mm ohne bzw. 121 mm mit Referenz | `\pnpcards@contentwidth`, `\pnpcards@titlewithreferencewidth` |
@@ -43,7 +43,13 @@ verwenden kurze Namen ohne `expected`-Präfix.
 └─────────────────────────────────────┘
 ```
 
-Eine Karte ohne Überlauf erzeugt genau zwei PDF-Seiten im A6-Querformat. Die Rückseite ist vollständig unbedruckt — auch vor der nächsten Karte und im Debug-Modus; weder Text noch Grafiken oder Rahmen dürfen darauf erscheinen.
+Die Klassenoption `a6cards` verwendet das A6-Querformat und ist der Standard,
+wenn keine Layoutoption angegeben ist. `a5cards` verwendet A5-Hochformat.
+Beide Formate behalten dieselben Rand-, Titel- und Abstandswerte; die
+Vorder- und Rückseiten-Inhaltsbereiche wachsen mit der gewählten Seitenhöhe.
+Eine Karte ohne Überlauf erzeugt genau zwei PDF-Seiten im gewählten Format.
+Die Rückseite ist vollständig unbedruckt — auch vor der nächsten Karte und im
+Debug-Modus; weder Text noch Grafiken oder Rahmen dürfen darauf erscheinen.
 
 Der Referenzbereich erscheint nur für eine nicht leere Referenz auf der eigenen Vorderseite und hat im Debug-Modus einen eigenen Rahmen. Fehlende, leere, reine Leerraum- und `\relax`-Referenzen gelten als nicht gesetzt. Die Referenz wird unskaliert mit 9 pt und 11 pt Zeilenabstand auf höchstens zwei Zeilen gesetzt; `WdZ. 567` passt einzeilig und `WdZ. 567 \linebreak Wdz. 567` zweizeilig. Expliziter und automatischer Umbruch sind möglich; nicht passende oder zu lange Referenzen werden abgewiesen.
 

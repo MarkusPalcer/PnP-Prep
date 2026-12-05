@@ -2,11 +2,19 @@
 \NeedsTeXFormat{LaTeX2e}
 \ProvidesClass{pnpcards}[2026/10/06 Custom flash cards]
 
+\newif\ifpnpcards@aFiveCards
+\pnpcards@aFiveCardsfalse
+\DeclareOption{a6cards}{\pnpcards@aFiveCardsfalse}
+\DeclareOption{a5cards}{\pnpcards@aFiveCardstrue}
 \DeclareOption*{\PassOptionsToClass{\CurrentOption}{article}}
 \ProcessOptions\relax
 
 \LoadClass{article}
-\RequirePackage[a6paper,landscape,margin=5mm,noheadfoot]{geometry}
+\ifpnpcards@aFiveCards
+    \RequirePackage[a5paper,portrait,margin=5mm,noheadfoot]{geometry}
+\else
+    \RequirePackage[a6paper,landscape,margin=5mm,noheadfoot]{geometry}
+\fi
 \RequirePackage{environ}
 \RequirePackage{graphicx}
 \RequirePackage{xcolor}

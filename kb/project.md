@@ -5,7 +5,7 @@
 ## Ziel
 
 PnP-Prep ist eine LaTeX-Toolbox für Pen-&-Paper-Spielleiter.
-Aktuell in Entwicklung: `pnpcards.cls` – eine Klasse für Karteikarten im A6-Querformat.
+Aktuell in Entwicklung: `pnpcards.cls` – eine Klasse für Karteikarten im A6-Querformat (Standard) oder A5-Hochformat.
 
 ## Repo-Struktur
 
@@ -52,6 +52,8 @@ PnP-Prep/
   `postCreateCommand` runs `sudo bundle install` from the root Gemfile.
 - The `Gemfile` includes `ruby-lsp` as a development dependency so the VS Code
   Ruby LSP extension can start its server from the project bundle.
+- GitHub Copilot CLI loads the project Ruby LSP configuration from
+  `.github/lsp.json`, using `ruby-lsp` for `.rb` files.
 - The Dockerfile gives the `texlive` user write access to RubyGems' global
   home, allowing it to install gems and write to the global gem cache.
 - Konfiguration in `.devcontainer/`

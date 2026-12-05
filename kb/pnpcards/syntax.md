@@ -2,6 +2,21 @@
 
 ← [pnpcards Index](index.md)
 
+## Layoutoptionen
+
+```latex
+% A6 quer wird auch ohne Option verwendet
+\documentclass{pnpcards}
+
+% Layout explizit wählen
+\documentclass[a6cards]{pnpcards}
+\documentclass[a5cards]{pnpcards}
+```
+
+`a6cards` erhält das bisherige A6-Querformat (148 × 105 mm) und ist der
+Standard. `a5cards` wählt A5 hochkant (148 × 210 mm). Beide Optionen behalten
+die bisherigen Rand-, Titel- und Abstandsmaße bei.
+
 ## Karten
 
 ```latex
@@ -40,7 +55,7 @@ Karteninhalt
 \end{card}
 ```
 
-`\Card[Referenz]{Titel}{Inhalt}` ist die Kurzform der `card`-Umgebung. Das optionale Argument kann bei beiden Formen entfallen; fehlende, leere, reine Leerraum- und `\relax`-Referenzen gelten als nicht gesetzt. Beide Schreibweisen unterstützen natürliche und explizite Seitenumbrüche. Eine Karte ohne Überlauf erzeugt genau zwei A6-Querformat-PDF-Seiten; ihre Rückseite bleibt vollständig unbedruckt, auch vor der nächsten Karte und im Debug-Modus.
+`\Card[Referenz]{Titel}{Inhalt}` ist die Kurzform der `card`-Umgebung. Das optionale Argument kann bei beiden Formen entfallen; fehlende, leere, reine Leerraum- und `\relax`-Referenzen gelten als nicht gesetzt. Beide Schreibweisen unterstützen natürliche und explizite Seitenumbrüche. Eine Karte ohne Überlauf erzeugt genau zwei PDF-Seiten im gewählten Format (standardmäßig A6 quer); ihre Rückseite bleibt vollständig unbedruckt, auch vor der nächsten Karte und im Debug-Modus.
 
 Referenzen erscheinen ausschließlich auf der eigenen Vorderseite im separaten, unskalierten 15 × 15 mm großen Bereich innerhalb des 5-mm-Rands. Sie verwenden 9 pt mit 11 pt Zeilenabstand und dürfen ein- oder zweizeilig sein: `WdZ. 567` sowie `WdZ. 567 \linebreak Wdz. 567` passen; automatischer Umbruch ist ebenfalls möglich. Mehr als zwei Zeilen oder horizontaler bzw. vertikaler Überlauf führen zu einem Kompilierungsfehler. Der Referenzbereich hat im Debug-Modus eine eigene Rahmenfarbe.
 
