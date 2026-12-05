@@ -19,7 +19,7 @@ Meine Wissensdatenbank für das Projekt. Wurzel des Indexbaums.
 - Klasse in Entwicklung: `tex/latex/pnpcards/pnpcards.cls`
 - Tests: `test/unit/pnpprep/pnpcards/`
 - Build-Tool: Rake (`rake test`, `rake doc`)
-- LaTeX-Compiler: `pdflatex -interaction=nonstopmode -halt-on-error`
+- Test compiler: `latexmk -pdf -interaction=nonstopmode -shell-escape -synctex=0`
 
 ## Konfiguration
 

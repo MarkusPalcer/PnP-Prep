@@ -39,12 +39,17 @@ PnP-Prep/
 - `Rakefile`: lädt LatexTesting und erzeugt Tasks für Fixtures und einzelne
   Tests.
 - Testausgaben landen in `out/test/`
-- Compiler: `pdflatex -interaction=nonstopmode -halt-on-error`
+- Test compiler: `latexmk -pdf -interaction=nonstopmode -shell-escape -synctex=0`
 
 ## Devcontainer
 
 - `.devcontainer/Dockerfile` builds on TeX Live and installs Ruby, Bundler,
   GitHub CLI (`gh`), and native build tools.
+- LatexTesting uses its built-in `latexmk` callback; the container must have
+  Ruby >=3.2, the project bundle (including RSpec and HexaPDF), `latexmk`, and
+  the TeX packages used by fixtures. See
+  [LatexTesting integration](../doc/latextesting-integration.md) for verified
+  setup steps.
 - Initialize the LatexTesting submodule before starting the container with
   `git submodule update --init --recursive`; the root `Gemfile` discovers
   Gemfiles in `gems/*/`.

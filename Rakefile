@@ -65,7 +65,12 @@ task_name_for = lambda do |name, used_names|
   candidate
 end
 
-fixtures = LatexTesting.scan(PROJECT_ROOT.join('test'))
+fixtures = LatexTesting.scan(
+  PROJECT_ROOT.join('test'),
+  project_root: PROJECT_ROOT,
+  output_dir: OUT_DIR,
+  build_callback: LatexTesting::BuildCallbacks.method(:latexmk)
+)
 
 run_tests = lambda do |selected_tests, **selection|
   LatexTesting.run(TEST_OPTIONS, **selection)

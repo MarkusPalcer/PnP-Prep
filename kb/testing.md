@@ -17,6 +17,12 @@ alongside the code they describe:
 The LatexTesting repository must be checked out at `gems/latextesting/`.
 The root `Gemfile` evaluates nested `gems/*/Gemfile` files.
 LatexTesting declares HexaPDF as a runtime dependency for PDF tests.
+The framework's built-in `latexmk` callback lets it run without a Rake host.
+Use explicit `project_root:` and `output_dir:` parameters when running outside
+the process's load-time working directory. The intended environment is a TeX
+Live Docker/devcontainer with Ruby >=3.2, Bundler matching the lockfile,
+`latexmk`, project TeX packages, and the bundle-installed RSpec/HexaPDF
+dependencies; setup details are in the integration guide.
 
 Definition files declare fixtures; they are loader inputs, not test grouping
 units. Fixture names are unique across all definition files, and each fixture

@@ -17,13 +17,22 @@ its lower A5 slot blank; an unmatched final A5 pair prints on the left half of
 A4 with the right half blank.
 Body-font resizing is not implemented.
 
+LatexTesting includes a `latexmk` build callback and accepts custom callbacks.
+Pass `project_root:` and `output_dir:` to `LatexTesting.scan` to run outside
+the framework's load-time working directory; the callback receives the
+original source and a temporary output directory and returns success plus PDF
+and log filenames. See
+[`doc/latextesting-integration.md`](../doc/latextesting-integration.md) for
+the TeX Live Docker/devcontainer prerequisites.
+
 LatexTesting's `run` defaults to short `.`/`F`/`S` output, enabled failure
 details and summary, and a `testresults.xml` JUnit report in the current
 working directory (`junit_report` overrides the path). Its other output modes
 are `:verbose`, `:test`, `:fixture`, and `:quiet`; quiet suppresses progress
 but leaves enabled final reporting visible. Root Rake tasks use short output
 and write `out/testresults.xml`. Success, failure, and skip statuses are green,
-red, and yellow, respectively.
+red, and yellow, respectively. Skipped manual tests are emitted as skipped
+JUnit cases.
 
 Development and test changes follow the TDD and Red-Green-Refactor guidance in
 [`kb/semantic-anchors.md`](../kb/semantic-anchors.md). Run focused fixtures

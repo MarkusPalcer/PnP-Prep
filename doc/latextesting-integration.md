@@ -27,9 +27,10 @@ rake test
 ```
 
 The runner scans `test/` for Ruby files named `*tests.rb`, `*test.rb`,
-`test.rb`, or `tests.rb`, then evaluates them as fixture definitions. The main
-repository provides `build_raw` from `rakelib/basic.rake`; LatexTesting uses it
-to compile each fixture's selected LaTeX source with `latexmk` once.
+`test.rb`, or `tests.rb`, then evaluates them as fixture definitions. The
+Rakefile passes the project and output roots explicitly and uses
+LatexTesting's built-in `LatexTesting::BuildCallbacks.latexmk` callback to
+compile each fixture's selected LaTeX source once.
 
 Set `RAKE_VERBOSE=1` to show compiler output:
 
@@ -64,3 +65,50 @@ not stop later tests in that fixture.
 
 The runner prints `PASS`, `PASSED`, `FAIL`, or `MANUAL TEST SKIPPED` per test.
 All root `rake test` tasks exit with status 1 if any selected test fails.
+
+## TeX Live Docker and Devcontainer
+
+LatexTesting is designed to run in a TeX Live Docker container, including the
+repository's VS Code devcontainer. The built-in compiler callback requires
+`latexmk` and a working TeX Live installation containing the packages used by
+the project's `.tex` fixtures. The existing `.devcontainer/Dockerfile` uses
+the `texlive/texlive` image; a smaller/custom image must install `latexmk` and
+the required TeX packages as well.
+
+The Ruby-based framework and project tests require Ruby 3.2 or newer and the
+locked Bundler version (4.0.22 in `Gemfile.lock`). The devcontainer Dockerfile
+installs `ruby-dev`, `rake`, `bundler`, `build-essential`, and `libssl-dev` for
+Ruby and native gem dependencies. The root bundle includes LatexTesting's
+RSpec and HexaPDF dependencies; HexaPDF is needed by tests that inspect
+generated PDFs. Git is also needed to initialize the LatexTesting submodule.
+GitHub CLI and Ruby LSP are useful devcontainer/editor tools but are not
+required to execute the tests.
+
+For a Debian/Ubuntu-based custom image, install the Ruby headers, Bundler,
+Rake, build tools, OpenSSL development headers, `latexmk`, and the TeX Live
+packages used by the fixtures (for example, `ruby-dev`, `rake`, `bundler`,
+`build-essential`, `libssl-dev`, and `latexmk`). Ensure Bundler 4.0.22 is
+available to match the lockfile. If the OS package differs, install the exact
+version with `gem install bundler -v 4.0.22`.
+
+Initialize the submodule and install the project bundle from the repository
+root:
+
+```sh
+git submodule update --init --recursive
+bundle install
+```
+
+In the configured VS Code devcontainer, `postCreateCommand` runs
+`sudo bundle install`. Then run the repository fixtures with
+`bundle exec rake test`, or run the framework's Ruby specs from the submodule with
+`cd gems/latextesting && bundle exec rspec`. Check that `latexmk` is on `PATH`
+when using the built-in callback.
+
+LatexTesting can also be used without Rake or the project repository as the
+current working directory. Call `LatexTesting.scan` with explicit
+`project_root:` and `output_dir:` paths; omit `build_callback:` to use the
+built-in latexmk implementation, or provide a custom compiler callback. See
+the [runner API guide](../gems/latextesting/doc/user/running-tests.md) and
+[build lifecycle guide](../gems/latextesting/doc/developer/build-lifecycle.md)
+for the callback contract.
