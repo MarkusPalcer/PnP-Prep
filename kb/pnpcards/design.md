@@ -6,7 +6,7 @@
 
 | Größe | Wert | LaTeX-Variable |
 |---|---|---|
-| Layoutoptionen | `a6cards` (Standard): A6 quer, 148 × 105 mm; `a5cards`: A5 hochkant, 148 × 210 mm; `a5imposed`: zwei A6 quer auf A5 hochkant | Klassenoptionen |
+| Layoutoptionen | `a6cards` (Standard): A6 quer, 148 × 105 mm; `a5cards`: A5 hochkant, 148 × 210 mm; `a5imposed`: zwei A6 quer auf A5 hochkant; `a4imposed`: zwei A5-Seitenpaare auf A4 quer, 297 × 210 mm | Klassenoptionen |
 | Rand | max. 5 mm | `margin=5mm` |
 | Titelbereich | 15 mm | `\pnpcards@titleheight` |
 | Titelbreite | 138 mm ohne bzw. 121 mm mit Referenz | `\pnpcards@contentwidth`, `\pnpcards@titlewithreferencewidth` |
@@ -55,18 +55,31 @@ Debug-Modus; weder Text noch Grafiken oder Rahmen dürfen darauf erscheinen.
 A6-Querformat einschließlich des bestehenden 5-mm-Rands und der
 Titel-/Inhaltsaufteilung. Zwei Karten stehen untereinander. Für jedes Paar
 erscheint zuerst eine Vorderseiten-Seite (erste Karte oben, zweite unten),
-danach eine Rückseiten-Seite an denselben Positionen. Eine graue, 1px hohe
-Schnittlinie liegt mittig zwischen den beiden A6-Plätzen. Die Schnittlinie
-erscheint auf Vorder- und Rückseiten-Seiten. Bei einer einzelnen letzten Karte
-bleibt der untere Platz leer; die Schnittlinie bleibt vorhanden. Ein Seitenpaar
-wird ausgegeben, sobald zwei Karten gesammelt wurden, oder beim Dokumentende,
-wenn noch eine Karte aussteht.
+danach eine Rückseiten-Seite an denselben Positionen. Eine graue, gestrichelte
+Schnittlinie liegt mittig zwischen den beiden A6-Plätzen und erscheint nur auf
+der Vorderseiten-Seite. Bei einer einzelnen letzten Karte bleibt der untere
+Platz leer; die Schnittlinie bleibt auf der Vorderseite vorhanden. Ein
+Seitenpaar wird ausgegeben, sobald zwei Karten gesammelt wurden, oder beim
+Dokumentende, wenn noch eine Karte aussteht.
+
+`a4imposed` behält die Kartenregeln von `a5imposed` bei, verwendet aber A4 quer
+als Druckbogen und setzt zwei vollständige A5-Seitenpaare nebeneinander.
+Zunächst stehen die Vorderseiten der ersten und zweiten A5-Seitenpaare links
+und rechts; auf der Rückseite ist die Reihenfolge für Duplexdruck mit kurzer
+Kante umgekehrt: links die Rückseite des zweiten Paares, rechts die des ersten.
+Damit lautet die tatsächliche Seitengruppierung `{1, 3}`, `{4, 2}`. Ein
+A5-Seitenpaar kann aus zwei imposed A6-Karten oder einer einzelnen A5-Karte
+bestehen. A5-Seitenpaare werden bis zum Vorliegen eines zweiten Paares
+zurückgestellt. Ein unvollständiges letztes A4-Paar wird am Dokumentende links
+ausgegeben; die rechte Hälfte bleibt leer. Die graue, gestrichelte A5-Schnitt-
+führung erscheint nur auf der Vorderseite.
 
 In `a5imposed` sammelt `a6card` weiterhin zwei Karten für den A5-Druckbogen.
-`a5card` gibt vollständige A5-Vorder- und Rückseiten sofort aus. Der
-layoutabhängige Alias `card` wählt A6, wenn der Inhalt bei unveränderter
-Schriftgröße auf beide A6-Seiten passt, und fällt andernfalls auf zwei
-vollständige A5-Seiten zurück. Explizite `\newpage`-Umbrüche bleiben beim
+`a5card` gibt vollständige A5-Vorder- und Rückseiten sofort aus. In
+`a4imposed` werden diese A5-Seitenpaare zusätzlich für die A4-Imposition
+zurückgestellt. Der layoutabhängige Alias `card` wählt A6, wenn der Inhalt bei
+unveränderter Schriftgröße auf beide A6-Seiten passt, und fällt andernfalls auf
+zwei vollständige A5-Seiten zurück. Explizite `\newpage`-Umbrüche bleiben beim
 Rückfall erhalten. Inhalte, die auch beide A5-Seiten übersteigen, verursachen
 einen Kompilierungsfehler.
 

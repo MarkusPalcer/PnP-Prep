@@ -12,6 +12,7 @@
 \documentclass[a6cards]{pnpcards}
 \documentclass[a5cards]{pnpcards}
 \documentclass[a5imposed]{pnpcards}
+\documentclass[a4imposed]{pnpcards}
 ```
 
 `a6cards` erhält das bisherige A6-Querformat (148 × 105 mm) und ist der
@@ -21,9 +22,19 @@ die bisherigen Rand-, Titel- und Abstandsmaße bei.
 `a5imposed` setzt zwei Karten im bestehenden A6-Querformat untereinander auf
 eine A5-Hochformatseite. Die Vorderseiten beider Karten werden gemeinsam
 ausgegeben, gefolgt von ihren Rückseiten an denselben Positionen. Eine graue,
-1px hohe Schnittlinie markiert die Mitte. Bei einer ungeraden Kartenzahl bleibt
-der untere Platz des letzten Seitenpaars leer. Seitenpaare werden nach jeweils
-zwei Karten oder am Dokumentende ausgegeben.
+gestrichelte Schnittlinie markiert die Mitte nur auf der Vorderseite. Bei einer
+ungeraden Kartenzahl bleibt der untere Platz des letzten Seitenpaars leer.
+Seitenpaare werden nach jeweils zwei Karten oder am Dokumentende ausgegeben.
+
+`a4imposed` verwendet dieselben Kartenregeln, setzt aber vollständige
+A5-Seitenpaare nebeneinander auf A4 quer. Die Vorderseiten erscheinen in
+Quellreihenfolge; auf der Rückseite ist die Reihenfolge für Duplexdruck mit
+kurzer Kante umgekehrt (`{1, 3}`, `{4, 2}`). Ein Seitenpaar kann sowohl aus
+zwei imposed A6-Karten als auch aus einer einzelnen A5-Karte entstehen. Die
+A5-Paare werden bis zu einem zweiten Paar zurückgehalten; bleibt am
+Dokumentende eines übrig, steht es links und die rechte Hälfte bleibt leer.
+Die graue gestrichelte Schnittführung zwischen den A5-Seiten erscheint nur
+auf Vorderseiten.
 
 ## Karten
 
@@ -42,6 +53,10 @@ zwei Karten oder am Dokumentende ausgegeben.
 \begin{a6card}{A6-Titel} ... \end{a6card}
 \begin{a5card}{A5-Titel} ... \end{a5card}
 \begin{card}{Automatisch} ... \end{card}
+
+% a4imposed: A5-Seitenpaare aus A6- oder A5-Karten
+\begin{a6card}{A6-Titel} ... \end{a6card}
+\begin{a5card}{A5-Titel} ... \end{a5card}
 ```
 
 `\BigCard` bezeichnet eine A5-Karte und `\SmallCard` eine A6-Karte. In

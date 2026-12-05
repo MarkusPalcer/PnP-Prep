@@ -59,8 +59,18 @@ when skipped, a manual test fails if the generated PDF is missing.
 PDF test helpers read the persistent copied PDF, while log tests continue to
 read the temporary build log. Each root test task overwrites
 `out/testresults.xml` with JUnit XML; fixture and individual-test tasks include
-only selected tests. Skipped manual tests count as passed in the report.
+only selected tests. Skipped manual tests are recorded as skipped in JUnit.
 Root test tasks exit with status 1 if any selected test fails.
+
+`LatexTesting.run` accepts output options: `:verbose` retains the detailed
+output, `:test` prints a status per test, `:fixture` prints one outcome-count
+line per fixture, `:short` prints `.`/`F`/`S` per test and is the default, and
+`:quiet` suppresses progress while enabled final failures and summary remain.
+`summary` and `failures` both default to `true`. The success rate excludes
+skipped tests. Runs always write JUnit XML to `junit_report`, defaulting to
+`testresults.xml` in the current working directory. Root Rake tasks set
+`junit_report` to `out/testresults.xml`. Success, failure, and skip statuses
+are colored green, red, and yellow, respectively, in all output modes.
 
 Successful PDFs are stored beside the fixture-specific output directory and
 named after the fixture, for example

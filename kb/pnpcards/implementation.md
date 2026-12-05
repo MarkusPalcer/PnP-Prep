@@ -11,6 +11,7 @@
 | `pnpcards-layout-a6cards.sty` | A6-Querformat, Standardlayout |
 | `pnpcards-layout-a5cards.sty` | A5-Hochformat, unveränderte sequenzielle Kartenausgabe |
 | `pnpcards-layout-a5imposed.sty` | A5-2-up-Sammlung, Seitenpaar-Ausgabe und Schnittlinie |
+| `pnpcards-layout-a4imposed.sty` | A4-2-up-Imposition vollständiger A5-Seitenpaare |
 
 ### Öffentliche API
 
@@ -19,9 +20,10 @@
 | Klassenoption `a6cards` | Verwendet A6 quer (148 × 105 mm); Standard, wenn keine Layoutoption angegeben ist |
 | Klassenoption `a5cards` | Verwendet A5 hochkant (148 × 210 mm) |
 | Klassenoption `a5imposed` | Zwei A6-Karten untereinander auf A5 hochkant; Vorderseiten gemeinsam, dann Rückseiten |
-| `\begin{a5card}[Referenz]{Titel} ... \end{a5card}` / `\BigCard` | Explizite A5-Karte in `a5cards` und `a5imposed` |
-| `\begin{a6card}[Referenz]{Titel} ... \end{a6card}` / `\SmallCard` | Explizite A6-Karte in `a6cards` und `a5imposed` |
-| `\begin{card}[Referenz]{Titel} ... \end{card}` | Alias je nach Layout; wählt in `a5imposed` A6 oder A5 nach Overflow |
+| Klassenoption `a4imposed` | Zwei A5-Seitenpaare nebeneinander auf A4 quer; Rückseitenreihenfolge für Duplexdruck umgekehrt |
+| `\begin{a5card}[Referenz]{Titel} ... \end{a5card}` / `\BigCard` | Explizite A5-Karte in `a5cards`, `a5imposed` und `a4imposed` |
+| `\begin{a6card}[Referenz]{Titel} ... \end{a6card}` / `\SmallCard` | Explizite A6-Karte in `a6cards`, `a5imposed` und `a4imposed` |
+| `\begin{card}[Referenz]{Titel} ... \end{card}` | Alias je nach Layout; wählt in `a5imposed` und `a4imposed` A6 oder A5 nach Overflow |
 | `\Card[Referenz]{Titel}{Inhalt}` | Öffentliche Kurzform für den jeweiligen `card`-Alias; das Inhaltsargument wird vorher tokenisiert |
 | `\EnableCardDebugFrames` | Zeigt farbige Rahmen: Titel rot, Referenz magenta, Vorderseiteninhalt blau, Rückseiteninhalt grün |
 
@@ -78,9 +80,17 @@ direkt nacheinander aus.
 Kartenpaar werden zwei A5-Seiten ausgegeben: zuerst die beiden Vorderseiten,
 dann die beiden Rückseiten. Die erste Karte steht auf beiden Seiten oben, die
 zweite unten. Am Dokumentende wird eine einzelne ausstehende Karte mit leerem
-unteren Platz ausgegeben. Jede Seite erhält mittig zwischen den Karten eine
-graue 1px hohe Schnittlinie. Das Layout verwendet für jeden Platz weiterhin
-138 × 95 mm Inhaltsfläche innerhalb des 148 × 105 mm großen A6-Bereichs.
+unteren Platz ausgegeben. Die graue gestrichelte Schnittlinie erscheint nur auf
+der Vorderseite. Das Layout verwendet für jeden Platz weiterhin 138 × 95 mm
+Inhaltsfläche innerhalb des 148 × 105 mm großen A6-Bereichs.
+
+`a4imposed` sammelt vollständige A5-Vorder-/Rückseitenpaare, unabhängig davon,
+ob sie von zwei imposed A6-Karten oder einer A5-Karte stammen. Jeweils zwei
+Paare werden auf A4 quer ausgegeben: vorne erstes Paar links und zweites rechts,
+auf der Rückseite zweites Paar links und erstes rechts. Ein einzelnes
+ausstehendes Paar wird am Dokumentende links ausgegeben; rechts bleibt leer.
+Die graue gestrichelte Schnittführung zwischen den A5-Seiten erscheint nur auf
+der Vorderseite.
 
 ### Bekannte Einschränkungen
 
@@ -92,19 +102,22 @@ graue 1px hohe Schnittlinie. Das Layout verwendet für jeden Platz weiterhin
 ### Explizite Kartengrößen und adaptive Ausgabe
 
 `a5cards` bietet `a5card` und verwendet `card` als Alias dafür; `a6cards`
-bietet `a6card` und verwendet `card` als Alias dafür. In `a5imposed` stehen
+bietet `a6card` und verwendet `card` als Alias dafür. In `a5imposed` und
+`a4imposed` stehen
 `a5card` und `a6card` explizit zur Verfügung. Die Kurzbefehle heißen
 `\BigCard` (A5) und `\SmallCard` (A6). `\Card` folgt weiterhin dem `card`-Alias
 des jeweiligen Layouts.
 
 Imposed-`card` prüft zuerst, ob der unskalierte Body auf die zwei A6-Seiten
 passt. Bei Überlauf wird er als vollständige zweiseitige A5-Karte ausgegeben;
-explizite Seitenumbrüche bleiben an derselben Stelle. Passt der Body auch auf
-A5 nicht, bleibt der Build-Fehler mit Kartenindex und Titel bestehen.
-A5-Karten werden sofort ausgegeben; unvollständige A6-Paare bleiben bis zum
-zweiten A6-Mitglied oder bis zum Dokumentende zurückgestellt. Dadurch kann die
-Ausgabereihenfolge von der Quellreihenfolge abweichen. Body-Font-Resizing und
-Mindest-/Erforderlich-Fontgrößen-Diagnostik sind für ein separates Ticket
-vorgesehen.
+explizite Seitenumbrüche bleiben an derselben Stelle. In `a4imposed` wird auch
+diese vollständige A5-Ausgabe für die A4-Imposition gesammelt. Passt der Body
+auch auf A5 nicht, bleibt der Build-Fehler mit Kartenindex und Titel bestehen.
+`a5imposed` gibt A5-Karten sofort aus; unvollständige A6-Paare bleiben bis zum
+zweiten A6-Mitglied oder bis zum Dokumentende zurückgestellt. `a4imposed`
+stellt vollständige A5-Seitenpaare zusätzlich zurück, bis ein zweites Paar
+bereit ist. Dadurch kann die Ausgabereihenfolge von der Quellreihenfolge
+abweichen. Body-Font-Resizing und Mindest-/Erforderlich-Fontgrößen-Diagnostik
+sind für ein separates Ticket vorgesehen.
 
 

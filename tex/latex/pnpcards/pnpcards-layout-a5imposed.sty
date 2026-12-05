@@ -10,7 +10,7 @@
 \newcount\pnpcards@imposedcardcount
 \pnpcards@imposedcardcount=0
 
-\newcommand{\pnpcards@OutputImposedPage}[2]{%
+\newcommand{\pnpcards@OutputImposedPage}[3]{%
     \thispagestyle{empty}%
     \nointerlineskip
     \vbox to \textheight{%
@@ -18,17 +18,14 @@
         \hbox to \textwidth{\box#1\hss}%
         \vbox to 10mm{%
             \vfil
-            \hbox to \textwidth{%
-                \hskip-5mm
-                \begingroup
-                    \setlength{\fboxrule}{0.5px}%
-                    \setlength{\fboxsep}{0pt}%
-                    \fcolorbox{gray}{gray}{%
-                        \rule{\dimexpr\paperwidth-2\fboxrule\relax}{0pt}%
-                    }%
-                \endgroup
-                \hss
-            }%
+            \ifnum#3=1
+                \hbox to \textwidth{%
+                    \begingroup
+                        \color{gray}%
+                        \leaders\hbox{\rule{2mm}{0.5pt}\hskip1mm}\hfill
+                    \endgroup
+                }%
+            \fi
             \vfil
         }%
         \hbox to \textwidth{\box#2\hss}%
@@ -44,9 +41,9 @@
             \global\setbox\pnpcards@imposedbacktwo=\vbox to 95mm{}%
         \fi
         \pnpcards@OutputImposedPage
-            \pnpcards@imposedfrontone\pnpcards@imposedfronttwo
+            \pnpcards@imposedfrontone\pnpcards@imposedfronttwo{1}%
         \pnpcards@OutputImposedPage
-            \pnpcards@imposedbackone\pnpcards@imposedbacktwo
+            \pnpcards@imposedbackone\pnpcards@imposedbacktwo{0}%
         \global\pnpcards@imposedcardcount=0
     \fi
 }

@@ -6,19 +6,24 @@
 \pnpcards@aFiveCardsfalse
 \newif\ifpnpcards@aFiveImposed
 \pnpcards@aFiveImposedfalse
-\DeclareOption{a6cards}{\pnpcards@aFiveCardsfalse\pnpcards@aFiveImposedfalse}
-\DeclareOption{a5cards}{\pnpcards@aFiveCardstrue\pnpcards@aFiveImposedfalse}
-\DeclareOption{a5imposed}{\pnpcards@aFiveCardstrue\pnpcards@aFiveImposedtrue}
+\newif\ifpnpcards@aFourImposed
+\pnpcards@aFourImposedfalse
+\DeclareOption{a6cards}{\pnpcards@aFiveCardsfalse\pnpcards@aFiveImposedfalse\pnpcards@aFourImposedfalse}
+\DeclareOption{a5cards}{\pnpcards@aFiveCardstrue\pnpcards@aFiveImposedfalse\pnpcards@aFourImposedfalse}
+\DeclareOption{a5imposed}{\pnpcards@aFiveCardstrue\pnpcards@aFiveImposedtrue\pnpcards@aFourImposedfalse}
+\DeclareOption{a4imposed}{\pnpcards@aFiveCardstrue\pnpcards@aFiveImposedtrue\pnpcards@aFourImposedtrue}
 \DeclareOption*{\PassOptionsToClass{\CurrentOption}{article}}
 \ProcessOptions\relax
 
 \LoadClass{article}
-\ifpnpcards@aFiveImposed
+\ifpnpcards@aFourImposed
+    \RequirePackage{pnpcards-layout-a4imposed}
+\else\ifpnpcards@aFiveImposed
     \RequirePackage{pnpcards-layout-a5imposed}
 \else\ifpnpcards@aFiveCards
     \RequirePackage{pnpcards-layout-a5cards}
 \else
     \RequirePackage{pnpcards-layout-a6cards}
-\fi\fi
+\fi\fi\fi
 \RequirePackage{pnpcards-common}
 \pnpcards@SetupLayout

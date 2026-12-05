@@ -408,6 +408,8 @@
     \newpage
 }
 
+\newcommand{\pnpcards@OutputAFiveCard}{\pnpcards@OutputSequentialCard}
+
 \newcommand{\pnpcards@CardStart}[3]{%
     \begingroup
         \pnpcards@adaptivecardfalse
@@ -417,16 +419,16 @@
         \ifx\pnpcards@cardmode\pnpcards@aFiveMode
             \ifpnpcards@supportsAFive
                 \pnpcards@cardheight=\textheight
-                \let\pnpcards@OutputCard\pnpcards@OutputSequentialCard
+                \let\pnpcards@OutputCard\pnpcards@OutputAFiveCard
             \else
                 \PackageError{pnpcards}{a5card is not available in this layout}%
-                    {Use a5card only with the a5cards or a5imposed layout.}%
+                    {Use a5card only with the a5cards, a5imposed, or a4imposed layout.}%
             \fi
         \else\ifx\pnpcards@cardmode\pnpcards@aSixMode
             \ifpnpcards@supportsASix
             \else
                 \PackageError{pnpcards}{a6card is not available in this layout}%
-                    {Use a6card only with the a6cards or a5imposed layout.}%
+                    {Use a6card only with the a6cards, a5imposed, or a4imposed layout.}%
             \fi
         \else\ifx\pnpcards@cardmode\pnpcards@adaptiveMode
             \pnpcards@adaptivecardtrue
@@ -549,7 +551,7 @@
         \else
             \pnpcards@cardheight=\textheight
             \pnpcards@UpdateCardMeasurements
-            \let\pnpcards@OutputCard\pnpcards@OutputSequentialCard
+            \let\pnpcards@OutputCard\pnpcards@OutputAFiveCard
             \pnpcards@RenderCard
         \fi
     \else

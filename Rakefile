@@ -20,6 +20,9 @@ PROJECT_ROOT = Pathname(__dir__).realpath.freeze
 OUT_DIR = PROJECT_ROOT.join('out').freeze
 TEST_OPTIONS = {
   out_folder: OUT_DIR,
+  output: :short,
+  summary: true,
+  failures: true,
   junit_report: OUT_DIR.join('testresults.xml')
 }.tap do |options|
   options[:user_interaction] = true if ENV.key?('MANUAL_TESTS')
@@ -67,9 +70,7 @@ fixtures = LatexTesting.scan(PROJECT_ROOT.join('test'))
 run_tests = lambda do |selected_tests, **selection|
   LatexTesting.run(TEST_OPTIONS, **selection)
   failed_tests = selected_tests.select { |test_case| test_case.result == :failed }
-  unless failed_tests.empty?
-    abort("Test failures: #{failed_tests.map(&:name).join(', ')}")
-  end
+  abort unless failed_tests.empty?
 end
 
 desc 'Runs all tests'

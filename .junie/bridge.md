@@ -5,13 +5,25 @@ linked pages. For `pnpcards`, the class dispatcher is
 `tex/latex/pnpcards/pnpcards.cls`; the shared engine and per-layout modules are
 in the same directory. It supports A6 landscape by default, A5 portrait with
 `\documentclass[a5cards]{pnpcards}`, and A5 imposed two-up output with
-`\documentclass[a5imposed]{pnpcards}`. Use `a6card`/`\SmallCard` for A6 and
+`\documentclass[a5imposed]{pnpcards}`; A4 landscape imposed output is available
+with `\documentclass[a4imposed]{pnpcards}`. Use `a6card`/`\SmallCard` for A6 and
 `a5card`/`\BigCard` for A5; `card` aliases the single-size layout and
 auto-selects A6 then A5 in imposed mode. Imposed A6 cards are paired and
-deferred, while full-page A5 cards print immediately. The imposed mode keeps
-A6 card areas, prints both fronts followed by both backs, adds a gray 1px
-center cutline, and leaves the lower slot blank for an odd final card.
+deferred, while full-page A5 cards print immediately in `a5imposed`. In
+`a4imposed`, complete A5 front/back pairs from either source are also deferred
+and imposed two-up; back-page order is reversed for short-edge duplex. Both
+cutting guides are gray dashed lines on fronts only. An odd final A6 card leaves
+its lower A5 slot blank; an unmatched final A5 pair prints on the left half of
+A4 with the right half blank.
 Body-font resizing is not implemented.
+
+LatexTesting's `run` defaults to short `.`/`F`/`S` output, enabled failure
+details and summary, and a `testresults.xml` JUnit report in the current
+working directory (`junit_report` overrides the path). Its other output modes
+are `:verbose`, `:test`, `:fixture`, and `:quiet`; quiet suppresses progress
+but leaves enabled final reporting visible. Root Rake tasks use short output
+and write `out/testresults.xml`. Success, failure, and skip statuses are green,
+red, and yellow, respectively.
 
 Development and test changes follow the TDD and Red-Green-Refactor guidance in
 [`kb/semantic-anchors.md`](../kb/semantic-anchors.md). Run focused fixtures

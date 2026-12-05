@@ -24,13 +24,8 @@ fixture 'A5 Imposed Layout' do
       raise "Ghostscript produced an incomplete raster for page #{page_number}" unless pixels&.bytesize == width * height
 
       center_row = (height / 2.0).round
-      [width / 4, width / 2, 3 * width / 4].all? do |x|
-        gray_rows = (-8..8).filter_map do |offset|
-          y = center_row + offset
-          intensity = pixels.getbyte(y * width + x)
-          intensity if intensity.between?(110, 145)
-        end
-        gray_rows.length.between?(2, 5)
+      (0...width).count do |x|
+        pixels.getbyte(center_row * width + x).between?(110, 145)
       end
     end
   end
@@ -115,9 +110,13 @@ fixture 'A5 Imposed Layout' do
     end).to be(true)
   end
 
-  test 'Every imposed page has a gray 1px-high cutting line at the slot boundary.' do
-    generated_pdf.pages.each_with_index do |_page, index|
-      expect(rasterized_page_has_gray_line.call(pdf_path, index + 1)).to be(true)
+  test 'The gray dashed cutting line appears only on imposed front pages.' do
+    [1, 3].each do |page_number|
+      expect(rasterized_page_has_gray_line.call(pdf_path, page_number))
+        .to be_between(10, 1400)
+    end
+    [2, 4].each do |page_number|
+      expect(rasterized_page_has_gray_line.call(pdf_path, page_number)).to eq(0)
     end
   end
 end

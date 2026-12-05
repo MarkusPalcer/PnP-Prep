@@ -31,7 +31,8 @@ MANUAL_TESTS=1 rake test
 
 Every root test task writes a JUnit XML report to `out/testresults.xml`,
 overwriting the previous report. Fixture and individual-test tasks include
-only the tests they execute; skipped manual tests count as passed in the XML.
+only the tests they execute; skipped manual tests are recorded as skipped in
+the XML.
 
 The runner prints a result for each test. All root `rake test` tasks exit with
 status 1 if any selected test fails; successful PDFs are useful for visual

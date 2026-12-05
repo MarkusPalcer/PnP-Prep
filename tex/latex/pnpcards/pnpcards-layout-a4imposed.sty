@@ -1,0 +1,153 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{pnpcards-layout-a4imposed}[2026/12/05 A4 imposed layout]
+
+\RequirePackage[a4paper,landscape,margin=5mm,noheadfoot]{geometry}
+
+\newdimen\pnpcards@fourimposedwidth
+\pnpcards@fourimposedwidth=\textwidth
+\newdimen\pnpcards@fourimposedgutter
+\pnpcards@fourimposedgutter=11mm
+\newbox\pnpcards@fourfrontone
+\newbox\pnpcards@fourfronttwo
+\newbox\pnpcards@fourbackone
+\newbox\pnpcards@fourbacktwo
+\newbox\pnpcards@fourSixFrontOne
+\newbox\pnpcards@fourSixFrontTwo
+\newbox\pnpcards@fourSixBackOne
+\newbox\pnpcards@fourSixBackTwo
+\newbox\pnpcards@fourFiveFrontPage
+\newbox\pnpcards@fourFiveBackPage
+\newcount\pnpcards@fourpaircount
+\newcount\pnpcards@fourSixCardCount
+\pnpcards@fourpaircount=0
+\pnpcards@fourSixCardCount=0
+
+\newcommand{\pnpcards@OutputFourImposedPage}[3]{%
+    \thispagestyle{empty}%
+    \nointerlineskip
+    \vbox to \textheight{%
+        \offinterlineskip
+        \hbox to \pnpcards@fourimposedwidth{%
+            \ifnum#3=1
+                \rlap{%
+                    \kern\dimexpr\paperwidth/2-1in-\hoffset-\oddsidemargin-0.25pt\relax
+                    \begingroup
+                        \color{gray}%
+                        \vbox to \textheight{%
+                            \offinterlineskip
+                            \leaders\vbox{%
+                                \hbox{\rule{0.5pt}{2mm}}%
+                                \vskip1mm
+                            }\vfill
+                        }%
+                    \endgroup
+                }%
+            \fi
+            \box#1
+            \hskip\pnpcards@fourimposedgutter
+            \box#2\hss
+        }%
+        \vss
+    }%
+    \newpage
+}
+
+\newcommand{\pnpcards@FlushFourImposedPairs}{%
+    \ifnum\pnpcards@fourpaircount>0
+        \ifnum\pnpcards@fourpaircount=1
+            \global\setbox\pnpcards@fourfronttwo=\vbox to \textheight{}%
+            \global\setbox\pnpcards@fourbacktwo=\vbox to \textheight{}%
+        \fi
+        \pnpcards@OutputFourImposedPage
+            \pnpcards@fourfrontone\pnpcards@fourfronttwo{1}%
+        \pnpcards@OutputFourImposedPage
+            \pnpcards@fourbacktwo\pnpcards@fourbackone{0}%
+        \global\pnpcards@fourpaircount=0
+    \fi
+}
+
+\newcommand{\pnpcards@QueueFourImposedFivePair}[2]{%
+    \ifnum\pnpcards@fourpaircount=0
+        \global\setbox\pnpcards@fourfrontone=\box#1
+        \global\setbox\pnpcards@fourbackone=\box#2
+    \else
+        \global\setbox\pnpcards@fourfronttwo=\box#1
+        \global\setbox\pnpcards@fourbacktwo=\box#2
+    \fi
+    \global\advance\pnpcards@fourpaircount by 1
+    \ifnum\pnpcards@fourpaircount=2
+        \pnpcards@FlushFourImposedPairs
+    \fi
+}
+
+\newcommand{\pnpcards@FlushFourImposedSixCards}{%
+    \ifnum\pnpcards@fourSixCardCount>0
+        \ifnum\pnpcards@fourSixCardCount=1
+            \global\setbox\pnpcards@fourSixFrontTwo=\vbox to 95mm{}%
+            \global\setbox\pnpcards@fourSixBackTwo=\vbox to 95mm{}%
+        \fi
+        \global\setbox\pnpcards@fourFiveFrontPage=\vbox to \textheight{%
+            \offinterlineskip
+            \hbox to \textwidth{\box\pnpcards@fourSixFrontOne\hss}%
+            \vbox to 10mm{%
+                \vfil
+                \hbox to \textwidth{%
+                    \begingroup
+                        \color{gray}%
+                        \leaders\hbox{\rule{2mm}{0.5pt}\hskip1mm}\hfill
+                    \endgroup
+                }%
+                \vfil
+            }%
+            \hbox to \textwidth{\box\pnpcards@fourSixFrontTwo\hss}%
+            \vss
+        }%
+        \global\setbox\pnpcards@fourFiveBackPage=\vbox to \textheight{%
+            \offinterlineskip
+            \hbox to \textwidth{\box\pnpcards@fourSixBackOne\hss}%
+            \vskip10mm
+            \hbox to \textwidth{\box\pnpcards@fourSixBackTwo\hss}%
+            \vss
+        }%
+        \global\pnpcards@fourSixCardCount=0
+        \pnpcards@QueueFourImposedFivePair
+            \pnpcards@fourFiveFrontPage\pnpcards@fourFiveBackPage
+    \fi
+}
+
+\newcommand{\pnpcards@CollectFourImposedSixCard}{%
+    \ifnum\pnpcards@fourSixCardCount=0
+        \global\setbox\pnpcards@fourSixFrontOne=\box\pnpcards@frontpage
+        \global\setbox\pnpcards@fourSixBackOne=\box\pnpcards@backpage
+    \else
+        \global\setbox\pnpcards@fourSixFrontTwo=\box\pnpcards@frontpage
+        \global\setbox\pnpcards@fourSixBackTwo=\box\pnpcards@backpage
+    \fi
+    \global\advance\pnpcards@fourSixCardCount by 1
+    \ifnum\pnpcards@fourSixCardCount=2
+        \pnpcards@FlushFourImposedSixCards
+    \fi
+}
+
+\newcommand{\pnpcards@FlushFourImposedAtEnd}{%
+    \pnpcards@FlushFourImposedSixCards
+    \pnpcards@FlushFourImposedPairs
+}
+
+\newcommand{\pnpcards@SetupLayout}{%
+    \setlength{\textwidth}{138mm}%
+    \setlength{\columnwidth}{\textwidth}%
+    \setlength{\linewidth}{\textwidth}%
+    \setlength{\pnpcards@cardheight}{95mm}%
+    \pnpcards@UpdateCardMeasurements
+    \renewcommand{\pnpcards@OutputCard}{\pnpcards@CollectFourImposedSixCard}%
+    \renewcommand{\pnpcards@OutputAFiveCard}{%
+        \pnpcards@QueueFourImposedFivePair
+            \pnpcards@frontpage\pnpcards@backpage
+    }%
+    \pnpcards@supportsAFivetrue
+    \pnpcards@supportsASixtrue
+    \RenewDocumentEnvironment{card}{+O{} m}%
+        {\pnpcards@CardStart{adaptive}{##1}{##2}}{\pnpcards@CardEnd}%
+    \AtEndDocument{\pnpcards@FlushFourImposedAtEnd}%
+}

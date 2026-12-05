@@ -44,10 +44,16 @@ and its fixture/test tasks:
 MANUAL_TESTS=1 rake test
 ```
 
-All root test tasks write JUnit XML results to `out/testresults.xml`,
-replacing the file on each invocation. A full run includes the full test set,
-while fixture and individual-test tasks report only tests selected by that
-task. Skipped manual tests count as passed in the report.
+All root test tasks use short progress output, print failure details and a
+summary, and write JUnit XML results to `out/testresults.xml`, replacing the
+file on each invocation. A full run includes the full test set, while fixture
+and individual-test tasks report only tests selected by that task. Direct
+`LatexTesting.run` calls default to `:short` output and write
+`testresults.xml` in the current working directory unless `junit_report` is
+provided. Skipped manual tests are marked skipped in the JUnit report; console
+summaries count them separately and exclude them from the success-rate
+denominator. Test statuses are green for success, red for failure, and yellow
+for skips.
 
 Each fixture is compiled in a temporary directory. Its successful PDF and
 failed build log are copied under `out/test/`, named after the fixture with
