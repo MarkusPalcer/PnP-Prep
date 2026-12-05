@@ -14,6 +14,8 @@ LAYOUT_BOUNDARY_WITH_TOLERANCE = lambda do |boundary|
 end
 
 A6_PAGE_SIZE = { width: 148.0, height: 105.0 }.freeze
+A5_PAGE_SIZE = { width: A6_PAGE_SIZE[:width], height: A6_PAGE_SIZE[:height] * 2 }.freeze
+
 EXPECTED_PAGE_BORDER = 5.0 # Millimeters
 EXPECTED_AREA_MARGIN = 2.0 # Millimeters
 BOUNDARIES_FOR_PAGE_SIZE = lambda do |page_size|

@@ -1,4 +1,4 @@
-\documentclass[a6cards]{pnpcards}
+\documentclass{pnpcards}[a5cards]
 
 \typeout{pnpcards geometry: paper=\the\paperwidth\space x \the\paperheight}
 
@@ -14,8 +14,9 @@ NORMALBACKMARKER
     \end{card}%
 }
 
+% TODO: Correct number of lines to new page size
 \newcommand{\GeometryCard}{%
-    \begin{card}{A6 geometry}
+    \begin{card}{A5 geometry}
         \GeometryLine{FRONT CONTENT LINE 01}
         \GeometryLine{FRONT CONTENT LINE 02}
         \GeometryLine{FRONT CONTENT LINE 03}
@@ -43,3 +44,4 @@ NORMALBACKMARKER
 \NormalLayoutCard
 
 \end{document}
+
