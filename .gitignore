@@ -429,3 +429,6 @@ TSWLatexianTemp*
 *.pdf
 
 .junie
+!.junie/
+.junie/*
+!.junie/bridge.md

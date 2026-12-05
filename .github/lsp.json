@@ -1,0 +1,13 @@
+{
+  "lspServers": {
+    "ruby-lsp": {
+      "command": "ruby-lsp",
+      "fileExtensions": {
+        ".rb": "ruby",
+        ".rake": "ruby",
+        ".gemspec": "ruby",
+        ".erb": "ruby"
+      }
+    }
+  }
+}

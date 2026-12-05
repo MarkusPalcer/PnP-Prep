@@ -54,6 +54,14 @@ PnP-Prep/
   Ruby LSP extension can start its server from the project bundle.
 - GitHub Copilot CLI loads the project Ruby LSP configuration from
   `.github/lsp.json`, using `ruby-lsp` for `.rb` files.
+- Copilot repository instructions include the shared `AGENTS.md` guidance and
+  `.junie/bridge.md`; both assistants use `kb/index.md` as the knowledge-base
+  entry point.
+- Workspace MCP servers belong in the root `.mcp.json` using the `mcpServers`
+  format. Copilot CLI loads this file; JetBrains MCP settings can use the same
+  JSON, but must be configured separately in the IDE. No Junie-specific
+  project LSP configuration is checked in; `.github/lsp.json` is Copilot's
+  project configuration.
 - The Dockerfile gives the `texlive` user write access to RubyGems' global
   home, allowing it to install gems and write to the global gem cache.
 - Konfiguration in `.devcontainer/`
