@@ -6,7 +6,7 @@
 
 | Größe | Wert | LaTeX-Variable |
 |---|---|---|
-| Layoutoptionen | `a6cards` (Standard): A6 quer, 148 × 105 mm; `a5cards`: A5 hochkant, 148 × 210 mm | Klassenoptionen |
+| Layoutoptionen | `a6cards` (Standard): A6 quer, 148 × 105 mm; `a5cards`: A5 hochkant, 148 × 210 mm; `a5imposed`: zwei A6 quer auf A5 hochkant | Klassenoptionen |
 | Rand | max. 5 mm | `margin=5mm` |
 | Titelbereich | 15 mm | `\pnpcards@titleheight` |
 | Titelbreite | 138 mm ohne bzw. 121 mm mit Referenz | `\pnpcards@contentwidth`, `\pnpcards@titlewithreferencewidth` |
@@ -50,6 +50,17 @@ Vorder- und Rückseiten-Inhaltsbereiche wachsen mit der gewählten Seitenhöhe.
 Eine Karte ohne Überlauf erzeugt genau zwei PDF-Seiten im gewählten Format.
 Die Rückseite ist vollständig unbedruckt — auch vor der nächsten Karte und im
 Debug-Modus; weder Text noch Grafiken oder Rahmen dürfen darauf erscheinen.
+
+`a5imposed` verwendet A5 hochkant als Druckbogen und erhält pro Kartenplatz das
+A6-Querformat einschließlich des bestehenden 5-mm-Rands und der
+Titel-/Inhaltsaufteilung. Zwei Karten stehen untereinander. Für jedes Paar
+erscheint zuerst eine Vorderseiten-Seite (erste Karte oben, zweite unten),
+danach eine Rückseiten-Seite an denselben Positionen. Eine graue, 1px hohe
+Schnittlinie liegt mittig zwischen den beiden A6-Plätzen. Die Schnittlinie
+erscheint auf Vorder- und Rückseiten-Seiten. Bei einer einzelnen letzten Karte
+bleibt der untere Platz leer; die Schnittlinie bleibt vorhanden. Ein Seitenpaar
+wird ausgegeben, sobald zwei Karten gesammelt wurden, oder beim Dokumentende,
+wenn noch eine Karte aussteht.
 
 Der Referenzbereich erscheint nur für eine nicht leere Referenz auf der eigenen Vorderseite und hat im Debug-Modus einen eigenen Rahmen. Fehlende, leere, reine Leerraum- und `\relax`-Referenzen gelten als nicht gesetzt. Die Referenz wird unskaliert mit 9 pt und 11 pt Zeilenabstand auf höchstens zwei Zeilen gesetzt; `WdZ. 567` passt einzeilig und `WdZ. 567 \linebreak Wdz. 567` zweizeilig. Expliziter und automatischer Umbruch sind möglich; nicht passende oder zu lange Referenzen werden abgewiesen.
 

@@ -29,6 +29,7 @@ directory OUT_DIR.join('doc')
 
 CLASSES = Dir[PROJECT_ROOT.join('tex', '*', '*.cls')].freeze
 PACKAGES = Dir[PROJECT_ROOT.join('text', '**', '*.sty')].freeze
+CLASS_SUPPORT = Dir[PROJECT_ROOT.join('tex', 'latex', 'pnpcards', '*.sty')].freeze
 
 Dir[PROJECT_ROOT.join('doc', '**', 'Readme.tex')].each do |file|
   out_path = OUT_DIR.join(Pathname(file) \
@@ -37,7 +38,7 @@ Dir[PROJECT_ROOT.join('doc', '**', 'Readme.tex')].each do |file|
 
   directory out_path.dirname.to_s
 
-  file out_path => [out_path.dirname.to_s, file.to_s] + CLASSES + PACKAGES do
+  file out_path => [out_path.dirname.to_s, file.to_s] + CLASSES + PACKAGES + CLASS_SUPPORT do
     build file, out_path
   end
 
@@ -45,7 +46,7 @@ Dir[PROJECT_ROOT.join('doc', '**', 'Readme.tex')].each do |file|
 end
 
 desc 'Generates the documentation'
-task doc: CLASSES + PACKAGES
+task doc: CLASSES + PACKAGES + CLASS_SUPPORT
 
 task_name_for = lambda do |name, used_names|
   base = name.to_s.downcase.gsub(/[^a-z0-9_-]+/, '_').gsub(/\A[-_]+|[-_]+\z/, '')

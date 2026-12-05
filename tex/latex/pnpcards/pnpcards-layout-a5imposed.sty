@@ -1,0 +1,73 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{pnpcards-layout-a5imposed}[2026/12/05 A5 imposed layout]
+
+\RequirePackage[a5paper,portrait,margin=5mm,noheadfoot]{geometry}
+
+\newbox\pnpcards@imposedfrontone
+\newbox\pnpcards@imposedfronttwo
+\newbox\pnpcards@imposedbackone
+\newbox\pnpcards@imposedbacktwo
+\newcount\pnpcards@imposedcardcount
+\pnpcards@imposedcardcount=0
+
+\newcommand{\pnpcards@OutputImposedPage}[2]{%
+    \thispagestyle{empty}%
+    \nointerlineskip
+    \vbox to \textheight{%
+        \offinterlineskip
+        \hbox to \textwidth{\box#1\hss}%
+        \vbox to 10mm{%
+            \vfil
+            \hbox to \textwidth{%
+                \hskip-5mm
+                \begingroup
+                    \setlength{\fboxrule}{0.5px}%
+                    \setlength{\fboxsep}{0pt}%
+                    \fcolorbox{gray}{gray}{%
+                        \rule{\dimexpr\paperwidth-2\fboxrule\relax}{0pt}%
+                    }%
+                \endgroup
+                \hss
+            }%
+            \vfil
+        }%
+        \hbox to \textwidth{\box#2\hss}%
+        \vss
+    }%
+    \newpage
+}
+
+\newcommand{\pnpcards@FlushImposedCards}{%
+    \ifnum\pnpcards@imposedcardcount>0
+        \ifnum\pnpcards@imposedcardcount=1
+            \global\setbox\pnpcards@imposedfronttwo=\vbox to 95mm{}%
+            \global\setbox\pnpcards@imposedbacktwo=\vbox to 95mm{}%
+        \fi
+        \pnpcards@OutputImposedPage
+            \pnpcards@imposedfrontone\pnpcards@imposedfronttwo
+        \pnpcards@OutputImposedPage
+            \pnpcards@imposedbackone\pnpcards@imposedbacktwo
+        \global\pnpcards@imposedcardcount=0
+    \fi
+}
+
+\newcommand{\pnpcards@CollectImposedCard}{%
+    \ifnum\pnpcards@imposedcardcount=0
+        \global\setbox\pnpcards@imposedfrontone=\box\pnpcards@frontpage
+        \global\setbox\pnpcards@imposedbackone=\box\pnpcards@backpage
+    \else
+        \global\setbox\pnpcards@imposedfronttwo=\box\pnpcards@frontpage
+        \global\setbox\pnpcards@imposedbacktwo=\box\pnpcards@backpage
+    \fi
+    \global\advance\pnpcards@imposedcardcount by 1
+    \ifnum\pnpcards@imposedcardcount=2
+        \pnpcards@FlushImposedCards
+    \fi
+}
+
+\newcommand{\pnpcards@SetupLayout}{%
+    \setlength{\pnpcards@cardheight}{95mm}%
+    \pnpcards@UpdateCardMeasurements
+    \renewcommand{\pnpcards@OutputCard}{\pnpcards@CollectImposedCard}%
+    \AtEndDocument{\pnpcards@FlushImposedCards}%
+}

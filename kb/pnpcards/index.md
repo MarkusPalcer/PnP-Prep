@@ -13,9 +13,11 @@
 
 ## Kurzfakten
 
-- Zieldatei: `tex/latex/pnpcards/pnpcards.cls`
+- Klasse: `tex/latex/pnpcards/pnpcards.cls`; gemeinsamer Kern und Layoutmodule
+  liegen daneben in `tex/latex/pnpcards/`
 - Gewählte Implementierungsvariante: **Variante 1** (Inhalt sammeln + automatisch teilen)
-- Seitenformat: `a6cards` (Standard, A6 quer) oder `a5cards` (A5 hochkant), max. 5 mm Rand
+- Seitenformat: `a6cards` (Standard, A6 quer), `a5cards` (A5 hochkant) oder
+  `a5imposed` (zwei A6-Karten auf A5 hochkant), max. 5 mm Außenrand
 - Titelbereich: 15 mm hoch, nur auf Seite 1
 - Abstand Titel→Inhalt: 2 mm
 - Seitenlimit pro Karte: 2 (4-Seiten-Karte ist für später geplant)

@@ -1,9 +1,13 @@
 # PnP-Prep project bridge
 
 Start project work with [`kb/index.md`](../kb/index.md), then read the relevant
-linked pages. For `pnpcards`, the implementation is
-`tex/latex/pnpcards/pnpcards.cls`; the class uses A6 landscape by default and
-supports A5 portrait with `\documentclass[a5cards]{pnpcards}`.
+linked pages. For `pnpcards`, the class dispatcher is
+`tex/latex/pnpcards/pnpcards.cls`; the shared engine and per-layout modules are
+in the same directory. It supports A6 landscape by default, A5 portrait with
+`\documentclass[a5cards]{pnpcards}`, and A5 imposed two-up output with
+`\documentclass[a5imposed]{pnpcards}`. The imposed mode keeps A6 card areas,
+prints both fronts followed by both backs, adds a gray 1px center cutline, and
+leaves the lower slot blank for an odd final card.
 
 Development and test changes follow the TDD and Red-Green-Refactor guidance in
 [`kb/semantic-anchors.md`](../kb/semantic-anchors.md). Run focused fixtures

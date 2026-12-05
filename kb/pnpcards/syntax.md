@@ -11,11 +11,19 @@
 % Layout explizit wählen
 \documentclass[a6cards]{pnpcards}
 \documentclass[a5cards]{pnpcards}
+\documentclass[a5imposed]{pnpcards}
 ```
 
 `a6cards` erhält das bisherige A6-Querformat (148 × 105 mm) und ist der
 Standard. `a5cards` wählt A5 hochkant (148 × 210 mm). Beide Optionen behalten
 die bisherigen Rand-, Titel- und Abstandsmaße bei.
+
+`a5imposed` setzt zwei Karten im bestehenden A6-Querformat untereinander auf
+eine A5-Hochformatseite. Die Vorderseiten beider Karten werden gemeinsam
+ausgegeben, gefolgt von ihren Rückseiten an denselben Positionen. Eine graue,
+1px hohe Schnittlinie markiert die Mitte. Bei einer ungeraden Kartenzahl bleibt
+der untere Platz des letzten Seitenpaars leer. Seitenpaare werden nach jeweils
+zwei Karten oder am Dokumentende ausgegeben.
 
 ## Karten
 
