@@ -1,0 +1,15 @@
+\documentclass[a4imposed]{pnpcards}
+\newcount\ContentLine
+
+\begin{document}
+\begin{card}{A4 fallback scaling}
+A4-FALLBACK-SCALE-REFERENCE
+\newpage
+\ContentLine=0
+\loop
+    \ifnum\ContentLine<51
+        \advance\ContentLine by 1
+        A4-FALLBACK-SCALE-REFERENCE\par
+\repeat
+\end{card}
+\end{document}

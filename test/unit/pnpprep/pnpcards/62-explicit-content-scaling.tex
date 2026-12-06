@@ -1,0 +1,27 @@
+\documentclass[a6cards]{pnpcards}
+\newcount\ContentLine
+
+\begin{document}
+\begin{a6card}{Explicit scaling}
+FONT-SCALE-REFERENCE
+\newpage
+\ContentLine=0
+\loop
+    \ifnum\ContentLine<27
+        \advance\ContentLine by 1
+        BACK-CONTENT-LINE\ FONT-SCALE-REFERENCE\par
+\repeat
+{\fontsize{20pt}{24pt}\selectfont LOCAL-SCALE-REFERENCE\par}
+\end{a6card}
+
+\begin{a6card}{Minimum size}
+FLOOR-SCALE-REFERENCE
+\newpage
+\ContentLine=0
+\loop
+    \ifnum\ContentLine<30
+        \advance\ContentLine by 1
+        FLOOR-SCALE-REFERENCE\par
+\repeat
+\end{a6card}
+\end{document}

@@ -68,7 +68,7 @@
     \renewcommand{\pnpcards@OutputCard}{\pnpcards@CollectImposedCard}%
     \pnpcards@supportsAFivetrue
     \pnpcards@supportsASixtrue
-    \RenewDocumentEnvironment{card}{+O{} m}%
-        {\pnpcards@CardStart{adaptive}{##1}{##2}}{\pnpcards@CardEnd}%
+    \RenewDocumentEnvironment{card}{+O{} m +b}%
+        {\pnpcards@CardStart{adaptive}{##1}{##2}{##3}}{}%
     \AtEndDocument{\pnpcards@FlushImposedCards}%
 }

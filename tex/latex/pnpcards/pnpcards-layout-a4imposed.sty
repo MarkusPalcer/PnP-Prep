@@ -136,6 +136,10 @@
 
 \newcommand{\pnpcards@SetupLayout}{%
     \setlength{\textwidth}{138mm}%
+    \setlength{\pnpcards@contentwidth}{\textwidth}%
+    \setlength{\pnpcards@titlewithreferencewidth}{%
+        \dimexpr\pnpcards@contentwidth-\pnpcards@referencewidth-\pnpcards@frontgap\relax
+    }%
     \setlength{\columnwidth}{\textwidth}%
     \setlength{\linewidth}{\textwidth}%
     \setlength{\pnpcards@cardheight}{95mm}%
@@ -147,7 +151,7 @@
     }%
     \pnpcards@supportsAFivetrue
     \pnpcards@supportsASixtrue
-    \RenewDocumentEnvironment{card}{+O{} m}%
-        {\pnpcards@CardStart{adaptive}{##1}{##2}}{\pnpcards@CardEnd}%
+    \RenewDocumentEnvironment{card}{+O{} m +b}%
+        {\pnpcards@CardStart{adaptive}{##1}{##2}{##3}}{}%
     \AtEndDocument{\pnpcards@FlushFourImposedAtEnd}%
 }

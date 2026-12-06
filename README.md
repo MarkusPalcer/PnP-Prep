@@ -70,13 +70,20 @@ For the main repository's framework integration, see
 ## pnpcards
 
 The `pnpcards` class creates cards in A6, A5, and imposed layouts. Its card
-content defaults to 10 pt. To use a different content size for every card,
-set it in the document preamble:
+content defaults to 10 pt and automatically scales down as needed, with a
+default minimum of 7 pt. Set either size globally in the document preamble:
 
 ```latex
 \documentclass{pnpcards}
 \SetCardContentFontSize{12pt}
+\SetCardMinimumContentFontSize{8pt}
 ```
 
-The command accepts a TeX point size and must be used before `\begin{document}`.
-It changes card body text only; titles and references keep their own sizing.
+Both commands accept TeX point sizes and must be used before
+`\begin{document}`; the minimum may not exceed the regular size. Explicit
+`\newpage` cards scale front and back independently, while naturally flowing
+content uses one scale across both pages. Imposed adaptive cards retry at A5
+with a fresh scale if the A6 version cannot fit. Local font sizes scale by the
+same ratio as regular text. Titles and references are unchanged. Since
+automatic scaling re-typesets body content, inline `\verb` is not supported;
+use the tested `fancyvrb` `\SaveVerbatim`/`\UseVerbatim` workaround.

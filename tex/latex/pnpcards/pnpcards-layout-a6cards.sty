@@ -5,6 +5,6 @@
 \newcommand{\pnpcards@SetupLayout}{%
     \pnpcards@supportsAFivefalse
     \pnpcards@supportsASixtrue
-    \RenewDocumentEnvironment{card}{+O{} m}%
-        {\pnpcards@CardStart{a6}{##1}{##2}}{\pnpcards@CardEnd}%
+    \RenewDocumentEnvironment{card}{+O{} m +b}%
+        {\pnpcards@CardStart{a6}{##1}{##2}{##3}}{}%
 }

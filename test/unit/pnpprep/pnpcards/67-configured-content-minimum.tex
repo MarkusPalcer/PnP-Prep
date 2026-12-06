@@ -1,0 +1,16 @@
+\documentclass[a5cards]{pnpcards}
+\SetCardMinimumContentFontSize{8pt}
+\newcount\ContentLine
+
+\begin{document}
+\begin{a5card}{Configured minimum}
+CONFIGURED-MINIMUM-REFERENCE
+\newpage
+\ContentLine=0
+\loop
+    \ifnum\ContentLine<60
+        \advance\ContentLine by 1
+        CONFIGURED-MINIMUM-REFERENCE\par
+\repeat
+\end{a5card}
+\end{document}

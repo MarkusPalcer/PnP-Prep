@@ -1,0 +1,17 @@
+\documentclass[a6cards]{pnpcards}
+\newcount\ContentLine
+
+\begin{document}
+\begin{a6card}{Control}
+NATURAL-SCALE-REFERENCE
+\end{a6card}
+
+\begin{a6card}{Natural overflow}
+\ContentLine=0
+\loop
+    \ifnum\ContentLine<55
+        \advance\ContentLine by 1
+        NATURAL-SCALE-REFERENCE\par
+\repeat
+\end{a6card}
+\end{document}

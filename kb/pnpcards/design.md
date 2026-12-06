@@ -77,11 +77,11 @@ führung erscheint nur auf der Vorderseite.
 In `a5imposed` sammelt `a6card` weiterhin zwei Karten für den A5-Druckbogen.
 `a5card` gibt vollständige A5-Vorder- und Rückseiten sofort aus. In
 `a4imposed` werden diese A5-Seitenpaare zusätzlich für die A4-Imposition
-zurückgestellt. Der layoutabhängige Alias `card` wählt A6, wenn der Inhalt bei
-unveränderter Schriftgröße auf beide A6-Seiten passt, und fällt andernfalls auf
-zwei vollständige A5-Seiten zurück. Explizite `\newpage`-Umbrüche bleiben beim
-Rückfall erhalten. Inhalte, die auch beide A5-Seiten übersteigen, verursachen
-einen Kompilierungsfehler.
+zurückgestellt. der layoutabhängige Alias `card` skaliert A6-Inhalt zuerst bis zur Mindestgröße
+und fällt andernfalls auf zwei vollständige A5-Seiten zurück, wobei die
+Skalierung neu berechnet wird. Explizite `\newpage`-Umbrüche bleiben beim
+Rückfall erhalten. Inhalte, die auch bei A5 und Mindestgröße überlaufen,
+verursachen einen Kompilierungsfehler.
 
 Ein unvollständiges A6-Paar bleibt zurückgestellt, während A5-Karten sofort
 ausgegeben werden. Eine A5-Ausgabe kann daher vor dem früher begonnenen,
@@ -89,12 +89,20 @@ unvollständigen A6-Paar erscheinen. `a5cards` und `a6cards` stellen
 entsprechend `a5card` beziehungsweise `a6card` bereit und verwenden `card` als
 Alias. Die globale Body-Schriftgröße ist über
 `\SetCardContentFontSize{<größe>}` in der Präambel einstellbar; standardmäßig
-gilt 10 pt. Automatische Anpassung der Schriftgröße an übergroße Inhalte und
-zugehörige Mindest-/Erforderlich-Größenfehler sind nicht implementiert.
+gilt 10 pt. `\SetCardMinimumContentFontSize{<größe>}` setzt die Mindestgröße,
+standardmäßig 7 pt. Explizite Vorder- und Rückseiten werden unabhängig
+skaliert, natürlich überlaufender Inhalt gemeinsam. Eigene Schriftgrößen im
+Body werden relativ mit skaliert.
 
 Der Referenzbereich erscheint nur für eine nicht leere Referenz auf der eigenen Vorderseite und hat im Debug-Modus einen eigenen Rahmen. Fehlende, leere, reine Leerraum- und `\relax`-Referenzen gelten als nicht gesetzt. Die Referenz wird unskaliert mit 9 pt und 11 pt Zeilenabstand auf höchstens zwei Zeilen gesetzt; `WdZ. 567` passt einzeilig und `WdZ. 567 \linebreak Wdz. 567` zweizeilig. Expliziter und automatischer Umbruch sind möglich; nicht passende oder zu lange Referenzen werden abgewiesen.
 
-Titel bleiben einzeilig und werden pro Karte proportional bis zur verfügbaren Breite oder Höhe vergrößert oder verkleinert. Die feste Basisgröße beträgt 10 pt, die effektive Mindestgröße 7 pt; eine Obergrenze von 10 pt gibt es nicht. Ohne Referenz sind 138 mm, mit Referenz 121 mm verfügbar. Ein Titel, der selbst bei 7 pt nicht passt, verursacht einen gezielten Fehler. Ein leerer Titel bleibt leer; Referenz, Rahmen und Body werden nicht mitskaliert.
+Titel bleiben einzeilig und werden pro Karte proportional bis zur verfügbaren Breite oder Höhe vergrößert oder verkleinert. Die feste Basisgröße beträgt 10 pt, die effektive Mindestgröße 7 pt; eine Obergrenze von 10 pt gibt es nicht. Ohne Referenz sind 138 mm, mit Referenz 121 mm verfügbar. Ein Titel, der selbst bei 7 pt nicht passt, verursacht einen gezielten Fehler. Ein leerer Titel bleibt leer; die Titelanpassung skaliert Referenz, Rahmen und Body nicht mit. Die Body-Skalierung erfolgt unabhängig.
 
-Der Body des `card`-Environments wird beim Einlesen direkt in eine offene `\vbox` gesetzt und erst nach vollständigem Einlesen geteilt und ausgegeben. Text, Absätze, Formatierung, Listen, `tabular` und direkt eingebundene Grafiken sind automatisiert geprüft. Inline-`\verb` ist im Environment getestet; die Kurzform `\Card` tokenisiert ihr Inhaltsargument vorher und verspricht dafür kein rohes `\verb`. `fancyvrb`-gespeicherter Verbatim-Inhalt ist als Workaround geprüft. Floats, Fußnoten und Randnotizen erhalten keine Unterstützungsgarantie.
+Der Body des `card`-Environments wird für Skalierungsversuche und die Ausgabe
+wiederholt gesetzt. Text, Absätze, Formatierung, Listen, `tabular` und direkt
+eingebundene Grafiken sind automatisiert geprüft. Inline-`\verb` ist wegen der
+wiederholten Ausführung nicht unterstützt. `fancyvrb`-gespeicherter
+Verbatim-Inhalt ist als Workaround geprüft. Globale Seiteneffekte können bei
+Skalierungsversuchen mehrfach ausgeführt werden. Floats, Fußnoten und
+Randnotizen erhalten keine Unterstützungsgarantie.
 

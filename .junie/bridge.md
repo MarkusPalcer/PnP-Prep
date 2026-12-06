@@ -16,9 +16,15 @@ cutting guides are gray dashed lines on fronts only. An odd final A6 card leaves
 its lower A5 slot blank; an unmatched final A5 pair prints on the left half of
 A4 with the right half blank.
 Set the global card-body font size in the preamble with
-`\SetCardContentFontSize{12pt}`; it defaults to 10 pt and does not change
-title or reference sizes. Automatic body-font resizing to fit oversized
-content is not implemented.
+`\SetCardContentFontSize{12pt}`; it defaults to 10 pt. Automatic scaling stops
+at 7 pt by default, configurable with `\SetCardMinimumContentFontSize{8pt}`.
+Explicit front/back sections scale independently; natural overflow shares a
+scale. Imposed adaptive cards retry A5 with scaling reset if A6 cannot fit.
+Scaled body text remains within its front/back content area. A4-imposed
+titles use the individual A5 card width. Titles and references are otherwise
+unchanged. Scaling re-typesets bodies, so inline
+`\verb` is unsupported and global side effects may repeat; the saved
+`fancyvrb` workaround remains available.
 
 LatexTesting includes a `latexmk` build callback and accepts custom callbacks.
 Pass `project_root:` and `output_dir:` to `LatexTesting.scan` to run outside

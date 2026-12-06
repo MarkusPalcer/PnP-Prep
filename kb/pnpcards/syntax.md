@@ -38,16 +38,28 @@ auf Vorderseiten.
 
 ## Schriftgröße des Karteninhalts
 
-Der Karteninhalt verwendet standardmäßig 10 pt (die Standardgröße der Klasse).
-Eine andere globale Größe kann nur in der Dokumentpräambel gesetzt werden:
+Der Karteninhalt verwendet standardmäßig 10 pt. Bei Überlauf wird die reguläre
+Schriftgröße automatisch bis zur Mindestgröße verkleinert, standardmäßig 7 pt.
+Beide Werte können nur in der Dokumentpräambel geändert werden:
 
 ```latex
 \documentclass{pnpcards}
 \SetCardContentFontSize{12pt}
+\SetCardMinimumContentFontSize{8pt}
 ```
 
-Das Argument ist eine TeX-Punktgröße. Die Einstellung gilt für den Inhalt aller
-Karten und verändert weder Titel noch Referenzen. Sie gilt für alle Layoutmodi.
+Beide Argumente sind TeX-Punktgrößen; die Mindestgröße darf die reguläre Größe
+nicht überschreiten. Die Einstellung gilt für alle Karten und Layoutmodi und
+verändert weder Titel noch Referenzen. Eigene Body-Schriftgrößen werden mit
+demselben Faktor relativ skaliert.
+
+Mit explizitem `\newpage` werden Vorder- und Rückseite unabhängig skaliert.
+Ohne expliziten Umbruch wird der gesamte Inhalt mit einem gemeinsamen Faktor
+gesetzt. Imposed-`card` versucht zuerst A6; passt der Inhalt dort auch bei der
+Mindestgröße nicht, wird für A5 mit zurückgesetzter Skalierung neu gerechnet.
+Passt der Inhalt auch bei A5 nicht, schlägt der Build fehl. Beim Fit bleibt
+eine kleine Reserve für sichtbare Glyphen, damit der Text innerhalb der
+jeweiligen Inhaltsfläche bleibt.
 
 ## Karten
 
@@ -73,13 +85,12 @@ Karten und verändert weder Titel noch Referenzen. Sie gilt für alle Layoutmodi
 ```
 
 `\BigCard` bezeichnet eine A5-Karte und `\SmallCard` eine A6-Karte. In
-`a5imposed` passt `card` den unskalierten Inhalt zuerst auf zwei A6-Seiten ein
-und verwendet bei Überlauf zwei volle A5-Seiten. Explizite `\newpage`-Umbrüche
-bleiben dabei erhalten; übersteigt der Inhalt auch die A5-Kapazität, schlägt
-der Build fehl. Eine automatische Anpassung der Body-Schriftgröße an
-übergroße Karteninhalte ist nicht implementiert. A5-Karten werden sofort
-ausgegeben; eine unvollständige
-A6-Paar-Ausgabe bleibt zurückgestellt und kann daher später im PDF erscheinen.
+`a5imposed` passt `card` den Inhalt zuerst mit automatischer Skalierung auf
+zwei A6-Seiten ein und verwendet bei Überlauf zwei volle A5-Seiten. Explizite
+`\newpage`-Umbrüche bleiben dabei erhalten; übersteigt der Inhalt auch die
+A5-Kapazität bei der Mindestgröße, schlägt der Build fehl. A5-Karten werden
+sofort ausgegeben; eine unvollständige A6-Paar-Ausgabe bleibt zurückgestellt
+und kann daher später im PDF erscheinen.
 
 ```latex
 % Kurze Karte – passt auf Vorderseite, Rückseite bleibt leer
@@ -121,8 +132,16 @@ Karteninhalt
 
 Referenzen erscheinen ausschließlich auf der eigenen Vorderseite im separaten, unskalierten 15 × 15 mm großen Bereich innerhalb des 5-mm-Rands. Sie verwenden 9 pt mit 11 pt Zeilenabstand und dürfen ein- oder zweizeilig sein: `WdZ. 567` sowie `WdZ. 567 \linebreak Wdz. 567` passen; automatischer Umbruch ist ebenfalls möglich. Mehr als zwei Zeilen oder horizontaler bzw. vertikaler Überlauf führen zu einem Kompilierungsfehler. Der Referenzbereich hat im Debug-Modus eine eigene Rahmenfarbe.
 
-Der Titelbereich ist ohne Referenz 138 mm, mit Referenz 121 mm breit und 15 mm hoch; der Abstand zum Referenzbereich beträgt 2 mm. Titel bleiben einzeilig und werden pro Karte proportional so weit vergrößert oder verkleinert, wie es Breite und Höhe erlauben. Die Titelbasis ist unabhängig von der Dokumentgrundschrift 10 pt; die effektive Mindestgröße beträgt 7 pt, nach oben gibt es keine 10-pt-Grenze. Passt der Titel auch bei 7 pt nicht, folgt ein Kompilierungsfehler. Ein leerer Titel bleibt leer; Referenz und Body bleiben unskaliert.
+Der Titelbereich ist ohne Referenz 138 mm, mit Referenz 121 mm breit und 15 mm hoch; der Abstand zum Referenzbereich beträgt 2 mm. Titel bleiben einzeilig und werden pro Karte proportional so weit vergrößert oder verkleinert, wie es Breite und Höhe erlauben. Die Titelbasis ist unabhängig von der Dokumentgrundschrift 10 pt; die effektive Mindestgröße beträgt 7 pt, nach oben gibt es keine 10-pt-Grenze. Passt der Titel auch bei 7 pt nicht, folgt ein Kompilierungsfehler. Ein leerer Titel bleibt leer; die Titelanpassung skaliert Referenz und Body nicht mit, die Body-Skalierung ist unabhängig.
 
-Der Body der `card`-Umgebung wird beim Einlesen direkt in eine Box gesetzt; die Kartenausgabe beginnt nach `\end{card}`. Text, mehrere Absätze, Formatierungen wie `\textbf`, Listen, `tabular` und direkt eingebundene Grafiken sind automatisiert geprüft. Inline-`\verb` mit Sonderzeichen funktioniert in der `card`-Umgebung, nicht jedoch allgemein im bereits tokenisierten Inhaltsargument von `\Card`.
+Der Body wird für die Größenversuche und die Ausgabe erneut gesetzt. Text,
+mehrere Absätze, Formatierungen wie `\textbf`, Listen, `tabular` und direkt
+eingebundene Grafiken sind automatisiert geprüft. Inline-`\verb` ist wegen
+dieser Wiederholungen nicht unterstützt.
 
-Mehrzeiliges `verbatim` wird nicht allgemein zugesagt. Als getesteter Workaround kann Inhalt mit `fancyvrb` per `\SaveVerbatim` außerhalb und `\UseVerbatim` innerhalb der Karte gespeichert werden. Floats (`figure`/`table`), `\footnote` und `\marginpar` werden nicht unterstützt; sie können verloren gehen oder mit `Float(s) lost` fehlschlagen. Beliebige LaTeX-Konstrukte und Seiteneffekte sind unter der automatischen Kartenaufteilung nicht garantiert.
+Mehrzeiliges `verbatim` wird nicht allgemein zugesagt. Als getesteter Workaround
+kann Inhalt mit `fancyvrb` per `\SaveVerbatim` außerhalb und `\UseVerbatim`
+innerhalb der Karte gespeichert werden. Da Skalierungsversuche den Body
+wiederholt ausführen, können globale Seiteneffekte ebenfalls mehrfach
+auftreten. Floats (`figure`/`table`), `\footnote` und `\marginpar` werden nicht
+unterstützt; sie können verloren gehen oder mit `Float(s) lost` fehlschlagen.

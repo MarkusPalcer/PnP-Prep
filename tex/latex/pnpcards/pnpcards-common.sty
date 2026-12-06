@@ -2,6 +2,7 @@
 \ProvidesPackage{pnpcards-common}[2026/12/05 Shared pnpcards implementation]
 \RequirePackage{environ}
 \RequirePackage{fix-cm}
+\RequirePackage{xfp}
 \RequirePackage{graphicx}
 \RequirePackage{xcolor}
 
@@ -11,13 +12,35 @@
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{0pt}
 
-\newif\ifpnpcards@customcontentfontsize
-\pnpcards@customcontentfontsizefalse
+\newdimen\pnpcards@regularfontsize
+\pnpcards@regularfontsize=10pt
+\newdimen\pnpcards@minimumfontsize
+\pnpcards@minimumfontsize=7pt
 \newcommand{\SetCardContentFontSize}[1]{%
-    \global\pnpcards@customcontentfontsizetrue
-    \gdef\pnpcards@contentfontsize{#1}%
+    \global\pnpcards@regularfontsize=#1\relax
 }
 \@onlypreamble\SetCardContentFontSize
+\newcommand{\SetCardMinimumContentFontSize}[1]{%
+    \global\pnpcards@minimumfontsize=#1\relax
+}
+\@onlypreamble\SetCardMinimumContentFontSize
+\newcommand{\pnpcards@ValidateFontSizes}{%
+    \ifdim\pnpcards@regularfontsize>0pt
+    \else
+        \PackageError{pnpcards}{Regular content font size must be positive}%
+            {Set a positive size with \string\SetCardContentFontSize.}%
+    \fi
+    \ifdim\pnpcards@minimumfontsize>0pt
+    \else
+        \PackageError{pnpcards}{Minimum content font size must be positive}%
+            {Set a positive size with \string\SetCardMinimumContentFontSize.}%
+    \fi
+    \ifdim\pnpcards@minimumfontsize>\pnpcards@regularfontsize
+        \PackageError{pnpcards}{Minimum content font size exceeds regular size}%
+            {Set the minimum content size no higher than the regular content size.}%
+    \fi
+}
+\AtBeginDocument{\pnpcards@ValidateFontSizes}
 
 \newlength{\pnpcards@contentwidth}
 \newlength{\pnpcards@cardtextwidth}
@@ -32,9 +55,24 @@
 \newlength{\pnpcards@backcontenttopinset}
 \newdimen\pnpcards@frontbodyheight
 \newdimen\pnpcards@backbodyheight
+\newdimen\pnpcards@frontfitheight
+\newdimen\pnpcards@backfitheight
+\newdimen\pnpcards@contentbottomreserve
 \newcount\pnpcards@referencelines
 \newcount\pnpcards@cardindex
 \newcount\pnpcards@breakcount
+\newcount\pnpcards@minimumfactor
+\newcount\pnpcards@candidatefactor
+\newcount\pnpcards@lowfactor
+\newcount\pnpcards@highfactor
+\newcount\pnpcards@selectedfactor
+\newcount\pnpcards@frontfactor
+\newcount\pnpcards@backfactor
+\newcount\pnpcards@frontscale
+\newcount\pnpcards@backscale
+\newcount\pnpcards@activefactor
+\newdimen\pnpcards@logicalfontsize
+\newdimen\pnpcards@logicalbaselineskip
 \newif\ifpnpcards@debugframes
 \pnpcards@debugframesfalse
 \setlength{\pnpcards@contentwidth}{\textwidth}
@@ -49,10 +87,24 @@
 \setlength{\pnpcards@frontcontenttopinset}{0.3mm}
 % Align the visible first back line within 1 mm of the content area's top.
 \setlength{\pnpcards@backcontenttopinset}{0.2mm}
+% Scaled glyph ink can extend below the TeX box dimensions used by \vsplit.
+\pnpcards@contentbottomreserve=1.5mm
 \newcommand{\pnpcards@UpdateCardMeasurements}{%
     \pnpcards@frontbodyheight=\dimexpr
         \pnpcards@cardheight-\pnpcards@titleheight-\pnpcards@frontgap\relax
     \pnpcards@backbodyheight=\pnpcards@cardheight
+    \pnpcards@frontfitheight=\pnpcards@frontbodyheight
+    \pnpcards@backfitheight=\pnpcards@backbodyheight
+}
+\newcommand{\pnpcards@SetFitHeights}{%
+    \pnpcards@frontfitheight=\pnpcards@frontbodyheight
+    \pnpcards@backfitheight=\pnpcards@backbodyheight
+    \ifnum\pnpcards@frontfactor<1000
+        \advance\pnpcards@frontfitheight by -\pnpcards@contentbottomreserve
+    \fi
+    \ifnum\pnpcards@backfactor<1000
+        \advance\pnpcards@backfitheight by -\pnpcards@contentbottomreserve
+    \fi
 }
 \pnpcards@UpdateCardMeasurements
 
@@ -79,6 +131,8 @@
 \newif\ifpnpcards@titleminimumheightfailure
 \newif\ifpnpcards@adaptivecard
 \newif\ifpnpcards@cardfits
+\newif\ifpnpcards@scalefound
+\newif\ifpnpcards@badpagecount
 \newif\ifpnpcards@supportsAFive
 \newif\ifpnpcards@supportsASix
 \def\pnpcards@reference{}
@@ -178,11 +232,33 @@
     \endgroup
 }
 
+\newcommand{\pnpcards@ScaledSetFontSize}[3]{%
+    \@defaultunits\@tempdimb#2pt\relax\@nnil
+    \pnpcards@logicalfontsize=\@tempdimb
+    \@defaultunits\@tempskipa#3pt\relax\@nnil
+    \pnpcards@logicalbaselineskip=\@tempskipa
+    \@tempdimb=\dimexpr\@tempdimb*\pnpcards@activefactor/1000\relax
+    \@tempskipa=\dimexpr\@tempskipa*\pnpcards@activefactor/1000\relax
+    \pnpcards@originalsetfontsize{#1}{\the\@tempdimb}{\the\@tempskipa}%
+}
+
+\newcommand{\pnpcards@ActivateBackScale}{%
+    \pnpcards@activefactor=\pnpcards@backfactor
+    \pnpcards@ScaledSetFontSize
+        {\f@linespread}%
+        {\the\pnpcards@logicalfontsize}%
+        {\the\pnpcards@logicalbaselineskip}%
+    \selectfont
+}
+
 \newcommand{\pnpcards@CardExplicitBreak}{%
     \par
     \global\advance\pnpcards@breakcount by 1
     \mark{EXPLICIT-CARD-BREAK}%
     \penalty-10000%
+    \ifnum\pnpcards@breakcount=1
+        \pnpcards@ActivateBackScale
+    \fi
 }
 
 \newcommand{\pnpcards@PageLimitError}{%
@@ -419,7 +495,35 @@
 
 \newcommand{\pnpcards@OutputAFiveCard}{\pnpcards@OutputSequentialCard}
 
-\newcommand{\pnpcards@CardStart}[3]{%
+\newcommand{\pnpcards@TypesetCardBody}{%
+    \pnpcards@SetFitHeights
+    \global\pnpcards@breakcount=0
+    \setbox\pnpcards@cardcontent=\vbox\bgroup
+        \hsize=\pnpcards@cardtextwidth
+        \parindent=0pt
+        \parskip=0pt
+        \let\newpage\pnpcards@CardExplicitBreak
+        \pnpcards@activefactor=\pnpcards@frontfactor
+        \let\pnpcards@originalsetfontsize\set@fontsize
+        \let\set@fontsize\pnpcards@ScaledSetFontSize
+        \fontsize{\the\pnpcards@regularfontsize}%
+            {\dimexpr\pnpcards@regularfontsize*6/5\relax}%
+        \selectfont
+        \pnpcards@cardbody
+        \par
+    \egroup
+}
+
+\newcommand{\pnpcards@ContentMinimumError}{%
+    \PackageError{pnpcards}%
+        {Card \the\pnpcards@cardindex\space exceeds two-page limit\MessageBreak
+         cannot fit at minimum content font size\MessageBreak
+         Minimum: \the\pnpcards@minimumfontsize\MessageBreak
+         Title: \pnpcards@cardtitletext}%
+        {Reduce the content, lower the configured minimum, or use a larger card.}%
+}
+
+\newcommand{\pnpcards@CardStart}[4]{%
     \begingroup
         \pnpcards@adaptivecardfalse
         \def\pnpcards@cardmode{#1}%
@@ -444,23 +548,12 @@
         \fi\fi\fi
         \pnpcards@UpdateCardMeasurements
         \global\advance\pnpcards@cardindex by 1
-        \global\pnpcards@breakcount=0
         \pnpcards@SetReference{#2}%
         \def\pnpcards@cardtitle{#3}%
         \edef\pnpcards@cardtitletext{\detokenize{#3}}%
         \setlength{\pnpcards@cardtextwidth}{\textwidth}%
-        \setbox\pnpcards@cardcontent=\vbox\bgroup
-            \ifpnpcards@customcontentfontsize
-                \fontsize{\pnpcards@contentfontsize}%
-                    {\dimexpr\pnpcards@contentfontsize * 6 / 5\relax}%
-                \selectfont
-            \else
-                \normalsize
-            \fi
-            \hsize=\pnpcards@cardtextwidth
-            \parindent=0pt
-            \parskip=0pt
-            \let\newpage\pnpcards@CardExplicitBreak
+        \long\def\pnpcards@cardbody{#4}%
+        \pnpcards@CardEnd
 }
 
 \newcommand{\pnpcards@TestSplitHeight}[2]{%
@@ -477,15 +570,15 @@
         \pnpcards@cardfitsfalse
     \fi
     \setbox\pnpcards@fitcontent=\copy\pnpcards@cardcontent
-    \setbox\pnpcards@fitfront=\vsplit\pnpcards@fitcontent to \pnpcards@frontbodyheight
-    \pnpcards@TestSplitHeight\pnpcards@fitfront\pnpcards@frontbodyheight
+    \setbox\pnpcards@fitfront=\vsplit\pnpcards@fitcontent to \pnpcards@frontfitheight
+    \pnpcards@TestSplitHeight\pnpcards@fitfront\pnpcards@frontfitheight
     \edef\pnpcards@testbreak{\splitbotmark}%
     \def\pnpcards@expectedbreak{EXPLICIT-CARD-BREAK}%
     \ifx\pnpcards@testbreak\pnpcards@expectedbreak
         \ifvoid\pnpcards@fitcontent
         \else
-            \setbox\pnpcards@fitback=\vsplit\pnpcards@fitcontent to \pnpcards@backbodyheight
-            \pnpcards@TestSplitHeight\pnpcards@fitback\pnpcards@backbodyheight
+            \setbox\pnpcards@fitback=\vsplit\pnpcards@fitcontent to \pnpcards@backfitheight
+            \pnpcards@TestSplitHeight\pnpcards@fitback\pnpcards@backfitheight
             \ifvoid\pnpcards@fitcontent
             \else
                 \pnpcards@cardfitsfalse
@@ -494,8 +587,8 @@
     \else
         \ifvoid\pnpcards@fitcontent
         \else
-            \setbox\pnpcards@fitback=\vsplit\pnpcards@fitcontent to \pnpcards@backbodyheight
-            \pnpcards@TestSplitHeight\pnpcards@fitback\pnpcards@backbodyheight
+            \setbox\pnpcards@fitback=\vsplit\pnpcards@fitcontent to \pnpcards@backfitheight
+            \pnpcards@TestSplitHeight\pnpcards@fitback\pnpcards@backfitheight
             \edef\pnpcards@testbreak{\splitbotmark}%
             \ifx\pnpcards@testbreak\pnpcards@expectedbreak
                 \pnpcards@cardfitsfalse
@@ -508,12 +601,149 @@
     \fi
 }
 
+\newcommand{\pnpcards@TestExplicitFrontFit}{%
+    \pnpcards@cardfitstrue
+    \ifnum\pnpcards@breakcount=1
+    \else
+        \pnpcards@cardfitsfalse
+    \fi
+    \setbox\pnpcards@fitcontent=\copy\pnpcards@cardcontent
+    \setbox\pnpcards@fitfront=\vsplit\pnpcards@fitcontent to \pnpcards@frontfitheight
+    \pnpcards@TestSplitHeight\pnpcards@fitfront\pnpcards@frontfitheight
+    \edef\pnpcards@testbreak{\splitbotmark}%
+    \def\pnpcards@expectedbreak{EXPLICIT-CARD-BREAK}%
+    \ifx\pnpcards@testbreak\pnpcards@expectedbreak
+    \else
+        \pnpcards@cardfitsfalse
+    \fi
+}
+
+\newcommand{\pnpcards@TestExplicitBackFit}{%
+    \pnpcards@cardfitstrue
+    \ifnum\pnpcards@breakcount=1
+    \else
+        \pnpcards@cardfitsfalse
+    \fi
+    \setbox\pnpcards@fitcontent=\copy\pnpcards@cardcontent
+    \setbox\pnpcards@fitfront=\vsplit\pnpcards@fitcontent to \pnpcards@frontfitheight
+    \pnpcards@TestSplitHeight\pnpcards@fitfront\pnpcards@frontfitheight
+    \edef\pnpcards@testbreak{\splitbotmark}%
+    \def\pnpcards@expectedbreak{EXPLICIT-CARD-BREAK}%
+    \ifx\pnpcards@testbreak\pnpcards@expectedbreak
+        \ifvoid\pnpcards@fitcontent
+        \else
+            \setbox\pnpcards@fitback=\vsplit\pnpcards@fitcontent to \pnpcards@backfitheight
+            \pnpcards@TestSplitHeight\pnpcards@fitback\pnpcards@backfitheight
+            \ifvoid\pnpcards@fitcontent
+            \else
+                \pnpcards@cardfitsfalse
+            \fi
+        \fi
+    \else
+        \pnpcards@cardfitsfalse
+    \fi
+}
+
+\newcommand{\pnpcards@TryNaturalScale}{%
+    \pnpcards@frontfactor=\pnpcards@candidatefactor
+    \pnpcards@backfactor=\pnpcards@candidatefactor
+    \pnpcards@TypesetCardBody
+    \ifnum\pnpcards@breakcount=0
+        \pnpcards@TestCardFit
+    \else
+        \pnpcards@cardfitsfalse
+    \fi
+}
+
+\newcommand{\pnpcards@TryExplicitFrontScale}{%
+    \pnpcards@frontfactor=\pnpcards@candidatefactor
+    \pnpcards@backfactor=1000
+    \pnpcards@TypesetCardBody
+    \pnpcards@TestExplicitFrontFit
+}
+
+\newcommand{\pnpcards@TryExplicitBackScale}{%
+    \pnpcards@frontfactor=\pnpcards@frontscale
+    \pnpcards@backfactor=\pnpcards@candidatefactor
+    \pnpcards@TypesetCardBody
+    \pnpcards@TestExplicitBackFit
+}
+
+\newcommand{\pnpcards@FindScale}[1]{%
+    \pnpcards@scalefoundfalse
+    \pnpcards@candidatefactor=1000
+    #1%
+    \ifpnpcards@cardfits
+        \pnpcards@selectedfactor=1000
+        \pnpcards@scalefoundtrue
+    \else
+        \pnpcards@candidatefactor=\pnpcards@minimumfactor
+        #1%
+        \ifpnpcards@cardfits
+            \pnpcards@lowfactor=\pnpcards@minimumfactor
+            \pnpcards@highfactor=1000
+            \loop
+                \ifnum\numexpr\pnpcards@highfactor-\pnpcards@lowfactor\relax>1
+                    \pnpcards@candidatefactor=\numexpr
+                        (\pnpcards@lowfactor+\pnpcards@highfactor)/2\relax
+                    #1%
+                    \ifpnpcards@cardfits
+                        \pnpcards@lowfactor=\pnpcards@candidatefactor
+                    \else
+                        \pnpcards@highfactor=\pnpcards@candidatefactor
+                    \fi
+            \repeat
+            \pnpcards@selectedfactor=\pnpcards@lowfactor
+            \pnpcards@scalefoundtrue
+        \fi
+    \fi
+}
+
+\newcommand{\pnpcards@FindCardScales}{%
+    \pnpcards@minimumfactor=\fpeval{%
+        ceil(\strip@pt\pnpcards@minimumfontsize/
+             \strip@pt\pnpcards@regularfontsize*1000)}\relax
+    \pnpcards@frontfactor=1000
+    \pnpcards@backfactor=1000
+    \pnpcards@TypesetCardBody
+    \ifnum\pnpcards@breakcount>1
+        \pnpcards@badpagecounttrue
+        \pnpcards@cardfitsfalse
+    \else
+        \pnpcards@badpagecountfalse
+        \ifnum\pnpcards@breakcount=1
+            \pnpcards@FindScale\pnpcards@TryExplicitFrontScale
+            \ifpnpcards@scalefound
+                \pnpcards@frontscale=\pnpcards@selectedfactor
+                \pnpcards@FindScale\pnpcards@TryExplicitBackScale
+                \ifpnpcards@scalefound
+                    \pnpcards@backscale=\pnpcards@selectedfactor
+                    \pnpcards@cardfitstrue
+                \else
+                    \pnpcards@cardfitsfalse
+                \fi
+            \else
+                \pnpcards@cardfitsfalse
+            \fi
+        \else
+            \pnpcards@FindScale\pnpcards@TryNaturalScale
+            \ifpnpcards@scalefound
+                \pnpcards@frontscale=\pnpcards@selectedfactor
+                \pnpcards@backscale=\pnpcards@selectedfactor
+                \pnpcards@cardfitstrue
+            \else
+                \pnpcards@cardfitsfalse
+            \fi
+        \fi
+    \fi
+}
+
 \newcommand{\pnpcards@RenderCard}{%
     \ifnum\pnpcards@breakcount>1
         \pnpcards@PageLimitError
     \fi
-    \setbox\pnpcards@frontcontent=\vsplit\pnpcards@cardcontent to \pnpcards@frontbodyheight
-    \pnpcards@CheckSplitHeight\pnpcards@frontcontent\pnpcards@frontbodyheight
+    \setbox\pnpcards@frontcontent=\vsplit\pnpcards@cardcontent to \pnpcards@frontfitheight
+    \pnpcards@CheckSplitHeight\pnpcards@frontcontent\pnpcards@frontfitheight
     \edef\pnpcards@actualbreak{\splitbotmark}%
     \def\pnpcards@expectedbreak{EXPLICIT-CARD-BREAK}%
     \newif\ifpnpcards@explicitbreak
@@ -528,8 +758,8 @@
         \ifvoid\pnpcards@cardcontent
             \setbox\pnpcards@backpage=\vbox to \pnpcards@cardheight{}%
         \else
-            \setbox\pnpcards@backcontent=\vsplit\pnpcards@cardcontent to \pnpcards@backbodyheight
-            \pnpcards@CheckSplitHeight\pnpcards@backcontent\pnpcards@backbodyheight
+            \setbox\pnpcards@backcontent=\vsplit\pnpcards@cardcontent to \pnpcards@backfitheight
+            \pnpcards@CheckSplitHeight\pnpcards@backcontent\pnpcards@backfitheight
             \pnpcards@PrintBack{\pnpcards@backcontent}%
             \ifvoid\pnpcards@cardcontent
             \else
@@ -541,8 +771,8 @@
         \ifvoid\pnpcards@cardcontent
             \setbox\pnpcards@backpage=\vbox to \pnpcards@cardheight{}%
         \else
-            \setbox\pnpcards@backcontent=\vsplit\pnpcards@cardcontent to \pnpcards@backbodyheight
-            \pnpcards@CheckSplitHeight\pnpcards@backcontent\pnpcards@backbodyheight
+            \setbox\pnpcards@backcontent=\vsplit\pnpcards@cardcontent to \pnpcards@backfitheight
+            \pnpcards@CheckSplitHeight\pnpcards@backcontent\pnpcards@backfitheight
             \edef\pnpcards@actualbreak{\splitbotmark}%
             \ifx\pnpcards@actualbreak\pnpcards@expectedbreak
                 \pnpcards@PageLimitError
@@ -558,27 +788,55 @@
 }
 
 \newcommand{\pnpcards@CardEnd}{%
-    \par
-    \egroup
+    \pnpcards@FindCardScales
     \ifpnpcards@adaptivecard
-        \pnpcards@TestCardFit
-        \ifpnpcards@cardfits
-            \pnpcards@RenderCard
+        \ifpnpcards@badpagecount
+            \pnpcards@PageLimitError
         \else
-            \pnpcards@cardheight=\textheight
-            \pnpcards@UpdateCardMeasurements
-            \let\pnpcards@OutputCard\pnpcards@OutputAFiveCard
-            \pnpcards@RenderCard
+            \ifpnpcards@cardfits
+                \pnpcards@frontfactor=\pnpcards@frontscale
+                \pnpcards@backfactor=\pnpcards@backscale
+                \pnpcards@TypesetCardBody
+                \pnpcards@RenderCard
+            \else
+                \pnpcards@cardheight=\textheight
+                \pnpcards@UpdateCardMeasurements
+                \let\pnpcards@OutputCard\pnpcards@OutputAFiveCard
+                \pnpcards@FindCardScales
+                \ifpnpcards@badpagecount
+                    \pnpcards@PageLimitError
+                \else
+                    \ifpnpcards@cardfits
+                        \pnpcards@frontfactor=\pnpcards@frontscale
+                        \pnpcards@backfactor=\pnpcards@backscale
+                        \pnpcards@TypesetCardBody
+                        \pnpcards@RenderCard
+                    \else
+                        \pnpcards@ContentMinimumError
+                    \fi
+                \fi
+            \fi
         \fi
     \else
-        \pnpcards@RenderCard
+        \ifpnpcards@badpagecount
+            \pnpcards@PageLimitError
+        \else
+            \ifpnpcards@cardfits
+                \pnpcards@frontfactor=\pnpcards@frontscale
+                \pnpcards@backfactor=\pnpcards@backscale
+                \pnpcards@TypesetCardBody
+                \pnpcards@RenderCard
+            \else
+                \pnpcards@ContentMinimumError
+            \fi
+        \fi
     \fi
     \endgroup
 }
 
-\NewDocumentEnvironment{card}{+O{} m}{\pnpcards@CardStart{a6}{#1}{#2}}{\pnpcards@CardEnd}
-\NewDocumentEnvironment{a5card}{+O{} m}{\pnpcards@CardStart{a5}{#1}{#2}}{\pnpcards@CardEnd}
-\NewDocumentEnvironment{a6card}{+O{} m}{\pnpcards@CardStart{a6}{#1}{#2}}{\pnpcards@CardEnd}
+\NewDocumentEnvironment{card}{+O{} m +b}{\pnpcards@CardStart{a6}{#1}{#2}{#3}}{}
+\NewDocumentEnvironment{a5card}{+O{} m +b}{\pnpcards@CardStart{a5}{#1}{#2}{#3}}{}
+\NewDocumentEnvironment{a6card}{+O{} m +b}{\pnpcards@CardStart{a6}{#1}{#2}{#3}}{}
 
 \newcommand{\Card}[3][]{%
     \begin{card}[#1]{#2}%

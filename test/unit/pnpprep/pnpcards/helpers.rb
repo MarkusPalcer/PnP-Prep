@@ -158,6 +158,11 @@ PDF_BODY_LINES = lambda do |page, first_marker|
 
   LatexTesting::Assertion::Execution::PDFExecution::TextLineExtractor.new(page).send(:build_lines, runs[start..])
 end
+PDF_BODY_BOUNDARIES = lambda do |page, first_marker|
+  PDF_BODY_LINES.call(page, first_marker).map do |line|
+    page.convert_unit(line.boundary, LatexTesting::TargetUnit::MILLIMETERS)
+  end
+end
 TITLE_TEXT_BOUNDARY_TOLERANCE = LAYOUT_BOUNDARY_TOLERANCE # Millimeters
 TITLE_TEXT_BOUNDARY_WITH_TOLERANCE = lambda do |boundary|
   LatexTesting::Boundary.new(

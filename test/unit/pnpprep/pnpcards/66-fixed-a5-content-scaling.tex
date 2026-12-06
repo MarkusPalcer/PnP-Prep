@@ -1,0 +1,15 @@
+\documentclass[a5cards]{pnpcards}
+\newcount\ContentLine
+
+\begin{document}
+\begin{a5card}{Fixed A5 scaling}
+FIXED-A5-SCALE-REFERENCE
+\newpage
+\ContentLine=0
+\loop
+    \ifnum\ContentLine<55
+        \advance\ContentLine by 1
+        FIXED-A5-SCALE-REFERENCE\par
+\repeat
+\end{a5card}
+\end{document}
