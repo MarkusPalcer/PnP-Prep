@@ -15,7 +15,10 @@ and imposed two-up; back-page order is reversed for short-edge duplex. Both
 cutting guides are gray dashed lines on fronts only. An odd final A6 card leaves
 its lower A5 slot blank; an unmatched final A5 pair prints on the left half of
 A4 with the right half blank.
-Body-font resizing is not implemented.
+Set the global card-body font size in the preamble with
+`\SetCardContentFontSize{12pt}`; it defaults to 10 pt and does not change
+title or reference sizes. Automatic body-font resizing to fit oversized
+content is not implemented.
 
 LatexTesting includes a `latexmk` build callback and accepts custom callbacks.
 Pass `project_root:` and `output_dir:` to `LatexTesting.scan` to run outside

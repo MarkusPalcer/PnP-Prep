@@ -21,6 +21,7 @@
 | Klassenoption `a5cards` | Verwendet A5 hochkant (148 × 210 mm) |
 | Klassenoption `a5imposed` | Zwei A6-Karten untereinander auf A5 hochkant; Vorderseiten gemeinsam, dann Rückseiten |
 | Klassenoption `a4imposed` | Zwei A5-Seitenpaare nebeneinander auf A4 quer; Rückseitenreihenfolge für Duplexdruck umgekehrt |
+| `\SetCardContentFontSize{<größe>}` | Setzt global die Body-Schriftgröße in der Präambel; Standard: 10 pt |
 | `\begin{a5card}[Referenz]{Titel} ... \end{a5card}` / `\BigCard` | Explizite A5-Karte in `a5cards`, `a5imposed` und `a4imposed` |
 | `\begin{a6card}[Referenz]{Titel} ... \end{a6card}` / `\SmallCard` | Explizite A6-Karte in `a6cards`, `a5imposed` und `a4imposed` |
 | `\begin{card}[Referenz]{Titel} ... \end{card}` | Alias je nach Layout; wählt in `a5imposed` und `a4imposed` A6 oder A5 nach Overflow |
@@ -62,7 +63,7 @@ dem Laden von `geometry`; Layoutmaße für Inhaltsboxen werden anschließend aus
 
 ### Kernmechanismus (`card`-Umgebung)
 
-1. `card` erhält einen dokumentweit fortlaufenden Index ab 1, sichert Titel und Referenz lokal und liest den Body direkt in eine offene `\vbox` (`\pnpcards@cardcontent`); erst nach dem vollständigen Body beginnt die Kartenausgabe. `\Card` delegiert und zählt genau einmal; sein Inhaltsargument wird davor normal tokenisiert.
+1. `card` erhält einen dokumentweit fortlaufenden Index ab 1, sichert Titel und Referenz lokal und liest den Body mit der global gesetzten Inhalts-Schriftgröße direkt in eine offene `\vbox` (`\pnpcards@cardcontent`); erst nach dem vollständigen Body beginnt die Kartenausgabe. `\Card` delegiert und zählt genau einmal; sein Inhaltsargument wird davor normal tokenisiert.
 2. Explizite Umbrüche werden beim Einsammeln gezählt; bereits zwei `\newpage` erzeugen einen Seitenlimitfehler, auch wenn Bereiche leer sind oder der letzte Umbruch am Ende steht.
 3. `\vsplit` teilt bei `\pnpcards@frontbodyheight` → `\pnpcards@frontcontent`; `\splitbotmark` erkennt einen expliziten Break (`EXPLICIT-CARD-BREAK`). Die tatsächliche Packbarkeit der Splitbox wird unter Berücksichtigung schrumpfbarer Abstände geprüft.
 4. Die Vorder- und Rückseite werden als Boxen gerendert. Bei leerem Rest wird eine leere Rückseitenbox erzeugt. Das Layout entscheidet anschließend über Ausgabe oder Sammlung.
@@ -117,7 +118,9 @@ auch auf A5 nicht, bleibt der Build-Fehler mit Kartenindex und Titel bestehen.
 zweiten A6-Mitglied oder bis zum Dokumentende zurückgestellt. `a4imposed`
 stellt vollständige A5-Seitenpaare zusätzlich zurück, bis ein zweites Paar
 bereit ist. Dadurch kann die Ausgabereihenfolge von der Quellreihenfolge
-abweichen. Body-Font-Resizing und Mindest-/Erforderlich-Fontgrößen-Diagnostik
-sind für ein separates Ticket vorgesehen.
+abweichen. Die globale Body-Schriftgröße ist mit
+`\SetCardContentFontSize{<größe>}` in der Präambel einstellbar; der
+Standardwert ist 10 pt. Automatische Anpassung der Schriftgröße an übergroße
+Inhalte und Mindest-/Erforderlich-Größenfehler sind nicht implementiert.
 
 

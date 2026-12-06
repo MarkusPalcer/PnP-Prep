@@ -66,3 +66,17 @@ For framework DSL details and its RSpec suite, see the
 [LatexTesting documentation](gems/latextesting/doc/README.md).
 For the main repository's framework integration, see
 [LatexTesting in PnP-Prep](doc/latextesting-integration.md).
+
+## pnpcards
+
+The `pnpcards` class creates cards in A6, A5, and imposed layouts. Its card
+content defaults to 10 pt. To use a different content size for every card,
+set it in the document preamble:
+
+```latex
+\documentclass{pnpcards}
+\SetCardContentFontSize{12pt}
+```
+
+The command accepts a TeX point size and must be used before `\begin{document}`.
+It changes card body text only; titles and references keep their own sizing.

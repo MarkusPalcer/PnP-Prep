@@ -1,6 +1,7 @@
 \NeedsTeXFormat{LaTeX2e}
 \ProvidesPackage{pnpcards-common}[2026/12/05 Shared pnpcards implementation]
 \RequirePackage{environ}
+\RequirePackage{fix-cm}
 \RequirePackage{graphicx}
 \RequirePackage{xcolor}
 
@@ -9,6 +10,14 @@
 \setlength{\topskip}{0pt}
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{0pt}
+
+\newif\ifpnpcards@customcontentfontsize
+\pnpcards@customcontentfontsizefalse
+\newcommand{\SetCardContentFontSize}[1]{%
+    \global\pnpcards@customcontentfontsizetrue
+    \gdef\pnpcards@contentfontsize{#1}%
+}
+\@onlypreamble\SetCardContentFontSize
 
 \newlength{\pnpcards@contentwidth}
 \newlength{\pnpcards@cardtextwidth}
@@ -441,6 +450,13 @@
         \edef\pnpcards@cardtitletext{\detokenize{#3}}%
         \setlength{\pnpcards@cardtextwidth}{\textwidth}%
         \setbox\pnpcards@cardcontent=\vbox\bgroup
+            \ifpnpcards@customcontentfontsize
+                \fontsize{\pnpcards@contentfontsize}%
+                    {\dimexpr\pnpcards@contentfontsize * 6 / 5\relax}%
+                \selectfont
+            \else
+                \normalsize
+            \fi
             \hsize=\pnpcards@cardtextwidth
             \parindent=0pt
             \parskip=0pt

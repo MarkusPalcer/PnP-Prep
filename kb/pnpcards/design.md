@@ -87,8 +87,10 @@ Ein unvollständiges A6-Paar bleibt zurückgestellt, während A5-Karten sofort
 ausgegeben werden. Eine A5-Ausgabe kann daher vor dem früher begonnenen,
 unvollständigen A6-Paar erscheinen. `a5cards` und `a6cards` stellen
 entsprechend `a5card` beziehungsweise `a6card` bereit und verwenden `card` als
-Alias. Body-Font-Resizing und zugehörige Mindest-/Erforderlich-Größenfehler
-sind für ein separates Ticket vorgesehen.
+Alias. Die globale Body-Schriftgröße ist über
+`\SetCardContentFontSize{<größe>}` in der Präambel einstellbar; standardmäßig
+gilt 10 pt. Automatische Anpassung der Schriftgröße an übergroße Inhalte und
+zugehörige Mindest-/Erforderlich-Größenfehler sind nicht implementiert.
 
 Der Referenzbereich erscheint nur für eine nicht leere Referenz auf der eigenen Vorderseite und hat im Debug-Modus einen eigenen Rahmen. Fehlende, leere, reine Leerraum- und `\relax`-Referenzen gelten als nicht gesetzt. Die Referenz wird unskaliert mit 9 pt und 11 pt Zeilenabstand auf höchstens zwei Zeilen gesetzt; `WdZ. 567` passt einzeilig und `WdZ. 567 \linebreak Wdz. 567` zweizeilig. Expliziter und automatischer Umbruch sind möglich; nicht passende oder zu lange Referenzen werden abgewiesen.
 

@@ -36,6 +36,19 @@ Dokumentende eines übrig, steht es links und die rechte Hälfte bleibt leer.
 Die graue gestrichelte Schnittführung zwischen den A5-Seiten erscheint nur
 auf Vorderseiten.
 
+## Schriftgröße des Karteninhalts
+
+Der Karteninhalt verwendet standardmäßig 10 pt (die Standardgröße der Klasse).
+Eine andere globale Größe kann nur in der Dokumentpräambel gesetzt werden:
+
+```latex
+\documentclass{pnpcards}
+\SetCardContentFontSize{12pt}
+```
+
+Das Argument ist eine TeX-Punktgröße. Die Einstellung gilt für den Inhalt aller
+Karten und verändert weder Titel noch Referenzen. Sie gilt für alle Layoutmodi.
+
 ## Karten
 
 ### Explizite A5-/A6-Umgebungen
@@ -63,8 +76,9 @@ auf Vorderseiten.
 `a5imposed` passt `card` den unskalierten Inhalt zuerst auf zwei A6-Seiten ein
 und verwendet bei Überlauf zwei volle A5-Seiten. Explizite `\newpage`-Umbrüche
 bleiben dabei erhalten; übersteigt der Inhalt auch die A5-Kapazität, schlägt
-der Build fehl. Body-Font-Resizing ist nicht Teil dieses Verhaltens und wird
-separat implementiert. A5-Karten werden sofort ausgegeben; eine unvollständige
+der Build fehl. Eine automatische Anpassung der Body-Schriftgröße an
+übergroße Karteninhalte ist nicht implementiert. A5-Karten werden sofort
+ausgegeben; eine unvollständige
 A6-Paar-Ausgabe bleibt zurückgestellt und kann daher später im PDF erscheinen.
 
 ```latex
