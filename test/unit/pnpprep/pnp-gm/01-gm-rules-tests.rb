@@ -32,4 +32,25 @@ fixture 'GM Rules' do
 
     raise("The GM rule has gaps across consecutive items at raster rows #{missing_rows}") unless missing_rows.empty?
   end
+  test 'Itemize bullets have equal vertical spacing' do
+    page = generated_pdf.pages.first
+    item_texts = [
+      'pre-item',
+      'ordinary item retains',
+      'first ruled item',
+      'second ruled item',
+      'third ruled item',
+      'regular item after',
+      'post-item'
+    ]
+    item_lines = item_texts.map do |text|
+      page.text_lines.find { |line| line.text.include?(text) }
+    end
+    raise('Could not find every itemize item text line') if item_lines.any?(&:nil?)
+
+    item_centers = item_lines.map { |line| (line.boundary.top + line.boundary.bottom) / 2 }
+    distances = item_centers.each_cons(2).map { |first, second| second - first }
+
+    raise("Itemize items have inconsistent vertical spacing: #{distances}") if distances.max - distances.min > 1
+  end
 end

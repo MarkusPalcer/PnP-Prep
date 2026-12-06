@@ -71,6 +71,9 @@ configurations are not automatically synchronized by Junie.
 `pnpprep` GM notes use a standalone black vertical rule beside `gm` paragraphs;
 `\gmnote` is the inline shortcut. `\gmitem` extends standard `itemize` items
 with a rule beside the bullet, and consecutive GM items render as one
-uninterrupted rule. The automated continuity assertion uses `page.to_image`.
-Keep test definitions beside their `.tex` sources, one fixture per
+uninterrupted rule. Bullet spacing remains equal between regular and GM items;
+the rule extends across list spacing only when the previous item is also a GM
+item. The regression and continuity assertions in `01-gm-rules-tests.rb` check
+these behaviors, with continuity measured using `page.to_image`. Keep test
+definitions beside their `.tex` sources, one fixture per
 `<tex-basename>-tests.rb` file.

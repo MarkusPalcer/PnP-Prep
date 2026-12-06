@@ -20,34 +20,30 @@
 \makeatletter
 \newcommand{\pnp@gmitemlabel}[1]{%
   \makebox[0pt][r]{%
-    \smash{\raisebox{\dimexpr-\baselineskip/2\relax}{%
-      \rule{1.5pt}{\dimexpr\baselineskip+\baselineskip/20\relax}%
-    }}%
+    \smash{%
+      \ifpnp@gmitemprevious
+        % Extend toward the preceding GM item without changing list spacing.
+        \vrule width 1.5pt
+          height \dimexpr\baselineskip/2+\baselineskip/20+\itemsep+\parskip\relax
+          depth \dimexpr\baselineskip/2\relax
+      \else
+        \vrule width 1.5pt
+          height \dimexpr\baselineskip/2+\baselineskip/20\relax
+          depth \dimexpr\baselineskip/2\relax
+      \fi
+    }%
     \hspace{0.3em}%
   }#1%
 }
 
 \newif\ifpnp@gmitemprevious
 \newif\ifpnp@gmitemnext
-\newskip\pnp@gm@saveditemsep
 \let\pnp@gm@original@item\@item
 \def\@item[#1]{%
   \if@newlist
     \pnp@gmitempreviousfalse
   \fi
-  \ifpnp@gmitemprevious
-    \ifpnp@gmitemnext
-      % Cancel paragraph spacing with list spacing so adjacent rule segments meet.
-      \pnp@gm@saveditemsep=\itemsep
-      \itemsep=-\parskip
-      \pnp@gm@original@item[#1]%
-      \itemsep=\pnp@gm@saveditemsep
-    \else
-      \pnp@gm@original@item[#1]%
-    \fi
-  \else
-    \pnp@gm@original@item[#1]%
-  \fi
+  \pnp@gm@original@item[#1]%
   \ifpnp@gmitemnext
     \pnp@gmitemprevioustrue
   \else

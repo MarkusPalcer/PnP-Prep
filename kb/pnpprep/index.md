@@ -26,7 +26,10 @@ pnpcards ist eine separate neue Klasse und hängt nicht von pnpprep ab.
 schwarzen vertikalen Linie links neben dem Absatz bereit. `\gmitem` ist eine
 Erweiterung von `\item` für normale `itemize`-Umgebungen; aufeinanderfolgende
 `\gmitem`-Einträge zeigen eine durchgehende Linie links neben den
-Aufzählungspunkten.
+Aufzählungspunkten. Die Abstände zwischen Aufzählungspunkten sollen gleich
+bleiben, unabhängig davon, ob benachbarte Einträge `\gmitem` oder `\item`
+verwenden. Der Test `Itemize bullets have equal vertical spacing` in
+`test/unit/pnpprep/pnp-gm/01-gm-rules-tests.rb` prüft dieses Verhalten.
 
 ## Blueprint-System
 
