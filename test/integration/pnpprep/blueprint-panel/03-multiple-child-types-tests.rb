@@ -1,0 +1,16 @@
+fixture "Integration: Multiple Child Types" do
+    file "03-multiple-child-types.tex"
+    manual_test "The panel title is 'Parent'."
+    manual_test "The panel shows 'Parent: Goblin'."
+    manual_test "The panel shows 'Weapon: Sword'."
+    manual_test "The panel shows 'AT: 12'."
+    manual_test "The panel shows 'PA: 8'."
+    manual_test "The panel shows 'TP: 1W+2'."
+    manual_test "The panel shows 'INI: 8'."
+    manual_test "The panel shows 'Armor: Leather Armor'."
+    manual_test "The panel shows 'RS: 2'."
+    manual_test "The parent content appears inside the panel."
+    manual_test "Both child types appear inside the panel."
+    manual_test "Child order is preserved."
+    manual_test "Field values of each child do not overwrite each other."
+end

@@ -30,7 +30,9 @@ LatexTesting includes a `latexmk` build callback and accepts custom callbacks.
 Pass `project_root:` and `output_dir:` to `LatexTesting.scan` to run outside
 the framework's load-time working directory; the callback receives the
 original source and a temporary output directory and returns success plus PDF
-and log filenames. See
+and log filenames. PDF page proxies expose `to_image(dpi: 300)`, which uses
+Ghostscript and returns a `ChunkyPNG::Image` for format-independent pixel
+inspection. See
 [`doc/latextesting-integration.md`](../doc/latextesting-integration.md) for
 the TeX Live Docker/devcontainer prerequisites.
 
@@ -65,3 +67,10 @@ JSON, but must be configured for the project in the IDE. Copilot's project LSP
 configuration is [`.github/lsp.json`](../.github/lsp.json); reuse its
 `ruby-lsp` command in JetBrains if configuring an LSP there. These tool
 configurations are not automatically synchronized by Junie.
+
+`pnpprep` GM notes use a standalone black vertical rule beside `gm` paragraphs;
+`\gmnote` is the inline shortcut. `\gmitem` extends standard `itemize` items
+with a rule beside the bullet, and consecutive GM items render as one
+uninterrupted rule. The automated continuity assertion uses `page.to_image`.
+Keep test definitions beside their `.tex` sources, one fixture per
+`<tex-basename>-tests.rb` file.

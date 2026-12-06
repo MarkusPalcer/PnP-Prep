@@ -4,7 +4,8 @@
 
 Die Umgebung \verb|gm| dient dazu, Informationen hervorzuheben, die ausschließlich für den Spielleiter bestimmt sind.
 
-Sie erzeugt einen vertikalen Balken am linken Rand und hebt den Inhalt dadurch deutlich vom eigentlichen Abenteuertext ab.
+Sie setzt links neben den Absatz eine schwarze vertikale Linie. Es wird kein
+Kasten mit weiteren, unsichtbaren Seitenrändern gezeichnet.
 
 \subsubsection*{Syntax}
 
@@ -57,3 +58,19 @@ Er eignet sich besonders für kurze Hinweise.
 \paragraph{Ergebnis}
 
 \gmnote{Der Wirt lügt über seine Vergangenheit.}
+
+\subsection{Der Befehl \texttt{\textbackslash gmitem}}
+
+\verb|\gmitem| verhält sich innerhalb einer normalen \verb|itemize|-Umgebung
+wie \verb|\item|, setzt aber links neben den Aufzählungspunkt eine vertikale
+Linie. Aufeinanderfolgende \verb|\gmitem|-Einträge bilden eine durchgehende
+Linie. Normale \verb|\item|-Einträge behalten ihr unverändertes Aussehen.
+
+\subsubsection*{Syntax}
+
+\begin{Verbatim}
+\begin{itemize}
+    \gmitem Spielleiterhinweis
+    \gmitem Weiterer Spielleiterhinweis
+\end{itemize}
+\end{Verbatim}

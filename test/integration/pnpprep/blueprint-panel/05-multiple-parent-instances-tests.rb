@@ -1,0 +1,15 @@
+fixture "Multiple Parent Instances" do
+    file "05-multiple-parent-instances.tex"
+    manual_test "The first panel title is 'Parent A'."
+    manual_test "The first panel shows 'Parent: A'."
+    manual_test "The first panel shows 'Weapon: Sword'."
+    manual_test "The first panel shows 'AT: 12'."
+    manual_test "The second panel title is 'Parent B'."
+    manual_test "The second panel shows 'Parent: B'."
+    manual_test "The second panel shows 'Weapon: Axe'."
+    manual_test "The second panel shows 'AT: 10'."
+    manual_test "The first panel contains only data from Parent A."
+    manual_test "The second panel contains only data from Parent B."
+    manual_test "Children do not leak between parent instances."
+    manual_test "Field values do not leak between parent instances."
+end

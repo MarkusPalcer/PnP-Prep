@@ -20,6 +20,14 @@ pnpcards ist eine separate neue Klasse und hängt nicht von pnpprep ab.
 | `pnp-structuredbox.sty` | Strukturierte Boxen |
 | `pnp-dsa.sty` | DSA-spezifische Elemente |
 
+## Spielleiterinformationen
+
+`pnp-gm.sty` stellt die Umgebung `gm` und den Befehl `\gmnote` mit einer
+schwarzen vertikalen Linie links neben dem Absatz bereit. `\gmitem` ist eine
+Erweiterung von `\item` für normale `itemize`-Umgebungen; aufeinanderfolgende
+`\gmitem`-Einträge zeigen eine durchgehende Linie links neben den
+Aufzählungspunkten.
+
 ## Blueprint-System
 
 Das Blueprint-System (`pnp-blueprint.sty`) ist das komplexeste Paket.

@@ -16,18 +16,25 @@ alongside the code they describe:
 
 The LatexTesting repository must be checked out at `gems/latextesting/`.
 The root `Gemfile` evaluates nested `gems/*/Gemfile` files.
-LatexTesting declares HexaPDF as a runtime dependency for PDF tests.
+LatexTesting declares HexaPDF and ChunkyPNG as runtime dependencies for PDF
+inspection and raster-image tests.
 The framework's built-in `latexmk` callback lets it run without a Rake host.
 Use explicit `project_root:` and `output_dir:` parameters when running outside
 the process's load-time working directory. The intended environment is a TeX
 Live Docker/devcontainer with Ruby >=3.2, Bundler matching the lockfile,
 `latexmk`, project TeX packages, and the bundle-installed RSpec/HexaPDF
-dependencies; setup details are in the integration guide.
+dependencies. Raster-based PDF assertions also require Ghostscript (`gs`);
+setup details are in the integration guide. PDF page proxies expose
+`to_image(dpi: 300)`, which returns a `ChunkyPNG::Image` for
+format-independent pixel inspection.
 
 Definition files declare fixtures; they are loader inputs, not test grouping
-units. Fixture names are unique across all definition files, and each fixture
-selects one `.tex` file to compile once. Each fixture contains uniquely named
-tests that check individual facts. `test` defines an automated test,
+units. LatexTesting permits multiple fixtures per definition file, but this
+repository keeps one fixture per file and names the file after its `.tex`
+source (for example, `01-basic-tests.rb` for `01-basic.tex`). Fixture names
+are unique across all definition files, and each fixture selects one `.tex`
+file to compile once. Each fixture contains uniquely named tests that check
+individual facts. `test` defines an automated test,
 `manual_test` defines a manual visual test, and `requires_log` adds a named
 log-check test.
 
@@ -67,11 +74,13 @@ Visual expectations that require human inspection belong in the matching Ruby
 fixture definition as `manual_test` calls, one fact per call, rather than as
 `% Expected Output` comments in `.tex` fixtures. Prefer automated tests for
 objective PDF facts that the available PDF, vector-content, or raster checks
-can verify. Manual tests are skipped by default; use
-`LatexTesting.run(user_interaction: true)` or `MANUAL_TESTS=1 rake test` for a
-prompt with the persistent output PDF path. Accept `yes`/`y` or `no`/`n`,
-case-insensitively. A yes response prints `PASSED`; a no response fails. Even
-when skipped, a manual test fails if the generated PDF is missing.
+can verify. The `pnp-gm` fixture uses `page.to_image` to assert that
+consecutive `\gmitem` rules have no gaps. Manual tests are skipped by
+default; use `LatexTesting.run(user_interaction: true)` or
+`MANUAL_TESTS=1 rake test` for a prompt with the persistent output PDF path.
+Accept `yes`/`y` or `no`/`n`, case-insensitively. A yes response prints
+`PASSED`; a no response fails. Even when skipped, a manual test fails if the
+generated PDF is missing.
 
 PDF test helpers read the persistent copied PDF, while log tests continue to
 read the temporary build log. Each root test task overwrites

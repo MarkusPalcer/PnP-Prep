@@ -1,26 +1,65 @@
 \NeedsTeXFormat{LaTeX2e}
 \ProvidesPackage{pnp-gm}[2026/07/30 GM Notes Environment]
 
-\RequirePackage[most]{tcolorbox}
+\RequirePackage{framed}
 
-% Frame support for Meisterinformation blocks.
-\newtcolorbox{gm}{
-  enhanced,
-  breakable,
-  colback=white,
-  colframe=black,
-  boxrule=0pt,
-  leftrule=1.5pt,
-  rightrule=0pt,
-  toprule=0pt,
-  bottomrule=0pt,
-  left=0.8em,
-  right=0.8em,
-  top=0.5em,
-  bottom=0.5em,
-  before skip=\medskipamount,
-  after skip=\medskipamount
+% The frame command draws only the rule; framed handles paragraph wrapping.
+\newenvironment{gm}{%
+  \par\addvspace{\medskipamount}%
+  \begingroup
+  \def\FrameCommand##1{\vrule width 1.5pt\hspace{0.8em}##1}%
+  \def\FrameHeightAdjust{\dimexpr\baselineskip/20\relax}%
+  \MakeFramed{\advance\hsize-\width \FrameRestore}%
+  \noindent\ignorespaces
+}{%
+  \par\endMakeFramed
+  \endgroup
+  \addvspace{\medskipamount}%
 }
+
+\makeatletter
+\newcommand{\pnp@gmitemlabel}[1]{%
+  \makebox[0pt][r]{%
+    \smash{\raisebox{\dimexpr-\baselineskip/2\relax}{%
+      \rule{1.5pt}{\dimexpr\baselineskip+\baselineskip/20\relax}%
+    }}%
+    \hspace{0.3em}%
+  }#1%
+}
+
+\newif\ifpnp@gmitemprevious
+\newif\ifpnp@gmitemnext
+\newskip\pnp@gm@saveditemsep
+\let\pnp@gm@original@item\@item
+\def\@item[#1]{%
+  \if@newlist
+    \pnp@gmitempreviousfalse
+  \fi
+  \ifpnp@gmitemprevious
+    \ifpnp@gmitemnext
+      % Cancel paragraph spacing with list spacing so adjacent rule segments meet.
+      \pnp@gm@saveditemsep=\itemsep
+      \itemsep=-\parskip
+      \pnp@gm@original@item[#1]%
+      \itemsep=\pnp@gm@saveditemsep
+    \else
+      \pnp@gm@original@item[#1]%
+    \fi
+  \else
+    \pnp@gm@original@item[#1]%
+  \fi
+  \ifpnp@gmitemnext
+    \pnp@gmitemprevioustrue
+  \else
+    \pnp@gmitempreviousfalse
+  \fi
+  \pnp@gmitemnextfalse
+}
+\newcommand{\gmitem}{%
+  \pnp@gmitemnexttrue
+  \item[\pnp@gmitemlabel{\labelitemi}]%
+}
+\makeatother
 
 \newcommand{\gmnote}[1]{%
   \begin{gm}

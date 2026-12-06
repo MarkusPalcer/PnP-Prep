@@ -1,0 +1,15 @@
+fixture "Multiple Child Instances" do
+    file "04-multiple-child-instances.tex"
+    manual_test "The panel title is 'Parent'."
+    manual_test "The panel shows 'Parent: Character'."
+    manual_test "The panel shows 'Weapon: Sword'."
+    manual_test "The panel shows 'AT: 12' for the sword."
+    manual_test "The panel shows 'Weapon: Axe'."
+    manual_test "The panel shows 'AT: 10' for the axe."
+    manual_test "The panel shows 'Armor: Leather Armor'."
+    manual_test "The panel shows 'RS: 2'."
+    manual_test "All child instances appear inside the panel."
+    manual_test "Child instances appear in creation order."
+    manual_test "Each child instance keeps its own field values."
+    manual_test "The second weapon does not reuse values from the first weapon."
+end

@@ -42,34 +42,38 @@ The `pnpcards` tests rasterize short-card backs at 300 dpi to verify they are
 visually blank, and use a printed front as a control. These checks require the
 Ghostscript `gs` executable with the `ppmraw` device available. A missing
 executable or rasterization error fails the test; it is not silently skipped.
+The `pnp-gm` continuity test uses LatexTesting's `page.to_image` API to inspect
+the rendered rule pixels. This API rasterizes with Ghostscript's `png16m`
+device and returns a `ChunkyPNG::Image`; it requires the `gs` executable.
 
 Use `rake clean` to remove generated build artifacts.
 
 ## Test Organization
 
-Keep test definitions beside the `.tex` fixtures they use. Definition files
-declare named fixtures and their tests; files do not create suite or
-file-level test groups:
+Keep test definitions beside the `.tex` fixtures they use. In this repository,
+each fixture has its own definition file named after its `.tex` source, using
+the `<tex-basename>-tests.rb` pattern. The runner also supports aggregate
+definition files, but they are not used here:
 
 ```text
 test/
 ├── unit/pnpprep/
 │   ├── pnpcards/
-│   │   ├── tests.rb
+│   │   ├── 01-basic-tests.rb
 │   │   └── *.tex
 │   └── pnp-blueprint/
-│       ├── tests.rb
+│       ├── 01-basic-tests.rb
 │       └── *.tex
 └── integration/pnpprep/
     └── blueprint-panel/
-        ├── tests.rb
+        ├── 01-children-in-panel-tests.rb
         └── *.tex
 ```
 
-Fixture names must be unique across all definition files. Each fixture should
-select one `.tex` file, whose output is compiled once. Test names must be
-unique within that fixture. Each named test should check one fact about that
-output.
+Fixture names must be unique across all definition files. Each fixture
+definition selects one `.tex` file, whose output is compiled once. Test names
+must be unique within that fixture. Each named test should check one fact
+about that output.
 
 ## Fixture Expectations
 
@@ -118,4 +122,4 @@ associate them with the correct build.
   selected tests failed; individual test failures are reported separately.
 - Use `RAKE_VERBOSE=1 rake test` to see `latexmk` output while diagnosing a
   build.
-- Check that the selected fixture path is relative to its `tests.rb` file.
+- Check that the selected fixture path is relative to its definition file.

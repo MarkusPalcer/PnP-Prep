@@ -1,0 +1,18 @@
+fixture "Complex Blueprint Rendering" do
+    file "06-complex-blueprint-rendering.tex"
+    manual_test "The panel title is 'Goblin'."
+    manual_test "The panel shows 'Name: Goblin'."
+    manual_test "The panel shows 'Courage: 8'."
+    manual_test "The panel shows 'Weapon: Club'."
+    manual_test "The panel shows 'Damage: 1W+2'."
+    manual_test "The panel shows 'Modifier: 0'."
+    manual_test "The panel shows 'Armor: Hide'."
+    manual_test "The panel shows 'Protection: 1'."
+    manual_test "The panel title matches the parent name."
+    manual_test "Parent fields are rendered correctly."
+    manual_test "Child fields do not overwrite parent fields."
+    manual_test "Optional fields are handled correctly."
+    manual_test "\\ifpresent only shows existing optional values."
+    manual_test "\\ifmissing shows fallback values."
+    manual_test "Children remain inside the parent panel."
+end
