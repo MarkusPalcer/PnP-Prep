@@ -1,0 +1,14 @@
+\documentclass[a6cards]{pnpcards}
+
+\newcount\ContentLine
+
+\begin{document}
+\begin{a6picturecard}{Front text cannot spill to the image back}{example-image-a}
+\ContentLine=0
+\loop
+    \ifnum\ContentLine<80
+        \advance\ContentLine by 1
+        PICTURE-CARD-FRONT-OVERFLOW\par
+\repeat
+\end{a6picturecard}
+\end{document}

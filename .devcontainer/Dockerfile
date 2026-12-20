@@ -14,6 +14,10 @@ RUN mkdir -p -m 755 /etc/apt/keyrings \
 
 RUN apt-install ruby-dev rake bundler build-essential libssl-dev gh
 
+RUN apt-install nodejs npm
+
+RUN npm install -g @kilocode/cli
+
 WORKDIR /workspace
 RUN chown -R texlive:texlive "$(ruby -e 'print Gem.dir')"
 COPY Gemfile Gemfile.lock ./

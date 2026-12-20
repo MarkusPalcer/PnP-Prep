@@ -27,6 +27,12 @@
 | `\begin{a6card}[Referenz]{Titel} ... \end{a6card}` / `\SmallCard` | Explizite A6-Karte in `a6cards`, `a5imposed` und `a4imposed` |
 | `\begin{card}[Referenz]{Titel} ... \end{card}` | Alias je nach Layout; wählt in `a5imposed` und `a4imposed` A6 oder A5 nach Overflow |
 | `\Card[Referenz]{Titel}{Inhalt}` | Öffentliche Kurzform für den jeweiligen `card`-Alias; das Inhaltsargument wird vorher tokenisiert |
+| `\begin{a6picturecard}[Referenz]{Titel}{Bild} ... \end{a6picturecard}` | Explizite A6-Bildkarte; Bild auf der Rückseite zentriert und aspektgerecht skaliert |
+| `\begin{a5picturecard}[Referenz]{Titel}{Bild} ... \end{a5picturecard}` | Explizite A5-Bildkarte; Bild auf der Rückseite zentriert und aspektgerecht skaliert |
+| `\begin{picturecard}[Referenz]{Titel}{Bild} ... \end{picturecard}` | Layoutabhängige Bildkarte; A6 direkt, adaptive wählt A5 |
+| `\SmallPictureCard[Referenz]{Titel}{Bild}[Text]` | A6-Bildkarten-Kurzform mit optionalem Vorderseitentext |
+| `\BigPictureCard[Referenz]{Titel}{Bild}[Text]` | A5-Bildkarten-Kurzform mit optionalem Vorderseitentext |
+| `\PictureCard[Referenz]{Titel}{Bild}[Text]` | Layoutabhängige Bildkarten-Kurzform mit optionalem Vorderseitentext |
 | `\EnableCardDebugFrames` | Zeigt farbige Rahmen: Titel rot, Referenz magenta, Vorderseiteninhalt blau, Rückseiteninhalt grün |
 
 Klassenoptionen stehen in der üblichen LaTeX-Position, zum Beispiel
@@ -41,6 +47,7 @@ dem Laden von `geometry`; Layoutmaße für Inhaltsboxen werden anschließend aus
 | `\pnpcards@Area{w}{h}{align}{rahmenfarbe}{inhalt}` | Setzt einen fixen Box-Bereich (mit/ohne farbigen Debug-Rahmen) |
 | `\pnpcards@PrintFront{titel}{frontbox}` | Rendert die Vorderseite in eine A6-Seitenbox |
 | `\pnpcards@PrintBack{backbox}` | Rendert die Rückseite in eine A6-Seitenbox |
+| `\pnpcards@PrintPictureBack` | Rendert ein zentriertes, aspektgerecht skaliertes Bild auf der Rückseite |
 | `\pnpcards@OutputCard` | Layout-Hook: gibt Vorder-/Rückseitenboxen sequenziell aus oder sammelt sie für `a5imposed` |
 | `\pnpcards@CardExplicitBreak` | Zählt und markiert `\newpage` innerhalb einer Karte |
 | `\pnpcards@PageLimitError` | Meldet das Zwei-Seiten-Limit mit Kartenindex und nicht expandiertem Titeltext |
@@ -130,5 +137,31 @@ Mindestgröße, standardmäßig 7 pt; sie darf nicht größer als die reguläre
 Schriftgröße sein. Explizit getrennte Vorder- und Rückseiten werden unabhängig
 skaliert; Inhalte ohne expliziten Umbruch teilen sich einen Skalierungsfaktor.
 Eigene Schriftgrößen im Body werden mit demselben Faktor relativ verkleinert.
+
+## Bildkarten
+
+Die öffentlichen Umgebungen `a6picturecard`, `a5picturecard` und `picturecard`
+sowie die Kurzformen `\SmallPictureCard`, `\BigPictureCard` und `\PictureCard`
+ersetzen die Rückseite durch ein einzelnes Bild. Der Vorderseitentext folgt der
+bestehenden Skalierung und Mindestgrößen-Fehlermeldung; explizite
+Seitenumbrüche werden abgelehnt.
+
+Die Bildkarten folgen denselben Größenregeln wie die jeweiligen Karten:
+`a6picturecard` und `a5picturecard` erzwingen ihr Format, `picturecard` folgt
+dem layoutabhängigen `card`-Alias und wählt in `a5imposed` und `a4imposed`
+direkt A5 anstelle eines imposed A6-Slots. Der Vorderseiten-Inhalt wird einmal
+eingesammelt und auf eine Front-Seite gesplittet; ein Rest oder ein expliziter
+Break führt zum Fehler. Die Rückseite rendert das Bild mit `keepaspectratio`,
+skaliert auf die größte Größe, die in den kompletten Rückseiten-Inhaltsbereich
+passt, und zentriert es horizontal und vertikal.
+
+Intern stellt `\pnpcards@PrintPictureBack` die Rückseite mit dem eingebundenen
+Bild her; `\pnpcards@RenderPictureCard` splittet den Vorderseiten-Inhalt,
+rendert Vorder- und Rückseite und gibt das Kartenpaar über
+`\pnpcards@OutputCard` aus. `\pnpcards@FindPictureCardScale` wählt die
+Vorderseiten-Schriftgröße über eine Binärsuche zwischen 1000 und der
+Mindestfaktor-Grenze aus; bei überschrittenem Zwei-Seiten-Limit oder
+Mindestgrößen-Fehler folgen `\pnpcards@PicturePageBreakError` bzw.
+`\pnpcards@PictureContentMinimumError`.
 
 

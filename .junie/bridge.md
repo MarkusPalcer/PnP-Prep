@@ -26,6 +26,16 @@ unchanged. Scaling re-typesets bodies, so inline
 `\verb` is unsupported and global side effects may repeat; the saved
 `fancyvrb` workaround remains available.
 
+Picture cards (`a6picturecard`, `a5picturecard`, `picturecard` and the
+shortcuts `\SmallPictureCard`, `\BigPictureCard`, `\PictureCard`) take
+`[ref]{title}{image-file}` plus an optional front-text body (shortcuts: the
+front-text argument is optional). The body is rendered on the front only and
+the image is placed on the back, scaled with `keepaspectratio` to the largest
+size fitting the full back content area and centered in both dimensions.
+Explicit `\newpage` is rejected; front overflow uses the existing minimum-size
+error. In adaptive imposed layouts `picturecard` selects A5 directly; in fixed
+layouts it follows the `card` alias size.
+
 LatexTesting includes a `latexmk` build callback and accepts custom callbacks.
 Pass `project_root:` and `output_dir:` to `LatexTesting.scan` to run outside
 the framework's load-time working directory; the callback receives the

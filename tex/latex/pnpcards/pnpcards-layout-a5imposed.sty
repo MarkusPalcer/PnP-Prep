@@ -70,5 +70,7 @@
     \pnpcards@supportsASixtrue
     \RenewDocumentEnvironment{card}{+O{} m +b}%
         {\pnpcards@CardStart{adaptive}{##1}{##2}{##3}}{}%
+    \RenewDocumentEnvironment{picturecard}{O{} m m +b}%
+        {\pnpcards@PictureCardStart{a5}{##1}{##2}{##3}{##4}}{}%
     \AtEndDocument{\pnpcards@FlushImposedCards}%
 }

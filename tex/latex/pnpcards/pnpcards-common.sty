@@ -133,6 +133,7 @@
 \newif\ifpnpcards@cardfits
 \newif\ifpnpcards@scalefound
 \newif\ifpnpcards@badpagecount
+\newif\ifpnpcards@picturecard
 \newif\ifpnpcards@supportsAFive
 \newif\ifpnpcards@supportsASix
 \def\pnpcards@reference{}
@@ -480,6 +481,25 @@
     }%
 }
 
+\newcommand{\pnpcards@PrintPictureBack}{%
+    \setbox\pnpcards@backcontent=\vbox to \pnpcards@backbodyheight{%
+        \hsize=\pnpcards@contentwidth
+        \offinterlineskip
+        \vfil
+        \hbox to \pnpcards@contentwidth{%
+            \hfil
+            \includegraphics[
+                width=\pnpcards@contentwidth,
+                height=\pnpcards@backbodyheight,
+                keepaspectratio
+            ]{\pnpcards@pictureimage}%
+            \hfil
+        }%
+        \vfil
+    }%
+    \pnpcards@PrintBack{\pnpcards@backcontent}%
+}
+
 \newcommand{\pnpcards@OutputCard}{%
     \pnpcards@OutputSequentialCard
 }
@@ -669,6 +689,27 @@
     \pnpcards@TestExplicitBackFit
 }
 
+\newcommand{\pnpcards@TestPictureFrontFit}{%
+    \pnpcards@cardfitstrue
+    \ifnum\pnpcards@breakcount>0
+        \pnpcards@cardfitsfalse
+    \fi
+    \setbox\pnpcards@fitcontent=\copy\pnpcards@cardcontent
+    \setbox\pnpcards@fitfront=\vsplit\pnpcards@fitcontent to \pnpcards@frontfitheight
+    \pnpcards@TestSplitHeight\pnpcards@fitfront\pnpcards@frontfitheight
+    \ifvoid\pnpcards@fitcontent
+    \else
+        \pnpcards@cardfitsfalse
+    \fi
+}
+
+\newcommand{\pnpcards@TryPictureFrontScale}{%
+    \pnpcards@frontfactor=\pnpcards@candidatefactor
+    \pnpcards@backfactor=1000
+    \pnpcards@TypesetCardBody
+    \pnpcards@TestPictureFrontFit
+}
+
 \newcommand{\pnpcards@FindScale}[1]{%
     \pnpcards@scalefoundfalse
     \pnpcards@candidatefactor=1000
@@ -738,6 +779,29 @@
     \fi
 }
 
+\newcommand{\pnpcards@FindPictureCardScale}{%
+    \pnpcards@minimumfactor=\fpeval{%
+        ceil(\strip@pt\pnpcards@minimumfontsize/
+             \strip@pt\pnpcards@regularfontsize*1000)}\relax
+    \pnpcards@frontfactor=1000
+    \pnpcards@backfactor=1000
+    \pnpcards@TypesetCardBody
+    \ifnum\pnpcards@breakcount>0
+        \pnpcards@badpagecounttrue
+        \pnpcards@cardfitsfalse
+    \else
+        \pnpcards@badpagecountfalse
+        \pnpcards@FindScale\pnpcards@TryPictureFrontScale
+        \ifpnpcards@scalefound
+            \pnpcards@frontscale=\pnpcards@selectedfactor
+            \pnpcards@backscale=1000
+            \pnpcards@cardfitstrue
+        \else
+            \pnpcards@cardfitsfalse
+        \fi
+    \fi
+}
+
 \newcommand{\pnpcards@RenderCard}{%
     \ifnum\pnpcards@breakcount>1
         \pnpcards@PageLimitError
@@ -787,7 +851,43 @@
     \pnpcards@OutputCard
 }
 
+\newcommand{\pnpcards@RenderPictureCard}{%
+    \setbox\pnpcards@frontcontent=\vsplit\pnpcards@cardcontent to \pnpcards@frontfitheight
+    \pnpcards@CheckSplitHeight\pnpcards@frontcontent\pnpcards@frontfitheight
+    \pnpcards@PrintFront{\pnpcards@cardtitle}{\pnpcards@frontcontent}%
+    \pnpcards@PrintPictureBack
+    \pnpcards@OutputCard
+}
+
+\newcommand{\pnpcards@PicturePageBreakError}{%
+    \PackageError{pnpcards}%
+        {Picture card does not allow explicit page breaks}%
+        {Remove \string\newpage\space from the picture-card front text.}%
+}
+
+\newcommand{\pnpcards@PictureContentMinimumError}{%
+    \PackageError{pnpcards}%
+        {Picture card front cannot fit at minimum content font size\MessageBreak
+         Minimum: \the\pnpcards@minimumfontsize\MessageBreak
+         Title: \pnpcards@cardtitletext}%
+        {Reduce the front text, lower the configured minimum, or use a larger card.}%
+}
+
 \newcommand{\pnpcards@CardEnd}{%
+    \ifpnpcards@picturecard
+        \pnpcards@FindPictureCardScale
+        \ifpnpcards@badpagecount
+            \pnpcards@PicturePageBreakError
+        \else
+            \ifpnpcards@cardfits
+                \pnpcards@frontfactor=\pnpcards@frontscale
+                \pnpcards@TypesetCardBody
+                \pnpcards@RenderPictureCard
+            \else
+                \pnpcards@PictureContentMinimumError
+            \fi
+        \fi
+    \else
     \pnpcards@FindCardScales
     \ifpnpcards@adaptivecard
         \ifpnpcards@badpagecount
@@ -831,12 +931,30 @@
             \fi
         \fi
     \fi
+    \fi
     \endgroup
 }
 
 \NewDocumentEnvironment{card}{+O{} m +b}{\pnpcards@CardStart{a6}{#1}{#2}{#3}}{}
 \NewDocumentEnvironment{a5card}{+O{} m +b}{\pnpcards@CardStart{a5}{#1}{#2}{#3}}{}
 \NewDocumentEnvironment{a6card}{+O{} m +b}{\pnpcards@CardStart{a6}{#1}{#2}{#3}}{}
+\NewDocumentEnvironment{a5picturecard}{O{} m m +b}{%
+    \pnpcards@PictureCardStart{a5}{#1}{#2}{#3}{#4}%
+}{}
+\NewDocumentEnvironment{a6picturecard}{O{} m m +b}{%
+    \pnpcards@PictureCardStart{a6}{#1}{#2}{#3}{#4}%
+}{}
+\NewDocumentEnvironment{picturecard}{O{} m m +b}{%
+    \pnpcards@PictureCardStart{a6}{#1}{#2}{#3}{#4}%
+}{}
+
+\newcommand{\pnpcards@PictureCardStart}[5]{%
+    \begingroup
+        \pnpcards@picturecardtrue
+        \def\pnpcards@pictureimage{#4}%
+        \pnpcards@CardStart{#1}{#2}{#3}{#5}%
+    \endgroup
+}
 
 \newcommand{\Card}[3][]{%
     \begin{card}[#1]{#2}%
@@ -854,4 +972,22 @@
     \begin{a6card}[#1]{#2}%
         #3%
     \end{a6card}%
+}
+
+\NewDocumentCommand{\BigPictureCard}{O{} m m o}{%
+    \begin{a5picturecard}[#1]{#2}{#3}%
+        \IfValueT{#4}{#4}%
+    \end{a5picturecard}%
+}
+
+\NewDocumentCommand{\SmallPictureCard}{O{} m m o}{%
+    \begin{a6picturecard}[#1]{#2}{#3}%
+        \IfValueT{#4}{#4}%
+    \end{a6picturecard}%
+}
+
+\NewDocumentCommand{\PictureCard}{O{} m m o}{%
+    \begin{picturecard}[#1]{#2}{#3}%
+        \IfValueT{#4}{#4}%
+    \end{picturecard}%
 }

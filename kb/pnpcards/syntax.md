@@ -109,12 +109,50 @@ Rückseite
 \Card[WdZ. 567]{Überschrift}{Karteninhalt}
 ```
 
+## Bildkarten
+
+```latex
+% A6- oder A5-Bildkarte mit Umgebung
+\begin{a6picturecard}[Referenz]{Titel}{bild.jpg}
+Vorderseitentext
+\end{a6picturecard}
+\begin{a5picturecard}[Referenz]{Titel}{bild.jpg}
+Vorderseitentext
+\end{a5picturecard}
+
+% Layoutabhängige Bildkarte (A6 direkt, adaptive wählt A5)
+\begin{picturecard}[Referenz]{Titel}{bild.jpg}
+Vorderseitentext
+\end{picturecard}
+
+% Kurzformen mit optionalem Vorderseitentext
+\SmallPictureCard[Referenz]{Titel}{bild.jpg}[Vorderseitentext]
+\BigPictureCard[Referenz]{Titel}{bild.jpg}[Vorderseitentext]
+\PictureCard[Referenz]{Titel}{bild.jpg}[Vorderseitentext]
+```
+
+Eine Bildkarte akzeptiert einen Dateinamen für das Bild, verwendet den Body
+ausschließlich für die Vorderseitentexte und platziert das Bild auf der
+Rückseite, proportional auf die größte Größe skaliert, die in den
+Rückseiten-Inhaltsbereich passt, und in beiden Dimensionen zentriert.
+Explizite Seitenumbrüche (`\newpage`) werden abgelehnt. Der Vorderseitentext
+folgt der bestehenden Skalierung und Mindestgrößen-Fehlermeldung. Im
+adaptiven imposed-Layout wählt `picturecard` direkt A5; in festen Layouts folgt
+sie der jeweiligen `card`-Alias-Größe.
+
+Die Signatur lautet `[ref]{titel}{bild-datei}` gefolgt vom Vorderseitentext-Body
+für die Umgebungen. Die Kurzformen haben die Signatur
+`[ref]{titel}{bild-datei}[vorderseitentext]`; das Vorderseitentext-Argument
+ist optional und darf entfallen.
+
 ## Fehlerfall
 
 - Mehr als 2 Seiten in `card` oder `\Card` → Kompilierungsfehler mit dokumentweit fortlaufendem Kartenindex ab 1 und Titel als nicht expandiertem Text. Zwei `\newpage` zählen auch bei leeren Bereichen oder am Kartenende; ein Umbruch nach natürlichem Überlauf auf die Rückseite verlangt ebenfalls eine dritte Seite.
 - Ein bei einem solchen Fehler entstandenes PDF ist ungültig; sein Inhalt und sein Vorhandensein sind nicht zugesichert.
 - Titel, die selbst bei effektiven 7 pt zu breit oder zu hoch sind → Kompilierungsfehler mit Kartenindex und Ursache
 - Referenzen mit mehr als zwei Zeilen oder Überlauf → Kompilierungsfehler
+- Eine Bildkarte mit explizitem `\newpage` im Vorderseitentext → Kompilierungsfehler "Picture card does not allow explicit page breaks"
+- Eine Bildkarte, deren Vorderseitentext auch bei der Mindestschriftgröße nicht passt → Kompilierungsfehler "Picture card front cannot fit at minimum content font size"
 
 ## Aktuell implementiert
 
@@ -126,6 +164,22 @@ Rückseite
 \begin{card}{Titel}
 Karteninhalt
 \end{card}
+
+% Bildkarten (A6, A5 und layoutabhängig)
+\begin{a6picturecard}[Referenz]{Titel}{bild.jpg}
+Vorderseitentext
+\end{a6picturecard}
+\begin{a5picturecard}[Referenz]{Titel}{bild.jpg}
+Vorderseitentext
+\end{a5picturecard}
+\begin{picturecard}[Referenz]{Titel}{bild.jpg}
+Vorderseitentext
+\end{picturecard}
+
+% Bildkarten-Kurzformen
+\SmallPictureCard[Referenz]{Titel}{bild.jpg}[Vorderseitentext]
+\BigPictureCard[Referenz]{Titel}{bild.jpg}[Vorderseitentext]
+\PictureCard[Referenz]{Titel}{bild.jpg}[Vorderseitentext]
 ```
 
 `\Card[Referenz]{Titel}{Inhalt}` ist die Kurzform der `card`-Umgebung. Das optionale Argument kann bei beiden Formen entfallen; fehlende, leere, reine Leerraum- und `\relax`-Referenzen gelten als nicht gesetzt. Beide Schreibweisen unterstützen natürliche und explizite Seitenumbrüche. Eine Karte ohne Überlauf erzeugt genau zwei PDF-Seiten im gewählten Format (standardmäßig A6 quer); ihre Rückseite bleibt vollständig unbedruckt, auch vor der nächsten Karte und im Debug-Modus.

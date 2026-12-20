@@ -163,6 +163,42 @@ PDF_BODY_BOUNDARIES = lambda do |page, first_marker|
     page.convert_unit(line.boundary, LatexTesting::TargetUnit::MILLIMETERS)
   end
 end
+PDF_FORM_XOBJECT_BOUNDARIES = lambda do |page|
+  processor_class = Class.new(HexaPDF::Content::Processor) do
+    attr_reader :form_boundaries
+
+    def initialize
+      super
+      @form_boundaries = []
+    end
+
+    protected
+
+    def paint_xobject(name)
+      xobject = resources.xobject(name)
+      if xobject[:Subtype] == :Form
+        x1, y1, x2, y2 = xobject[:BBox]
+        points = [[x1, y1], [x1, y2], [x2, y1], [x2, y2]].map do |x, y|
+          graphics_state.ctm.evaluate(x, y)
+        end
+        media_box = @page_media_box
+        @form_boundaries << LatexTesting::Boundary.new(
+          left: points.map(&:first).min - media_box.left,
+          top: media_box.top - points.map(&:last).max,
+          right: points.map(&:first).max - media_box.left,
+          bottom: media_box.top - points.map(&:last).min
+        )
+      end
+      super
+    end
+  end
+  processor = processor_class.new
+  processor.instance_variable_set(:@page_media_box, page.box(:media))
+  page.process_contents(processor)
+  processor.form_boundaries.map do |boundary|
+    page.convert_unit(boundary, LatexTesting::TargetUnit::MILLIMETERS)
+  end
+end
 TITLE_TEXT_BOUNDARY_TOLERANCE = LAYOUT_BOUNDARY_TOLERANCE # Millimeters
 TITLE_TEXT_BOUNDARY_WITH_TOLERANCE = lambda do |boundary|
   LatexTesting::Boundary.new(
