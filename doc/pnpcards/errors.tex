@@ -1,0 +1,22 @@
+
+\section{Fehlerfälle}
+
+Die folgenden Situationen führen zu einem Kompilierungsfehler:
+
+\begin{itemize}
+\item Mehr als zwei Seiten in einer Karte (z.\,B. zwei \verb|\newpage|)
+      erzeugt einen Seitenlimit-Fehler mit dokumentweit fortlaufendem
+      Kartenindex ab 1 und Titel als nicht expandiertem Text.
+\item Ein Titel, der selbst bei effektiven 7\,pt zu breit oder zu hoch ist,
+      erzeugt einen Kompilierungsfehler mit Kartenindex und Ursache.
+\item Eine Referenz mit mehr als zwei Zeilen oder horizontaler bzw. vertikaler
+      Überlauf erzeugt einen Kompilierungsfehler.
+\item Eine Bildkarte mit explizitem \verb|\newpage| im Vorderseitentext
+      erzeugt den Fehler ``Picture card does not allow explicit page breaks''.
+\item Eine Bildkarte, deren Vorderseitentext auch bei der
+      Mindestschriftgröße nicht passt, erzeugt den Fehler
+      ``Picture card front cannot fit at minimum content font size''.
+\end{itemize}
+
+Ein bei einem solchen Fehler entstandenes PDF ist ungültig; sein Inhalt und
+sein Vorhandensein sind nicht zugesichert.

@@ -1,0 +1,64 @@
+
+Die Klasse \texttt{pnpcards} erstellt Karteikarten-ähnliche Dokumente im
+Flashcard-Format. Jede Karte besteht aus einer Vorderseite mit Titel und
+optionaler Referenz sowie einer Rückseite.
+
+Neben einem angepassten Seitenlayout stellt sie unter anderem folgende
+Funktionen bereit:
+
+\begin{itemize}
+\item Karteikarten im A6-Quer-, A5-Hoch- und Imposed-Format
+\item Titel und optionaler Referenzbereich auf der Vorderseite
+\item Automatische Schriftgrößenskalierung des Inhalts bis zur Mindestgröße
+\item Bildkarten mit als Bild gestalteter Rückseite
+\item Farbige Debug-Rahmen zur Layoutprüfung
+\end{itemize}
+
+\subsection{Allgemeine Eigenschaften}
+
+Beim Laden der Klasse werden automatisch einige Einstellungen vorgenommen.
+
+\begin{itemize}
+\item Keine Seitenzahlen
+\item Keine Absatzeinzüge
+\item Maximale Außenränder von 5\,mm
+\item Titelbereich: 15\,mm hoch, nur auf der ersten Seite einer Karte
+\item Abstand Titel zu Inhalt: 2\,mm
+\item Vorderseiten-Inhalt: Restliche Höhe unter Titel und Abstand
+\item Rückseiten-Inhalt: volle Seitenhöhe
+\end{itemize}
+
+\subsection{Layoutoptionen}
+
+\begin{itemize}
+\item \texttt{a6cards} — A6 quer (148\,$\times$\,105\,mm), Standard, wenn keine
+      Layoutoption angegeben ist
+\item \texttt{a5cards} — A5 hochkant (148\,$\times$\,210\,mm)
+\item \texttt{a5imposed} — zwei A6-Karten untereinander auf A5 hochkant;
+      Vorderseiten gemeinsam, dann Rückseiten
+\item \texttt{a4imposed} — zwei A5-Seitenpaare nebeneinander auf A4 quer
+      (297\,$\times$\,210\,mm); Rückseitenreihenfolge für Duplexdruck umgekehrt
+\end{itemize}
+
+Beispiel:
+
+\begin{Verbatim}
+\documentclass[a5cards]{pnpcards}
+\end{Verbatim}
+
+\subsection{Schriftgröße des Karteninhalts}
+
+Der Karteninhalt verwendet standardmäßig 10\,pt. Bei Überlauf wird die
+reguläre Schriftgröße automatisch bis zur Mindestgröße verkleinert,
+standardmäßig 7\,pt. Beide Werte können nur in der Dokumentpräambel geändert
+werden:
+
+\begin{Verbatim}
+\documentclass{pnpcards}
+\SetCardContentFontSize{12pt}
+\SetCardMinimumContentFontSize{8pt}
+\end{Verbatim}
+
+Beide Argumente sind TeX-Punktgrößen; die Mindestgröße darf die reguläre
+Größe nicht überschreiten. Die Einstellung gilt für alle Karten und Layoutmodi
+und verändert weder Titel noch Referenzen.

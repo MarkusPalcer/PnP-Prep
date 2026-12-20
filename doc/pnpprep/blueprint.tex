@@ -1,0 +1,261 @@
+
+\section{Blueprint-System}
+
+Das Blueprint-System ermöglicht die Definition wiederverwendbarer,
+typisierter Datensätze in LaTeX. Ein Blueprint legt Felder, optionale
+Kind-Umgebungen und einen Render-Block fest. Aus einer Blueprint-Definition
+wird eine Umgebung generiert, die mit konkreten Werten instanziiert werden
+kann.
+
+Das System folgt dem Prinzip **Collect \(\rightarrow\) Validate \(\rightarrow\) Render**:
+
+1. Kind-Environments sammeln Daten in internen Datenstrukturen.
+2. Validierung prüft Kardinalitäten und Strukturregeln (hart, kein stilles
+   Fallback).
+3. Rendering ist ein deterministischer Post-Parse-Pass.
+
+\subsection{Die Umgebung \texttt{blueprint}}
+
+Die Umgebung \verb|blueprint| definiert einen neuen Blueprint-Typ. Sie erwartet
+den Namen der zu erzeugenden Umgebung als Pflichtargument und einen Body mit
+Feld-, Kind- und Render-Deklarationen.
+
+\subsubsection*{Syntax}
+
+\begin{Verbatim}
+\begin{blueprint}{Typname}
+    \field{Feldname}
+    \field[optional]{OptionalesFeld}
+    \registerChildEnvironment{Kindname}{Kindtyp}
+
+    \begin{render}
+        Render-Anweisungen mit \Feldnamevalue, \ifpresent, \ifmissing
+        und \renderChildren
+    \end{render}
+\end{blueprint}
+\end{Verbatim}
+
+\subsubsection*{Beispiel: Blueprint \texttt{person}}
+
+\paragraph{Quellcode}
+
+\begin{Verbatim}
+\begin{blueprint}{person}
+    \field{name}
+    \field[optional]{titel}
+    \field[optional]{alter}
+
+    \begin{render}
+        \begin{panel}{\namevalue}
+            \ifpresent{titel}{\textbf{Titel: }\titelvalue\par}
+            \textbf{Name: }\namevalue\par
+            \ifpresent{alter}{\textbf{Alter: }\altervalue\par}
+        \end{panel}
+    \end{render}
+\end{blueprint}
+\end{Verbatim}
+
+Dies definiert die Umgebung \verb|person|, die anschließend im Dokument
+verwendet werden kann.
+
+\begin{blueprint}{person}
+    \field{name}
+    \field[optional]{titel}
+    \field[optional]{alter}
+
+    \begin{render}
+        \begin{panel}{\namevalue}
+            \ifpresent{titel}{\textbf{Titel: }\titelvalue\par}
+            \textbf{Name: }\namevalue\par
+            \ifpresent{alter}{\textbf{Alter: }\altervalue\par}
+        \end{panel}
+    \end{render}
+\end{blueprint}
+
+\subsection{Felder deklarieren mit \texttt{\textbackslash field}}
+
+Innerhalb einer \verb|blueprint|-Umgebung werden Felder mit
+\verb|\field| deklariert.
+
+\subsubsection*{Syntax}
+
+\begin{Verbatim}
+\field{Pflichtfeld}
+\field[optional]{OptionalesFeld}
+\end{Verbatim}
+
+\subsubsection*{Parameter}
+
+\begin{itemize}
+\item Pflichtfelder müssen bei jeder Instanz gesetzt werden, andernfalls
+      bricht die Kompilierung mit einem Fehler ab.
+\item Optionale Felder (mit der Option \verb|optional|) dürfen unset bleiben.
+      Sie werden im Render-Block mit \verb|\ifmissing| abgefragt.
+\end{itemize}
+
+\subsection{Kind-Umgebungen registrieren mit \texttt{\textbackslash registerChildEnvironment}}
+
+Ein Blueprint kann Kind-Umgebungen registrieren, die innerhalb einer Instanz
+des Eltern-Blueprints verwendet werden können.
+
+\subsubsection*{Syntax}
+
+\begin{Verbatim}
+\registerChildEnvironment{Kindumgebung}{Kindblueprint}
+\end{Verbatim}
+
+Der erste Parameter ist der Name der Umgebung, die innerhalb der Eltern-Instanz
+verfügbar sein soll. Der zweite Parameter ist der Name des Blueprints, der
+für die Kind-Instanz verwendet wird.
+
+\subsection{Den Render-Block definieren mit \texttt{render}}
+
+Die \verb|render|-Umgebung innerhalb eines Blueprints legt fest, wie eine
+Instanz dargestellt wird. Jeder Blueprint darf genau einen Render-Block
+enthalten.
+
+\subsubsection*{Syntax}
+
+\begin{Verbatim}
+\begin{render}
+    ...
+\end{render}
+\end{Verbatim}
+
+Innerhalb des Render-Blocks stehen folgende Befehle zur Verfügung:
+
+\begin{center}
+\begin{tabular}{|l|l|}
+\hline
+\textbf{Befehl} & \textbf{Bedeutung}\\
+\hline
+\verb|\Feldnamevalue| & Wert des Feldes \verb|Feldname| ausgeben\\
+\hline
+\verb|\ifpresent{Feld}{Inhalt}| & Inhalt rendern, wenn Feld gesetzt ist\\
+\hline
+\verb|\ifmissing{Feld}{Inhalt}| & Inhalt rendern, wenn Feld nicht gesetzt ist\\
+\hline
+\verb|\renderChildren| & Alle Kind-Instanzen an dieser Stelle rendern\\
+\hline
+\end{tabular}
+\end{center}
+
+\subsection{Blueprints instanziieren}
+
+Nach der Definition steht eine Umgebung mit dem Namen des Blueprints zur
+Verfügung. Innerhalb dieser Umgebung werden Feldwerte durch direkte
+Zuweisung gesetzt:
+
+\subsubsection*{Beispiel}
+
+\paragraph{Quellcode}
+
+\begin{Verbatim}
+\begin{person}
+    \name{Heldin}
+    \titel{Abenteurerin}
+    \alter{25}
+\end{person}
+\end{Verbatim}
+
+\paragraph{Ergebnis}
+
+\begin{person}
+    \name{Heldin}
+    \titel{Abenteurerin}
+    \alter{25}
+\end{person}
+
+\subsection{Blueprints laden mit \texttt{\textbackslash load<Typ>}}
+
+Für jeden definierten Blueprint wird automatisch ein Befehl
+\verb|\load<Typ>| erzeugt, der eine externe Datei mit Blueprint-Daten lädt und
+in das Dokument einbindet.
+
+\subsubsection*{Syntax}
+
+\begin{Verbatim}
+\loadperson{dateiname}
+\end{Verbatim}
+
+Der Befehl sucht über den internen \verb|findlib.sh|-Mechanismus nach der
+angegebenen Einbindungsdatei und fügt deren Inhalt an der aktuellen Position
+ein. Das Laden von Blueprints ist unter Windows nicht unterstützt.
+
+\subsection{Verschachtelte Blueprints (Kind-Instanzen)}
+
+Kind-Umgebungen ermöglichen das Nesting von Blueprint-Instanzen. Ein
+registriertes Kind kann innerhalb einer Eltern-Instanz verwendet werden und
+wird an der Stelle von \verb|\renderChildren| ausgegeben.
+
+\subsubsection*{Beispiel}
+
+\paragraph{Quellcode}
+
+\begin{Verbatim}
+\begin{blueprint}{waffengruppe}
+    \field{name}
+    \registerChildEnvironment{waffe}{waffe}
+
+    \begin{render}
+        \begin{panel}{\namevalue}
+            \renderChildren
+        \end{panel}
+    \end{render}
+\end{blueprint}
+
+\begin{blueprint}{waffe}
+    \field{name}
+    \field{schaden}
+
+    \begin{render}
+        \textbf{\namevalue:} \schadenvalue\par
+    \end{render}
+\end{blueprint}
+\end{Verbatim}
+
+Innerhalb der \verb|waffengruppe|-Instanz kann dann die \verb|waffe|-Umgebung
+verwendet werden:
+
+\begin{Verbatim}
+\begin{waffengruppe}
+    \name{Meine Waffen}
+
+    \begin{waffe}
+        \name{Schwert}
+        \schaden{1W6+2}
+    \end{waffe}
+\end{waffengruppe}
+\end{Verbatim}
+
+\subsection{Befehle innerhalb von Blueprint-Instanzen}
+
+Innerhalb einer instanziierten Blueprint-Umgebung stehen zusätzlich folgende
+Befehle zur Verfügung:
+
+\begin{center}
+\begin{tabular}{|l|l|}
+\hline
+\textbf{Befehl} & \textbf{Bedeutung}\\
+\hline
+\verb|\addBlueprintChild{Inhalt}| & Fügt einen Kind-Eintrag hinzu\\
+\hline
+\verb|childGroup| & Beginnt eine Kind-Gruppe (mit \verb|\medskip|)\\
+\hline
+\verb|endchildGroup| & Beendet eine Kind-Gruppe (mit \verb|\medskip|)\\
+\hline
+\verb|\renderChildren| & Rendert alle gesammelten Kind-Instanzen\\
+\hline
+\end{tabular}
+\end{center}
+
+\subsection{Fehlerfälle}
+
+\begin{itemize}
+\item Ein Feldname darf nur einmal pro Blueprint deklariert werden.
+\item Ein Feldwert darf nur einmal pro Instanz gesetzt werden.
+\item Die \verb|render|-Umgebung muss genau einmal pro Blueprint vorkommen.
+\item Pflichtfelder müssen in jeder Instanz gesetzt werden.
+\item Ein Kind-Name darf nicht mit einem existierenden Feldnamen kollidieren.
+\item Ein Kind-Name darf nicht mit einem existierenden Befehl kollidieren.
+\end{itemize}

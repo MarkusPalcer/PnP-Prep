@@ -1,0 +1,97 @@
+
+\section{Bildkarten}
+
+Eine Bildkarte akzeptiert einen Dateinamen für ein Bild, verwendet den
+Vorderseitentext ausschließlich für die Vorderseite und platziert das Bild auf
+der Rückseite. Das Bild wird proportional auf die größte Größe skaliert, die
+in den Rückseiten-Inhaltsbereich passt, und in beiden Dimensionen zentriert.
+
+Explizite Seitenumbrüche (\verb|\newpage|) werden abgelehnt. Der
+Vorderseitentext folgt der bestehenden Skalierung und Mindestgrößen-Fehlermeldung.
+
+\subsection{Umgebungen}
+
+\begin{itemize}
+\item \texttt{a6picturecard} — explizite A6-Bildkarte,
+\item \texttt{a5picturecard} — explizite A5-Bildkarte,
+\item \texttt{picturecard} — layoutabhängige Bildkarte; folgt der jeweiligen
+      \texttt{card}-Alias-Größe. In adaptiven Imposed-Layouts
+      (\texttt{a5imposed}, \texttt{a4imposed}) wählt \texttt{picturecard} direkt
+      A5 statt eines Imposed-A6-Slots.
+\end{itemize}
+
+\subsubsection*{Syntax}
+
+\begin{Verbatim}
+\begin{a6picturecard}[Referenz]{Titel}{bild-datei}
+Vorderseitentext
+\end{a6picturecard}
+
+\begin{a5picturecard}[Referenz]{Titel}{bild-datei}
+Vorderseitentext
+\end{a5picturecard}
+
+\begin{picturecard}[Referenz]{Titel}{bild-datei}
+Vorderseitentext
+\end{picturecard}
+\end{Verbatim}
+
+\subsubsection*{Beispiel}
+
+\paragraph{Quellcode}
+
+\begin{Verbatim}
+\begin{a6picturecard}[REF1]{Bildkarte}{example-image-a}
+A6-PICTURE-ENVIRONMENT-FRONT
+\end{a6picturecard}
+\end{Verbatim}
+
+\paragraph{Ergebnis}
+
+\begin{a6picturecard}[REF1]{Bildkarte}{example-image-a}
+A6-PICTURE-ENVIRONMENT-FRONT
+\end{a6picturecard}
+
+\subsection{Kurzformen}
+
+Die Kurzformen haben die Signatur
+\verb|[Referenz]{Titel}{bild-datei}[Vorderseitentext]|;
+das Vorderseitentext-Argument ist optional und darf entfallen.
+
+\begin{itemize}
+\item \verb|\SmallPictureCard| — A6-Bildkarte,
+\item \verb|\BigPictureCard| — A5-Bildkarte,
+\item \verb|\PictureCard| — layoutabhängige Bildkarte.
+\end{itemize}
+
+\subsubsection*{Syntax}
+
+\begin{Verbatim}
+\SmallPictureCard[Referenz]{Titel}{bild-datei}[Vorderseitentext]
+\BigPictureCard[Referenz]{Titel}{bild-datei}[Vorderseitentext]
+\PictureCard[Referenz]{Titel}{bild-datei}[Vorderseitentext]
+\end{Verbatim}
+
+\subsubsection*{Beispiel ohne Vorderseitentext}
+
+\paragraph{Quellcode}
+
+\begin{Verbatim}
+\PictureCard{Ohne Vorderseitentext}{example-image-a}
+\end{Verbatim}
+
+\paragraph{Ergebnis}
+
+\PictureCard{Ohne Vorderseitentext}{example-image-a}
+
+\subsection{Bilddateien}
+
+Die Bilddatei wird mit \texttt{graphicx} eingebunden. Es können alle von
+\texttt{graphicx} unterstützten Formate und Dateien verwendet werden, die
+TeX über den Suchpfad findet, zum Beispiel die von der \texttt{mwe}-Paket
+bereitgestellten Beispieldateien \verb|example-image-a|,
+\verb|example-image-16x9| und \verb|example-image-9x16|.
+
+Bildkarten nutzen das Format der jeweiligen Umgebung: In \texttt{a6cards} und
+fixed Layouts bleibt das A6-/A5-Seitenformat erhalten; in Imposed-Layouts wird
+die Bildkarte wie eine vollständige A5-Seite behandelt.

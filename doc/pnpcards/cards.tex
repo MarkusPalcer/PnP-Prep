@@ -1,0 +1,146 @@
+
+\section{Karten}
+
+\subsection{Explizite A5-/A6-Umgebungen}
+
+\begin{itemize}
+\item \texttt{a5card} — explizite A5-Karte, verfügbar in \texttt{a5cards},
+      \texttt{a5imposed} und \texttt{a4imposed}; Kurzform \verb|\BigCard|
+\item \texttt{a6card} — explizite A6-Karte, verfügbar in \texttt{a6cards},
+      \texttt{a5imposed} und \texttt{a4imposed}; Kurzform \verb|\SmallCard|
+\end{itemize}
+
+\subsubsection*{Syntax}
+
+\begin{Verbatim}
+\begin{a5card}[Referenz]{Titel}
+Karteninhalt
+\end{a5card}
+
+\begin{a6card}[Referenz]{Titel}
+Karteninhalt
+\end{a6card}
+\end{Verbatim}
+
+\subsubsection*{Beispiel}
+
+\paragraph{Quellcode}
+
+\begin{Verbatim}
+\begin{a6card}[WdZ. 567]{A6-Karte}
+Vorderseitentext
+\end{a6card}
+\end{Verbatim}
+
+\paragraph{Ergebnis}
+
+\begin{a6card}[WdZ. 567]{A6-Karte}
+Vorderseitentext
+\end{a6card}
+
+\subsection{Layoutabhängige \texttt{card}-Umgebung}
+
+Die Umgebung \texttt{card} ist ein Alias, der sich nach dem Layout richtet:
+
+\begin{itemize}
+\item In \texttt{a6cards} verhält sie sich wie \texttt{a6card}.
+\item In \texttt{a5cards} verhält sie sich wie \texttt{a5card}.
+\item In \texttt{a5imposed} und \texttt{a4imposed} versucht sie zuerst, den
+      Inhalt auf zwei A6-Seiten unterzubringen. Passt der Inhalt auch bei der
+      Mindestschriftgröße nicht, wird er als vollständige zweiseitige A5-Karte
+      mit neu berechneter Skalierung ausgegeben.
+\end{itemize}
+
+Die Kurzform \verb|\Card[Referenz]{Titel}{Inhalt}| delegiert an die
+jeweilige \texttt{card}-Umgebung.
+
+\subsubsection*{Syntax}
+
+\begin{Verbatim}
+\begin{card}[Referenz]{Titel}
+Karteninhalt
+\end{card}
+
+\Card[Referenz]{Titel}{Inhalt}
+\end{Verbatim}
+
+\subsubsection*{Kurzkarten}
+
+Eine Karte ohne Überlauf erzeugt genau zwei PDF-Seiten im gewählten Format;
+ihre Rückseite bleibt vollständig unbedruckt.
+
+\begin{Verbatim}
+\Card{Titel}{Kurzer Inhalt}
+\end{Verbatim}
+
+\subsection{Seitenumbrüche}
+
+Mit explizitem \verb|\newpage| werden Vorder- und Rückseite unabhängig
+skaliert:
+
+\begin{Verbatim}
+\begin{card}{Titel}
+Vorderseite
+\newpage
+Rückseite
+\end{card}
+\end{Verbatim}
+
+Ohne expliziten Umbruch teilen sich Vorder- und Rückseite einen gemeinsamen
+Skalierungsfaktor.
+
+Explizite Umbrüche werden beim Einsammeln gezählt. Bereits zwei
+\verb|\newpage| erzeugen einen Seitenlimit-Fehler, auch wenn Bereiche leer sind
+oder der letzte Umbruch am Ende steht.
+
+\section{Kurzformen}
+
+\begin{tabularx}{\textwidth}{|l|X|}
+\hline
+\textbf{Befehl} & \textbf{Bedeutung} \\
+\hline
+\verb|\BigCard|{Titel}{Inhalt} & A5-Karte \\
+\verb|\SmallCard|{Titel}{Inhalt} & A6-Karte \\
+\verb|\Card|[Referenz]{Titel}{Inhalt} & layoutabhängige \texttt{card}-Umgebung \\
+\hline
+\end{tabularx}
+
+Der optionale \emph{Referenz}-Argument kann entfallen; fehlende, leere, reine
+Leerraum- und \verb|\relax|-Referenzen gelten als nicht gesetzt.
+
+\section{Referenzbereich}
+
+Eine nicht leere Referenz erscheint auf der eigenen Vorderseite in einem
+separaten Bereich oben rechts innerhalb des 5\,mm-Rands. Sie verwendet 9\,pt
+mit 11\,pt Zeilenabstand und darf ein- oder zweizeilig sein:
+
+\begin{itemize}
+\item \verb|WdZ. 567| passt einzeilig,
+\item \verb|WdZ. 567 \linebreak Wdz. 567| passt zweizeilig.
+\end{itemize}
+
+Automatischer und expliziter Umbruch sind möglich. Mehr als zwei Zeilen oder
+horizontaler bzw. vertikaler Überlauf führen zu einem Kompilierungsfehler.
+
+Der Referenzbereich hat im Debug-Modus einen eigenen Rahmen.
+
+\section{Titel}
+
+Titel bleiben einzeilig und werden pro Karte proportional so weit vergrößert
+oder verkleinert, wie es Breite und Höhe erlauben. Die feste Basisgröße
+beträgt 10\,pt, die effektive Mindestgröße 7\,pt; eine Obergrenze von 10\,pt
+gibt es nicht. Ohne Referenz sind 138\,mm, mit Referenz 121\,mm verfügbar. Ein
+Titel, der selbst bei 7\,pt nicht passt, verursacht einen Kompilierungsfehler.
+Ein leerer Titel bleibt leer; die Titelanpassung skaliert Referenz, Rahmen und
+Inhalt nicht mit.
+
+\section{Debug-Rahmen}
+
+\verb|\EnableCardDebugFrames| zeigt farbige Rahmen:
+
+\begin{itemize}
+\item Titel: rot,
+\item Referenz: magenta,
+\item Vorderseiteninhalt: blau,
+\item Rückseiteninhalt: grün.
+\end{itemize}

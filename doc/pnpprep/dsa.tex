@@ -1,0 +1,244 @@
+
+\section{DSA-spezifische Elemente}
+
+Die Klasse stellt spezielle Helfer für Das Schwarze Auge (DSA) bereit,
+darunter das \verb|\sammelprobe|-Makro, vorgefertigte Blueprints für Gegner
+und Waffen sowie den \verb|\Mod|-Befehl für farbige Modifikatoren.
+
+\subsection{Der Befehl \texttt{\textbackslash sammelprobe}}
+
+Der Befehl \verb|\sammelprobe| erstellt eine Sammelprobe-Box mit Talenten,
+Dauer und optionalem Ziel.
+
+\subsubsection*{Syntax}
+
+\begin{Verbatim}
+\sammelprobe{Talente}{Dauer}[Ziel]
+\end{Verbatim}
+
+\subsubsection*{Parameter}
+
+\begin{center}
+\begin{tabular}{|l|l|l|}
+\hline
+Parameter & Bedeutung & Erforderlich\\
+\hline
+Talente & Genutzte Talente für die Probe & Ja\\
+\hline
+Dauer & Dauer pro Versuch & Ja\\
+\hline
+Ziel & Optionales Ziel der Probe & Nein\\
+\hline
+\end{tabular}
+\end{center}
+
+\subsubsection*{Beispiel}
+
+\paragraph{Quellcode}
+
+\begin{Verbatim}
+\sammelprobe{Kunde, Überleben}{1 Stunde}[Heiles Lagerfeuer]
+\end{Verbatim}
+
+\paragraph{Ergebnis}
+
+\sammelprobe{Kunde, Überleben}{1 Stunde}[Heiles Lagerfeuer]
+
+\subsection{Blueprint \texttt{gegner}}
+
+Der Blueprint \texttt{gegner} definiert einen vollständigen Gegnerblock mit
+Attributen, Lebenspunkten, Initiative und optionalen Werten wie AsP, KaP, AW,
+SK, ZK und GS. Er unterstützt zwei Kind-Umgebungen: \verb|waffe| und
+\verb|ruestung|.
+
+\subsubsection*{Felder}
+
+\begin{center}
+\begin{tabular}{|l|l|l|}
+\hline
+Feld & Bedeutung & Erforderlich\\
+\hline
+name & Name des Gegners & Ja\\
+\hline
+MU & Muskelkraft & Nein\\
+\hline
+KL & Klugheit & Nein\\
+\hline
+IN & Intuition & Nein\\
+\hline
+CH & Charisma & Nein\\
+\hline
+FF & Fingerfertigkeit & Nein\\
+\hline
+GE & Gewandtheit & Nein\\
+\hline
+KO & Konstitution & Nein\\
+\hline
+KK & Körperkraft & Nein\\
+\hline
+LeP & Lebenspunkte & Ja\\
+\hline
+AsP & Astralpunkte & Nein\\
+\hline
+KaP & Karmapunkte & Nein\\
+\hline
+INI & Initiative & Ja\\
+\hline
+AW & Angriffswerte & Nein\\
+\hline
+SK & Spielkarma & Nein\\
+\hline
+ZK & Zauberkunde & Nein\\
+\hline
+GS & Geschick & Nein\\
+\hline
+\end{tabular}
+\end{center}
+
+\subsubsection*{Kind-Umgebungen}
+
+\begin{itemize}
+\item \verb|waffe| — eine Waffe des Gegners (Blueprint \texttt{gegnerwaffe})
+\item \verb|ruestung| — eine Rüstung des Gegners (Blueprint
+      \texttt{gegnerruestung})
+\end{itemize}
+
+\subsubsection*{Beispiel}
+
+\paragraph{Quellcode}
+
+\begin{Verbatim}
+\begin{gegner}
+    \name{Goblin}
+    \MU{11}
+    \KL{8}
+    \IN{10}
+    \CH{7}
+    \FF{12}
+    \GE{13}
+    \KO{10}
+    \KK{9}
+    \LeP{18}
+    \INI{8}
+    \AW{11}
+
+    \begin{waffe}
+        \name{Dolch}
+        \AT{11}
+        \PA{10}
+        \TP{1W3}
+    \end{waffe}
+
+    \begin{ruestung}
+        \name{G Lederweste}
+        \RS{1}
+        \BE{-1}
+    \end{ruestung}
+\end{gegner}
+\end{Verbatim}
+
+\paragraph{Ergebnis}
+
+\begin{gegner}
+    \name{Goblin}
+    \MU{11}
+    \KL{8}
+    \IN{10}
+    \CH{7}
+    \FF{12}
+    \GE{13}
+    \KO{10}
+    \KK{9}
+    \LeP{18}
+    \INI{8}
+    \AW{11}
+
+    \begin{waffe}
+        \name{Dolch}
+        \AT{11}
+        \PA{10}
+        \TP{1W3}
+    \end{waffe}
+
+    \begin{ruestung}
+        \name{G Lederweste}
+        \RS{1}
+        \BE{-1}
+    \end{ruestung}
+\end{gegner}
+
+\subsection{Blueprint \texttt{gegnerwaffe}}
+
+Der Blueprint \texttt{gegnerwaffe} definiert eine Waffe mit Namen, AT, PA,
+LZ, TP und optionalen RW.
+
+\subsubsection*{Felder}
+
+\begin{center}
+\begin{tabular}{|l|l|l|}
+\hline
+Feld & Bedeutung & Erforderlich\\
+\hline
+name & Name der Waffe & Ja\\
+\hline
+AT & Angriffswert & Ja\\
+\hline
+PA & Paradewert & Nein\\
+\hline
+LZ & Länge/Zweihändig & Nein\\
+\hline
+TP & Trefferpunkte & Ja\\
+\hline
+RW & Rüstungswert & Nein\\
+\hline
+\end{tabular}
+\end{center}
+
+\subsection{Blueprint \texttt{gegnerruestung}}
+
+Der Blueprint \texttt{gegnerruestung} definiert eine Rüstung mit Namen, RS und
+optionalem BE.
+
+\subsubsection*{Felder}
+
+\begin{center}
+\begin{tabular}{|l|l|l|}
+\hline
+Feld & Bedeutung & Erforderlich\\
+\hline
+name & Name der Rüstung & Ja\\
+\hline
+RS & Rüstungsschutz & Ja\\
+\hline
+BE & Bewegungserscheinung & Nein\\
+\hline
+\end{tabular}
+\end{center}
+
+\subsection{Der Befehl \texttt{\textbackslash Mod}}
+
+Der Befehl \verb|\Mod| färbt einen Modifikatorwert je nach Vorzeichen:
+
+\begin{itemize}
+\item Positive Werte (beginnend mit \verb|+|) werden grün dargestellt.
+\item Negative Werte (beginnend mit \verb|-|) werden rot dargestellt.
+\item Andere Werte werden uncoloriert ausgegeben.
+\end{itemize}
+
+\subsubsection*{Syntax}
+
+\begin{Verbatim}
+\Mod{Wert}
+\end{Verbatim}
+
+\subsubsection*{Beispiel}
+
+\paragraph{Quellcode}
+
+\begin{Verbatim}
+\Mod{+2} \Mod{-1} \Mod{0}
+\end{Verbatim}
+
+\paragraph{Ergebnis}
+
+\Mod{+2} \Mod{-1} \Mod{0}
