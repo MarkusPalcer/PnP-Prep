@@ -4,6 +4,7 @@ require_relative 'helpers'
 
 fixture 'A5 Imposed Card Too Long' do
   file '60-a5-imposed-too-long.tex'
+  build_timeout "1m"
   expect_compilation_failure
   requires_log 'Package pnpcards Error: Card 1'
   requires_log 'exceeds two-page limit'

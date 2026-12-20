@@ -4,6 +4,7 @@ require_relative 'helpers'
 
 fixture 'Card Environment' do
   file '03-card-environment.tex'
+  build_timeout "1m"
   test('The PDF has four pages.') { expect(generated_pdf.pages.count).to eq(4) }
 
   test 'Card one front contains its title and both content markers only.' do

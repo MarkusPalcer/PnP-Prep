@@ -4,6 +4,7 @@ require_relative 'helpers'
 
 fixture 'Title Scaling' do
   file '41-title-scaling.tex'
+  build_timeout "1m"
   boundaries = BOUNDARIES_FOR_PAGE_SIZE.call(A6_PAGE_SIZE)
 
   test 'Short titles grow beyond 10 pt and remain height-limited with or without a reference.' do

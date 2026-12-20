@@ -4,6 +4,7 @@ require_relative 'helpers'
 
 fixture 'Empty Cards' do
   file '17-empty-cards.tex'
+  build_timeout "1m"
 
   test 'Fully empty cards from both APIs each retain their own front and back pages.' do
     expect(generated_pdf.pages.count).to eq(24)

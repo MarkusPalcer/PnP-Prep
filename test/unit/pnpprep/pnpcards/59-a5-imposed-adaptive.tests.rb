@@ -4,6 +4,7 @@ require_relative 'helpers'
 
 fixture 'A5 Imposed Adaptive Cards' do
   file '59-a5-imposed-adaptive.tex'
+  build_timeout "1m"
   a5_page = BOUNDARIES_FOR_PAGE_SIZE.call(A5_PAGE_SIZE)[:page]
 
   test 'An A5 card is output immediately while a single A6 card remains pending.' do

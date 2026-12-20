@@ -4,6 +4,7 @@ require_relative 'helpers'
 
 fixture 'Card Specific Title Scaling' do
   file '42-card-specific-title-scaling.tex'
+  build_timeout "1m"
 
   test 'Short and long titles keep per-card sizes in both orders and through both APIs.' do
     expect(generated_pdf.pages.count).to eq(8)

@@ -4,6 +4,7 @@ require_relative 'helpers'
 
 fixture 'Reference Card Sequence' do
   file '15-reference-card-sequence.tex'
+  build_timeout "1m"
   boundaries = BOUNDARIES_FOR_PAGE_SIZE.call(A6_PAGE_SIZE)
   test 'Each card has only its own reference and reference frame, never on the back.' do
     expect(generated_pdf.pages.count).to eq(18)

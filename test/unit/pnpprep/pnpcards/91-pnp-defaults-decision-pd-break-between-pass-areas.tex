@@ -1,0 +1,24 @@
+\documentclass{pnpcards}
+
+\begin{document}
+
+\begin{card}{Decision multi-pass split}
+  \vspace*{30mm}
+  \begin{decision}
+    \begin{condition}
+      Is the threshold reached?
+    \end{condition}
+    \begin{pass}[First]
+      First line one.
+    \end{pass}
+    \begin{pass}[Second]
+      Second line one.
+    \end{pass}
+    \begin{fail}[Failure]
+      \vspace*{70mm}
+      The threshold is not reached.
+    \end{fail}
+  \end{decision}
+\end{card}
+
+\end{document}

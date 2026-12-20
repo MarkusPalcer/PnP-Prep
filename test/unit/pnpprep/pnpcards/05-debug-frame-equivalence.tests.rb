@@ -4,6 +4,7 @@ require_relative 'helpers'
 
 fixture 'Debug Frame Equivalence' do
   file '05-debug-frame-equivalence.tex'
+  build_timeout "1m"
 
   test 'Normal and debug cards have identical text lines and positions.' do
     expect(generated_pdf.pages.count).to eq(16)

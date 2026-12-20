@@ -4,6 +4,7 @@ require_relative 'helpers'
 
 fixture 'Saved Verbatim Workaround' do
   file '25-saved-verbatim-workaround.tex'
+  build_timeout "1m"
 
   test 'Saved fancyvrb content with special characters renders between surrounding card text.' do
     expect(generated_pdf.pages.count).to eq(2)

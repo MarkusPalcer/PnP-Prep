@@ -20,6 +20,18 @@
 
 - For development or test tasks, read and apply [TDD](kb/semantic-anchors.md#tdd)
   and [Red-Green-Refactor](kb/semantic-anchors.md#red-green-refactor).
+- Each feature that needs its own LaTeX document requires its own `.tex`
+  fixture file under `test/`. Do not combine multiple unrelated features into a
+  single `.tex` fixture; create one `.tex` (and one matching `.tests.rb`) per
+  feature.
+
+## Documentation and Build
+
+- Use Rake to build the documentation: `rake doc` compiles the LaTeX
+  documentation in `doc/` into `out/doc/`.
+- Use Rake to clean build results: `rake clean` removes generated artifacts
+  (`.aux`, `.log`, `.pdf`, etc.) and `rake clobber` additionally removes the
+  `out/` build directory. See `Rakefile` and `rakelib/basic.rake`.
 
 ## Dependencies
 

@@ -4,6 +4,7 @@ require_relative 'helpers'
 
 fixture 'Reference Three Lines' do
   file '09-reference-three-lines.tex'
+  build_timeout "1m"
   expect_compilation_failure
   requires_log 'Package pnpcards Error: Reference exceeds two lines'
 end

@@ -4,6 +4,7 @@ require_relative 'helpers'
 
 fixture 'Reference Rendering' do
   file '08-reference-rendering.tex'
+  build_timeout "1m"
   boundaries = BOUNDARIES_FOR_PAGE_SIZE.call(A6_PAGE_SIZE)
 
   test 'Normal and debug reference cards keep their page count and front/back order.' do

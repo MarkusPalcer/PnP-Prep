@@ -4,6 +4,7 @@ require_relative 'helpers'
 
 fixture 'Reference Near Boundary' do
   file '14-reference-near-boundary.tex'
+  build_timeout "1m"
   boundaries = BOUNDARIES_FOR_PAGE_SIZE.call(A6_PAGE_SIZE)
   test('Near-width one- and two-line references compile on their own fronts.') do
     expect(generated_pdf.pages.count).to eq(4)

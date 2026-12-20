@@ -4,6 +4,7 @@ require_relative 'helpers'
 
 fixture 'A5 Geometry (Explicit)' do
   file '54-a5-geometry.tex'
+  build_timeout "1m"
   boundaries = BOUNDARIES_FOR_PAGE_SIZE.call(A5_PAGE_SIZE)
 
   test('The PDF has eight pages.') { expect(generated_pdf.pages.count).to eq(8) }

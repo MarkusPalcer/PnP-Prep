@@ -4,6 +4,7 @@ require_relative 'helpers'
 
 fixture 'Title Tiny Dimensions' do
   file '53-title-tiny-dimensions.tex'
+  build_timeout "1m"
 
   test 'A single scaled point grows to fill its nonzero dimension without arithmetic overflow.' do
     expect(generated_pdf.pages.count).to eq(4)

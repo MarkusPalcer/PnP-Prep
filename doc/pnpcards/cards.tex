@@ -38,6 +38,32 @@ Vorderseitentext
 Vorderseitentext
 \end{a6card}
 
+\paragraph{Karte mit Referenz und längerem Inhalt}
+
+\begin{Verbatim}
+\begin{a5card}[REF-001]{A5-Karte mit Referenz}
+Dieser A5-Karteninhalt ist etwas länger und zeigt,
+wie sich der Text über mehrere Zeilen verteilt.
+\end{a5card}
+\end{Verbatim}
+
+\begin{a5card}[REF-001]{A5-Karte mit Referenz}
+Dieser A5-Karteninhalt ist etwas länger und zeigt,
+wie sich der Text über mehrere Zeilen verteilt.
+\end{a5card}
+
+\paragraph{Karte ohne Referenz}
+
+\begin{Verbatim}
+\begin{a6card}{Karte ohne Referenz}
+Einfache A6-Karte ohne Referenzbereich.
+\end{a6card}
+\end{Verbatim}
+
+\begin{a6card}{Karte ohne Referenz}
+Einfache A6-Karte ohne Referenzbereich.
+\end{a6card}
+
 \subsection{Layoutabhängige \texttt{card}-Umgebung}
 
 Die Umgebung \texttt{card} ist ein Alias, der sich nach dem Layout richtet:
@@ -104,6 +130,32 @@ oder der letzte Umbruch am Ende steht.
 \verb|\Card|[Referenz]{Titel}{Inhalt} & layoutabhängige \texttt{card}-Umgebung \\
 \hline
 \end{tabularx}
+
+\subsubsection*{Beispiele}
+
+\paragraph{\texttt{\textbackslash BigCard}}
+
+\begin{Verbatim}
+\BigCard{BigCard-Titel}{Dies ist eine A5-Karte.}
+\end{Verbatim}
+
+\BigCard{BigCard-Titel}{Dies ist eine A5-Karte.}
+
+\paragraph{\texttt{\textbackslash SmallCard}}
+
+\begin{Verbatim}
+\SmallCard{SmallCard-Titel}{Dies ist eine A6-Karte.}
+\end{Verbatim}
+
+\SmallCard{SmallCard-Titel}{Dies ist eine A6-Karte.}
+
+\paragraph{\texttt{\textbackslash Card} mit Referenz}
+
+\begin{Verbatim}
+\Card[CARD-42]{Kurzform-Karte}{Layoutabhängige Karte mit Referenz.}
+\end{Verbatim}
+
+\Card[CARD-42]{Kurzform-Karte}{Layoutabhängige Karte mit Referenz.}
 
 Der optionale \emph{Referenz}-Argument kann entfallen; fehlende, leere, reine
 Leerraum- und \verb|\relax|-Referenzen gelten als nicht gesetzt.

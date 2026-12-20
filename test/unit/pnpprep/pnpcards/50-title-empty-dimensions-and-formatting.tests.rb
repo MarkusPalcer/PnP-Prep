@@ -4,6 +4,7 @@ require_relative 'helpers'
 
 fixture 'Title Empty Dimensions And Formatting' do
   file '50-title-empty-dimensions-and-formatting.tex'
+  build_timeout "1m"
 
   test 'Empty titles stay empty and one-dimensional and formatted titles scale safely.' do
     expect(generated_pdf.pages.count).to eq(10)

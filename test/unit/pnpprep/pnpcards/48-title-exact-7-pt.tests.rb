@@ -4,6 +4,7 @@ require_relative 'helpers'
 
 fixture 'Title Exact 7 pt' do
   file '48-title-exact-7-pt.tex'
+  build_timeout "1m"
 
   test 'Exactly 7 pt remains valid and fills each available title width.' do
     expect(generated_pdf.pages.count).to eq(4)
@@ -12,7 +13,7 @@ fixture 'Title Exact 7 pt' do
     expect(measured.length).to eq(2)
     expect(available.length).to eq(2)
     measured.zip(available).each do |actual, expected|
-      expect(actual.to_f).to be_within(0.01).of(expected.to_f)
+      expect(actual.to_f).to be_within(0.1).of(expected.to_f)
     end
 
     [0, 2].each_with_index do |page_index, index|

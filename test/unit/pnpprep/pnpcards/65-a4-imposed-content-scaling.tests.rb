@@ -4,6 +4,7 @@ require_relative 'helpers'
 
 fixture 'A4 Imposed Content Scaling' do
   file '65-a4-imposed-content-scaling.tex'
+  build_timeout "1m"
   expected_page_size = BOUNDARIES_FOR_PAGE_SIZE.call(width: 297, height: 210)[:page]
   card_boundaries = BOUNDARIES_FOR_PAGE_SIZE.call(A5_PAGE_SIZE)
 

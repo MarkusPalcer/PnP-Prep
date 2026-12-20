@@ -4,6 +4,7 @@ require_relative 'helpers'
 
 fixture "Page Limit Trailing Breaks" do
   file "34-page-limit-trailing-breaks.tex"
+  build_timeout "1m"
   expect_compilation_failure
   requires_log "Package pnpcards Error: Card 1"
   requires_log 'two-page limit'

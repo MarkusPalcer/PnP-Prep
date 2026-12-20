@@ -177,7 +177,10 @@
     \int_step_inline:nn { \seq_count:N #2 }
       {
         \int_compare:nNnT { ##1 } > { 1 }
-          { \pnp_struct_render_thin_separator: }
+          {
+            \pnp_struct_render_thin_separator:
+            \goodbreak
+          }
 
         \noindent
         \makebox[\l__pnp_decision_max_title_dim][r]
@@ -207,6 +210,7 @@
 \cs_new_protected:Npn \__pnp_decision_render:
   {
     \begin{center}
+      \goodbreak
       \begin{tcolorbox}[
         enhanced,
         breakable,
@@ -231,6 +235,7 @@
           {\noindent\bfseries \g__pnp_decision_condition_body_tl\par}
         \end{tcolorbox}
 
+        \nobreak
         \par\nointerlineskip\noindent\rule{\linewidth}{1.1pt}\par\nointerlineskip
 
         \begin{tcolorbox}[
@@ -246,6 +251,7 @@
             \g__pnp_decision_pass_bodies_seq
         \end{tcolorbox}
 
+        \goodbreak
         \par\nointerlineskip\noindent\rule{\linewidth}{1.1pt}\par\nointerlineskip
 
         \begin{tcolorbox}[

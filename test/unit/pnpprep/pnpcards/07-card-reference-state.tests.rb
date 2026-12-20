@@ -4,6 +4,7 @@ require_relative 'helpers'
 
 fixture 'Card Reference State' do
   file '07-card-reference-state.tex'
+  build_timeout "1m"
 
   test 'Missing, empty, whitespace-only, and relax-only references are absent.' do
     expect(log.scan(/^CARD-REFERENCE:ABSENT$/)).to eq(Array.new(5, 'CARD-REFERENCE:ABSENT'))

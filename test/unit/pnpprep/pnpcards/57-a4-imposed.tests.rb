@@ -4,6 +4,7 @@ require_relative 'helpers'
 
 fixture 'A4 Imposed Layout' do
   file '57-a4-imposed.tex'
+  build_timeout "1m"
   expected_page_size = BOUNDARIES_FOR_PAGE_SIZE.call(width: 297, height: 210)[:page]
   left_a5_slot = { left_mm: 0, right_mm: 148.5, top_mm: 0, bottom_mm: 210 }
   right_a5_slot = { left_mm: 148.5, right_mm: 297, top_mm: 0, bottom_mm: 210 }

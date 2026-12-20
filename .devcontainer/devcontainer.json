@@ -1,7 +1,9 @@
 {
   "name": "LaTeX Development",
-  "dockerFile": "Dockerfile",
-  "context": "..",
+  "dockerComposeFile": "docker-compose.yml",
+  "service": "app",
+  "workspaceFolder": "/workspace",
+  "remoteUser": "texlive",
   "updateRemoteUserUID": true,
   "features": {
     "ghcr.io/devcontainers/features/common-utils:2.7.1": {
@@ -21,7 +23,9 @@
         "DavidAnson.vscode-markdownlint",
         "ms-vscode.makefile-tools",
         "shopify.ruby-lsp",
-        "KoichiSasada.vscode-rdbg"
+        "KoichiSasada.vscode-rdbg",
+        "james-yu.latex-workshop",
+        "efoerster.texlab"
       ],
       "settings": {
         "latex-workshop.latex.tools": [
@@ -65,7 +69,8 @@
     "source=${localEnv:HOME}${localEnv:USERPROFILE}/.gitconfig,target=/home/texlive/.gitconfig,type=bind,consistency=cached",
     "source=${localEnv:HOME}${localEnv:USERPROFILE}/.junie,target=/home/texlive/.junie,type=bind,consistency=cached",
     "source=${localEnv:HOME}${localEnv:USERPROFILE}/.copilot,target=/home/texlive/.copilot,type=bind,consistency=cached",
-    "source=${localEnv:HOME}${localEnv:USERPROFILE}/.config/.kilo,target=/home/texlive/.config/.kilo,type=bind,consistency=cached"
+    "source=${localEnv:HOME}${localEnv:USERPROFILE}/.local/share/kilo,target=/home/texlive/.local/share/kilo,type=bind,consistency=cached",
+    "source=${localEnv:HOME}${localEnv:USERPROFILE}/.config/kilo,target=/home/texlive/.config/kilo,type=bind,consistency=cached"
   ],
   "runArgs": ["--security-opt", "seccomp=unconfined", "--cap-add", "SYS_ADMIN"],
   "forwardPorts": [5476, 48101],

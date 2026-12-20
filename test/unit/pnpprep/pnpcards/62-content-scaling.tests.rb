@@ -4,6 +4,7 @@ require_relative 'helpers'
 
 fixture 'Explicit Content Scaling' do
   file '62-explicit-content-scaling.tex'
+  build_timeout "1m"
   boundaries = BOUNDARIES_FOR_PAGE_SIZE.call(A6_PAGE_SIZE)
 
   test 'An explicit back side that fits at the minimum font size is rendered.' do

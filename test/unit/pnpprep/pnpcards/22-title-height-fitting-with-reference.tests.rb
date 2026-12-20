@@ -4,6 +4,7 @@ require_relative 'helpers'
 
 fixture 'Title Height Fitting With Reference' do
   file '22-title-too-high-with-reference.tex'
+  build_timeout "1m"
 
   test 'A referenced title 0.1 mm higher than its area is scaled to fit.' do
     expect(generated_pdf.pages.count).to eq(2)

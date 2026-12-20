@@ -140,6 +140,61 @@ RASTERIZED_PAGE_HAS_NONWHITE_PIXELS = lambda do |pdf_path, page_number, forbidde
   end
 end
 
+PAGE_HAS_COLOR_PIXELS = lambda do |pdf_path, page_number, target_r:, target_g:, target_b:, tolerance: 10|
+  Dir.mktmpdir('pnpcards-raster-') do |directory|
+    image_path = File.join(directory, 'page.ppm')
+    _stdout, stderr, status = Open3.capture3(
+      'gs', '-q', '-dSAFER', '-dBATCH', '-dNOPAUSE', '-sDEVICE=ppmraw', '-r300',
+      "-dFirstPage=#{page_number}", "-dLastPage=#{page_number}", "-sOutputFile=#{image_path}", pdf_path
+    )
+    raise "Ghostscript failed to rasterize PDF page #{page_number}: #{stderr}" unless status.success?
+    raise "Ghostscript did not produce a raster for PDF page #{page_number}" unless File.file?(image_path)
+
+    image = File.binread(image_path)
+    header_position = 0
+    header_tokens = []
+    header_delimiters = [9, 10, 11, 12, 13, 32, 35]
+    while header_tokens.length < 4
+      loop do
+        raise "Ghostscript produced an invalid PPM raster for PDF page #{page_number}" if header_position >= image.bytesize
+
+        byte = image.getbyte(header_position)
+        if [9, 10, 11, 12, 13, 32].include?(byte)
+          header_position += 1
+        elsif byte == 35
+          header_position += 1 while header_position < image.bytesize && ![10, 13].include?(image.getbyte(header_position))
+          raise "Ghostscript produced an invalid PPM raster for PDF page #{page_number}" if header_position >= image.bytesize
+        else
+          break
+        end
+      end
+
+      token_start = header_position
+      header_position += 1 while header_position < image.bytesize && !header_delimiters.include?(image.getbyte(header_position))
+      raise "Ghostscript produced an invalid PPM raster for PDF page #{page_number}" if token_start == header_position
+
+      header_tokens << image.byteslice(token_start, header_position - token_start)
+    end
+    unless header_tokens[0] == 'P6' && header_tokens[1].match?(/\A\d+\z/) &&
+           header_tokens[2].match?(/\A\d+\z/) && header_tokens[3] == '255'
+      raise "Ghostscript produced an invalid PPM raster for PDF page #{page_number}"
+    end
+
+    delimiter = image.getbyte(header_position)
+    raise "Ghostscript produced an invalid PPM raster for PDF page #{page_number}" unless [9, 10, 11, 12, 13, 32].include?(delimiter)
+
+    header_position += delimiter == 13 && image.getbyte(header_position + 1) == 10 ? 2 : 1
+    expected_pixel_bytes = header_tokens[1].to_i * header_tokens[2].to_i * 3
+    pixels = image.byteslice(header_position, expected_pixel_bytes)
+    raise "Ghostscript produced an incomplete PPM raster for PDF page #{page_number}" unless pixels&.bytesize == expected_pixel_bytes
+
+    pixel_bytes = pixels.bytes
+    pixel_bytes.each_slice(3).any? do |r, g, b|
+      (r - target_r).abs <= tolerance && (g - target_g).abs <= tolerance && (b - target_b).abs <= tolerance
+    end
+  end
+end
+
 PDF_TEST_TEXT_LINE = Struct.new(:text, :boundary)
 PDF_TEXT_IN_DRAW_ORDER = lambda do |page|
   processor = HexaPDF::Content::SmartTextExtractor::TextRunProcessor.new

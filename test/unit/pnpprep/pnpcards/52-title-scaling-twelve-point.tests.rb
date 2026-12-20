@@ -4,6 +4,7 @@ require_relative 'helpers'
 
 fixture 'Title Scaling Twelve Point' do
   file '52-title-scaling-twelve-point.tex'
+  build_timeout "1m"
 
   test 'The 10 pt base is independent of the document default and long text shrinks above 7 pt.' do
     expect(generated_pdf.pages.count).to eq(6)

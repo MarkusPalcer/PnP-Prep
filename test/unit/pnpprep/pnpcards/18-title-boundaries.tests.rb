@@ -4,6 +4,7 @@ require_relative 'helpers'
 
 fixture 'Title Boundaries' do
   file '18-title-boundaries.tex'
+  build_timeout "1m"
   boundaries = BOUNDARIES_FOR_PAGE_SIZE.call(A6_PAGE_SIZE)
 
   test 'Normal titles scale from one 10 pt bold line and are height-limited with or without a reference.' do

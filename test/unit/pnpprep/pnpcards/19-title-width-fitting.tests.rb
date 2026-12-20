@@ -4,6 +4,7 @@ require_relative 'helpers'
 
 fixture 'Title Width Fitting' do
   file '19-title-too-wide.tex'
+  build_timeout "1m"
   boundaries = BOUNDARIES_FOR_PAGE_SIZE.call(A6_PAGE_SIZE)
 
   test 'A title 0.1 mm wider than its area is scaled to fit.' do

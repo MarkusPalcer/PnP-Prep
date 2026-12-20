@@ -4,6 +4,7 @@ require_relative 'helpers'
 
 fixture 'Card Delegation' do
   file '06-card-delegation.tex'
+  build_timeout "1m"
 
   test 'The Card command preserves legacy calls and delegates its optional reference, title, and content.' do
     begin_marker = 'CARD-DELEGATION-BEGIN:Delegation title'

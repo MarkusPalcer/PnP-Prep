@@ -4,6 +4,7 @@ require_relative 'helpers'
 
 fixture 'Page Splitting' do
   file '01-page-splitting.tex'
+  build_timeout "1m"
 
   test 'The PDF has 6 pages' do
     expect(generated_pdf.pages.count).to eq(6)

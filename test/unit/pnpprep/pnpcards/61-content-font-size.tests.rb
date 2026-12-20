@@ -10,6 +10,7 @@ require_relative 'helpers'
 }.each do |layout, file_name|
   fixture "Content Font Size — #{layout}" do
     file file_name
+    build_timeout "1m"
 
     test 'The preamble setting is applied to card content.' do
       expect(log).to include('CARD-CONTENT-FONT-SIZE:13')

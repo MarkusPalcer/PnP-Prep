@@ -31,7 +31,8 @@ PnP-Prep/
 
 - **Rake**: `rake test` führt alle Tests aus; `rake test:<fixture>` und
   `rake test:<fixture>:<test>` führen einzelne Fixture- bzw. Faktentests aus;
-  `rake doc` baut die Doku.
+  `rake doc` baut die Doku; `rake clean` entfernt Build-Artefakte und
+  `rake clobber` entfernt zusätzlich das `out/`-Verzeichnis.
 - `gems/latextesting`: Framework für Fixture- und Testdefinitionen sowie
   LaTeX-Fixtures.
 - Definition-Dateien sind Loader; Fixtures benennen je eine `.tex`-Datei und

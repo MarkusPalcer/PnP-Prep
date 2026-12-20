@@ -4,6 +4,7 @@ require_relative 'helpers'
 
 fixture 'Title Below Minimum Height' do
   file '46-title-below-minimum-height.tex'
+  build_timeout "1m"
   expect_compilation_failure
 
   test 'The error identifies the 7 pt minimum and the vertical cause.' do

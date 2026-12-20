@@ -26,4 +26,5 @@
     \RequirePackage{pnpcards-layout-a6cards}
 \fi\fi\fi
 \RequirePackage{pnpcards-common}
+\RequirePackage{pnp-defaults}
 \pnpcards@SetupLayout

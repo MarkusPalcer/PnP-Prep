@@ -4,6 +4,7 @@ require_relative 'helpers'
 
 fixture 'Natural Overflow Formatted Title' do
   file '29-page-limit-natural-formatted-title.tex'
+  build_timeout "1m"
   expect_compilation_failure
   requires_log 'Package pnpcards Error: Card 2'
   requires_log 'two-page limit'

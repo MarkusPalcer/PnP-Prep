@@ -4,6 +4,7 @@ require_relative 'helpers'
 
 fixture 'Title Width Fitting With Reference' do
   file '20-title-too-wide-with-reference.tex'
+  build_timeout "1m"
 
   test 'A referenced title 0.1 mm wider than its area stays separate from the reference.' do
     expect(generated_pdf.pages.count).to eq(2)

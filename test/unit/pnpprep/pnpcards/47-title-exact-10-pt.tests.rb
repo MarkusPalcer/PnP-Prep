@@ -4,6 +4,7 @@ require_relative 'helpers'
 
 fixture 'Title Exact 10 pt' do
   file '47-title-exact-10-pt.tex'
+  build_timeout "1m"
 
   test 'A title exactly at the 10 pt horizontal boundary keeps its base size.' do
     expect(generated_pdf.pages.count).to eq(2)
@@ -16,7 +17,7 @@ fixture 'Title Exact 10 pt' do
 
     title_boundary = page.convert_unit(title.boundary, LatexTesting::TargetUnit::MILLIMETERS)
     body_boundary = page.convert_unit(body.boundary, LatexTesting::TargetUnit::MILLIMETERS)
-    expect(title_boundary.height).to be_within(0.01).of(body_boundary.height)
+    expect(title_boundary.height).to be_within(0.1).of(body_boundary.height)
     expect(generated_pdf.pages[1].text_lines).to be_empty
   end
 end

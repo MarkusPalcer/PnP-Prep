@@ -4,6 +4,7 @@ require_relative 'helpers'
 
 fixture 'Reference Page Splitting' do
   file '12-reference-page-splitting.tex'
+  build_timeout "1m"
   boundaries = BOUNDARIES_FOR_PAGE_SIZE.call(A6_PAGE_SIZE)
 
   test 'References remain on their own fronts for explicit and natural breaks.' do

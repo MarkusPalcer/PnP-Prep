@@ -4,6 +4,7 @@ require_relative 'helpers'
 
 fixture 'Fixed A5 Content Scaling' do
   file '66-fixed-a5-content-scaling.tex'
+  build_timeout "1m"
   boundaries = BOUNDARIES_FOR_PAGE_SIZE.call(A5_PAGE_SIZE)
 
   test 'A fixed A5 card scales its explicit back side independently.' do

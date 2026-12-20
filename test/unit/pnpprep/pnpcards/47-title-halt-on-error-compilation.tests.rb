@@ -4,6 +4,7 @@ require_relative 'helpers'
 
 fixture 'Title Halt On Error Compilation' do
   file '47-title-exact-10-pt.tex'
+  build_timeout "1m"
 
   test 'Ticket fixtures have the expected exit status with halt-on-error.' do
     positive = %w[18-title-boundaries 19-title-too-wide 20-title-too-wide-with-reference

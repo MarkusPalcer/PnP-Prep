@@ -4,6 +4,7 @@ require_relative 'helpers'
 
 fixture 'A5 Card API' do
   file '57-a5-card.tex'
+  build_timeout "1m"
   expected_page_size = BOUNDARIES_FOR_PAGE_SIZE.call(A5_PAGE_SIZE)[:page]
 
   test 'The environment, shortcut, and card alias each produce a two-sided card.' do

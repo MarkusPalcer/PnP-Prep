@@ -4,6 +4,7 @@ require_relative 'helpers'
 
 fixture 'Title Below Minimum With Reference Only' do
   file '43-title-below-minimum-reference-only.tex'
+  build_timeout "1m"
   expect_compilation_failure
   requires_log 'Card 2'
 

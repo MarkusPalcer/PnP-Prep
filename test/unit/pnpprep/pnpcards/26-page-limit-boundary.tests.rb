@@ -4,6 +4,7 @@ require_relative 'helpers'
 
 fixture 'Page Limit Boundary' do
   file '26-page-limit-boundary.tex'
+  build_timeout "1m"
   boundaries = BOUNDARIES_FOR_PAGE_SIZE.call(A6_PAGE_SIZE)
 
   test 'Exactly two pages contain all boundary markers in order.' do

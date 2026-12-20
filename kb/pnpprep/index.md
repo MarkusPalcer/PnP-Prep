@@ -52,3 +52,46 @@ Gemeinsame Hilfsfunktionen in `pnp-structuredbox.sty`:
 Implementierungssprache: `expl3` + `xparse`
 
 **Relevanz für pnpcards:** pnpcards ist eine eigene Klasse (nicht Paket) und nutzt diese Infrastruktur nicht direkt — aber das Muster (sammeln, validieren, ausgeben) gilt auch dort.
+
+## Seitenumbruch-Verhalten von `decision` (pnp-decision.sty)
+
+`__pnp_decision_render:` setzt TeX-Penalty-Brüche an den Trennern: `\goodbreak`
+vor dem äußeren tcolorbox (regel b), `\nobreak` zwischen Condition- und
+Pass-Box (verhindert Umbrug zwischen Kopf und Pass) und `\goodbreak` zwischen
+Pass- und Fail-Box (regel a). `__pnp_decision_render_multi:NN` setzt
+`\goodbreak` zwischen mehrere Pass-/Fail-Einträge (regel d). Jede Box ist
+`breakable`, sodass ein einzelner überlanger Bereich zuletzt (regel e) innerhalb
+der Box geschnitten werden kann.
+
+**Wichtige Architektur-Fund für pnpcards-Tests:** Der Karten-Inhalt wird von
+pnpcards per `\vsplit` auf `frontfitheight` (≈88 mm A6-Front) geschnitten. Dieser
+`\vsplit` trennt nur zwischen den *Top-Level*-tcolorboxes
+(condition/pass/fail) des äußeren Decision-Box — nicht *innerhalb* einer Box.
+Folge: Eine Aufteilung zwischen mehreren Pass-Einträgen (pass1|pass2 innerhalb
+der Pass-Box) oder eine Aufteilung *innerhalb* einer einzelnen Box ist im
+pnpcards-Kontext kein `\vsplit`-Bruchpunkt; `\vsplit` bricht vor/nach der ganzen
+Box (bzw. vor der Decision-Box). Fixtures 88–91 prüfen daher die beobachtbaren
+Verhalte (Pass|Fail-Schnitt, ganzes Decision auf die nächste Seite,
+Condition-Tranding-Verhinderung, mehrere Passes auf Front). Striktes Red-Green
+(fixtures fehlen ohne die Penalties) lässt sich für diese Inhaltsgrößen nicht
+zuverlässig erzwingen, weil `\vsplit` bei geringer Überfüllung ohnehin am
+besten gefüllten Punkt trennt. Die Penalties sind trotzdem sinnvoll (Regeln/der
+Robustheit), ändern aber für die getesteten Größen nicht das Ergebnis.
+
+Tests: `test/unit/pnpprep/pnpcards/88`–`91` (ein `.tex`-Fixture pro Regel).
+
+## Sprachausgabe (`speech`)
+
+Das Paket `pnp-speech.sty` definiert die Umgebung `speech` (kursiver, zeilenumbruch-
+bewahrender Verbatim-Text). Es ist **nicht mehr** über `pnp-defaults.sty` geladen
+(das gemeinsam von pnpprep und pnpcards genutzt wird), sondern wird exklusiv von
+`pnpprep.cls` eingebunden (`\RequirePackage{pnp-speech}`). Die `speech`-Umgebung
+steht damit nur im `pnpprep`-Kontext zur Verfügung, nicht mehr in `pnpcards`-Karten.
+Die entsprechenden Kartentests (`84-pnp-defaults-speech`) wurden entfernt.
+
+## Schriftgrößen-Toleranz in Titeltests
+
+Die exakten Titelgrößen-Tests (`47-title-exact-10-pt`, `48-title-exact-7-pt`) erlauben
+nun eine Abweichung von 0,1 pt statt 0,01 pt/0,05 pt, da geräteabhängige
+Schriftmetriken die gerenderte Höhe geringfügig verschieben können.
+

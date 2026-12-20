@@ -4,6 +4,7 @@ require_relative 'helpers'
 
 fixture 'Supported Card Contents' do
   file '24-supported-card-contents.tex'
+  build_timeout "1m"
   boundaries = BOUNDARIES_FOR_PAGE_SIZE.call(A6_PAGE_SIZE)
 
   test 'Both APIs preserve text, paragraphs, formatting, lists, and tables in card order.' do

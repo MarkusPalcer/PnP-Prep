@@ -1,0 +1,37 @@
+version: "3.8"
+services:
+
+  app:
+    build:
+      context: ..
+      dockerfile: .devcontainer/Dockerfile
+    volumes:
+      - ..:/workspace:cached
+    command: sleep infinity
+    depends_on:
+      - qdrant
+      - ollama
+    networks:
+      - appnet
+
+  qdrant:
+    image: qdrant/qdrant:v1.17.0
+    volumes:
+      - qdrant-data:/qdrant/storage
+    networks:
+      - appnet
+
+  ollama:
+    image: ollama/ollama:latest
+    volumes:
+      - ollama-data:/root/.ollama
+    ports:
+      - "11434:11434"
+    networks:
+      - appnet
+
+networks:
+  appnet: {}
+volumes:
+  qdrant-data:
+  ollama-data:

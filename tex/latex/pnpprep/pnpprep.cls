@@ -26,23 +26,8 @@
 \makeatother
 
 % Required Packages
-\RequirePackage[utf8]{inputenc}
-\RequirePackage[T1]{fontenc}
-\RequirePackage[ngerman]{babel}
-\RequirePackage{framed}
-\RequirePackage[dvipsnames]{xcolor}
-\RequirePackage[most]{tcolorbox}
-\RequirePackage{fancyvrb}
-\RequirePackage{xparse}
-\RequirePackage{geometry}
-
-\RequirePackage{pnp-panel}
-\RequirePackage{pnp-gm}
+\RequirePackage{pnp-defaults}
 \RequirePackage{pnp-speech}
-\RequirePackage{pnp-music}
-\RequirePackage{pnp-todo}
-\RequirePackage{pnp-decision}
-\RequirePackage{pnp-blueprint}
 
 % Seitenränder
 \geometry{
