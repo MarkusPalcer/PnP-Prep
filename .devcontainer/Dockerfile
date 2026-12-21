@@ -42,15 +42,15 @@ ENV PATH=/opt/rubies/ruby-3.3/bin:$PATH
 # Bundler matching Gemfile.lock BUNDLED WITH 4.0.22
 RUN gem install bundler -v 4.0.22
 
+COPY .devcontainer/bundle-install.sh /usr/local/bin/bundle-install
+RUN chmod +x /usr/local/bin/bundle-install
+
 WORKDIR /workspace
 COPY gems/latextesting gems/latextesting/
-
-# Install gems for the latextesting submodule first (frozen: lockfile stays untouched)
-RUN cd gems/latextesting && bundle config set frozen true && bundle install
-
-# Then install gems from the root Gemfile (frozen: lockfile stays untouched)
 COPY Gemfile Gemfile.lock ./
-RUN bundle config set frozen true && bundle install
+
+# Install gems at build time via shell script (frozen: lockfile stays untouched)
+RUN bundle-install
 
 RUN chown -R texlive:texlive /usr/local/bundle /workspace
 
