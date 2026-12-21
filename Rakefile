@@ -111,17 +111,13 @@ namespace :bundle do
   desc 'Unset frozen flag and install gems (run when Gemfile changes; commit Gemfile.lock afterward)'
   task :install do
     sh 'bundle config unset frozen'
-    sh 'bundle install'
     begin
       Dir.chdir('gems/latextesting') do
-        sh 'bundle config unset frozen'
         sh 'bundle install'
       end
+      sh 'bundle install'
     ensure
       sh 'bundle config set frozen true'
-      Dir.chdir('gems/latextesting') do
-        sh 'bundle config set frozen true'
-      end
     end
     puts 'Remember to commit the updated Gemfile.lock so docker compose build stays correct.'
   end
