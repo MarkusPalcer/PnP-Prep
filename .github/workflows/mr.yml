@@ -13,8 +13,6 @@ concurrency:
 jobs:
   mr-checks:
     runs-on: ubuntu-latest
-    container:
-      image: texlive/texlive:latest
 
     steps:
       - name: Check out repository
@@ -29,7 +27,9 @@ jobs:
           apt-get install -y --no-install-recommends \
             git build-essential libssl-dev pkg-config ghostscript \
             libreadline-dev libyaml-dev libffi-dev libgdbm-dev \
-            libncurses-dev zlib1g-dev
+            libncurses-dev zlib1g-dev \
+            texlive-latex-base texlive-latex-recommended texlive-latex-extra \
+            latexmk texlive-fonts-recommended
 
       - name: Set up Ruby
         uses: ruby/setup-ruby@v1
