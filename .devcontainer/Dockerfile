@@ -46,8 +46,9 @@ WORKDIR /workspace
 COPY Gemfile Gemfile.lock ./
 COPY gems/latextesting gems/latextesting/
 
-# Install gems at build time from the lockfile (--frozen: lockfile stays untouched)
-RUN bundle install --frozen
+# Install gems at build time from the lockfile (frozen: lockfile stays untouched)
+RUN bundle config set frozen true \
+    && bundle install
 
 RUN chown -R texlive:texlive /usr/local/bundle /workspace
 
