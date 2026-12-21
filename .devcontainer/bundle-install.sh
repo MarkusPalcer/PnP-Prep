@@ -8,7 +8,7 @@ if [ "$(id -u)" -ne 0 ]; then
 fi
 
 # Ensure the latextesting submodule is checked out
-if [ ! -d "/workspace/gems/latextesting" ] || [ ! -f "/workspace/gems/latextesting/Gemfile" ]; then
+if [ ! -d "gems/latextesting" ] || [ ! -f "gems/latextesting/Gemfile" ]; then
   echo "ERROR: Submodule gems/latextesting is not checked out" >&2
   exit 1
 fi
@@ -21,10 +21,9 @@ trap 'bundle config set frozen true' EXIT
 
 # Install gems for the latextesting submodule first
 (
-  cd /workspace/gems/latextesting
+  cd gems/latextesting
   bundle install
 )
 
 # Then install gems from the root Gemfile
-cd /workspace
 bundle install

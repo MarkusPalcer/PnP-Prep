@@ -38,6 +38,8 @@ RUN ruby_install_version=0.10.2 \
     && ruby-install --no-install-deps --install-dir /opt/rubies/ruby-3.3 ruby 3.3
 
 ENV PATH=/opt/rubies/ruby-3.3/bin:$PATH
+ENV GEM_HOME=/usr/local/bundle
+ENV PATH=$GEM_HOME/bin:$PATH
 
 # Bundler matching Gemfile.lock BUNDLED WITH 4.0.22
 RUN gem install bundler -v 4.0.22
@@ -45,14 +47,17 @@ RUN gem install bundler -v 4.0.22
 COPY .devcontainer/bundle-install.sh /usr/local/bin/bundle-install
 RUN chmod +x /usr/local/bin/bundle-install
 
-WORKDIR /workspace
+# Install gems in a separate build directory so /workspace stays clean
+WORKDIR /tmp/gem-install
 COPY gems/latextesting gems/latextesting/
 COPY Gemfile Gemfile.lock ./
 
 # Install gems at build time via shell script (frozen: lockfile stays untouched)
 RUN bundle-install
 
-RUN chown -R texlive:texlive /usr/local/bundle /workspace
+# Switch to the actual workspace directory (clean of Gemfile/gemfile.lock)
+WORKDIR /workspace
+RUN chown -R texlive:texlive /usr/local/bundle
 
 # texlab LSP server (not in ubuntu:24.04 apt; install from GitHub release)
 RUN texlab_version=5.26.0 \
