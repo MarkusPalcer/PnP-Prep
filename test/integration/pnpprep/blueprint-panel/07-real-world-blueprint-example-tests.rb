@@ -1,3 +1,4 @@
+# encoding: utf-8
 fixture "Real World Blueprint Example" do
     file "07-real-world-blueprint-example.tex"
     manual_test "Two panels are rendered."

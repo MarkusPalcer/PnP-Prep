@@ -1,6 +1,9 @@
 Layout/LineLength:
   Max: 180
 
+Style/Encoding:
+  Enabled: true
+
 AllCops:
   TargetRubyVersion: 3.3.8
 
