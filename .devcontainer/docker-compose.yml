@@ -28,6 +28,19 @@ services:
     networks:
       - appnet
 
+  ollama-init:
+    image: ollama/ollama:latest
+    networks:
+      - appnet
+    depends_on:
+      - ollama
+    environment:
+      OLLAMA_HOST: http://ollama:11434
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - "ollama pull nomic-embed-text"
+    restart: "no"   
+
 networks:
   appnet: {}
 volumes:

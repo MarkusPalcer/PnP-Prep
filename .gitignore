@@ -430,4 +430,5 @@ TSWLatexianTemp*
 
 # Local plans and worktrees
 .kilo/plans/
-.kilo/worktrees/
+.kilo/ideas/
+kilo-worktrees/

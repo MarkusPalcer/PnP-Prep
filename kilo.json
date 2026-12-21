@@ -1,12 +1,33 @@
 {
   "$schema": "https://app.kilo.ai/config.json",
   "skills": {
-    "paths": ["kb/skills"]
+    "paths": [
+      "kb/skills"
+    ]
   },
   "lsp": {
     "ruby-lsp": {
-      "command": ["ruby-lsp"],
-      "extensions": [".rb", ".rake", ".gemspec", ".erb"]
+      "command": [
+        "ruby-lsp"
+      ],
+      "extensions": [
+        ".rb",
+        ".rake",
+        ".gemspec",
+        ".erb"
+      ]
     }
+  },
+  "indexing": {
+    "provider": "ollama",
+    "ollama": {
+      "baseUrl": "http://ollama:11434"
+    },
+    "model": "nomic-embed-text",
+    "vectorStore": "qdrant",
+    "qdrant": {
+      "url": "http://qdrant:6333"
+    },
+    "enabled": true
   }
 }
