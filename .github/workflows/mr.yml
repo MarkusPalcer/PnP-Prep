@@ -13,6 +13,8 @@ concurrency:
 jobs:
   mr-checks:
     runs-on: ubuntu-latest
+    env:
+      TEXINPUTS: "${{ github.workspace }}/tex//:"
 
     steps:
       - name: Check out repository
