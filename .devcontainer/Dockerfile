@@ -38,11 +38,20 @@ RUN ruby_install_version=0.10.2 \
     && ruby-install --no-install-deps --install-dir /opt/rubies/ruby-3.3 ruby 3.3
 
 ENV PATH=/opt/rubies/ruby-3.3/bin:$PATH
+ENV GEM_HOME=/usr/local/bundle
+ENV PATH=$GEM_HOME/bin:$PATH
 
 # Bundler matching Gemfile.lock BUNDLED WITH 4.0.22
 RUN gem install bundler -v 4.0.22
 
-RUN chown -R texlive:texlive "$(ruby -e 'print Gem.dir')"
+WORKDIR /workspace
+COPY Gemfile Gemfile.lock ./
+COPY gems/latextesting gems/latextesting/
+
+# Install gems at build time so they are available without postCreateCommand
+RUN bundle install
+
+RUN chown -R texlive:texlive /usr/local/bundle /workspace
 
 # texlab LSP server (not in ubuntu:24.04 apt; install from GitHub release)
 RUN texlab_version=5.26.0 \
@@ -52,9 +61,6 @@ RUN texlab_version=5.26.0 \
     && rm -f /tmp/texlab.tar.gz /tmp/texlab
 
 RUN npm install -g @kilocode/cli
-
-WORKDIR /workspace
-COPY Gemfile Gemfile.lock ./
 
 USER texlive
 
