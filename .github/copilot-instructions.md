@@ -4,7 +4,6 @@
 
 @../kb/index.md
 @../AGENTS.md
-@../.junie/bridge.md
 
 ## Dependency management
 
