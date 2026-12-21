@@ -67,8 +67,6 @@
   },
   "mounts": [
     "source=${localEnv:HOME}${localEnv:USERPROFILE}/.gitconfig,target=/home/texlive/.gitconfig,type=bind,consistency=cached",
-    "source=${localEnv:HOME}${localEnv:USERPROFILE}/.junie,target=/home/texlive/.junie,type=bind,consistency=cached",
-    "source=${localEnv:HOME}${localEnv:USERPROFILE}/.copilot,target=/home/texlive/.copilot,type=bind,consistency=cached",
     "source=${localEnv:HOME}${localEnv:USERPROFILE}/.local/share/kilo,target=/home/texlive/.local/share/kilo,type=bind,consistency=cached",
     "source=${localEnv:HOME}${localEnv:USERPROFILE}/.local/share/kilo-uts,target=/home/texlive/.local/share/kilo-uts,type=bind,consistency=cached",
     "source=${localEnv:HOME}${localEnv:USERPROFILE}/.config/kilo,target=/home/texlive/.config/kilo,type=bind,consistency=cached"

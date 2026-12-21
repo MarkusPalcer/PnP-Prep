@@ -1,5 +1,12 @@
 {
+  "$schema": "https://app.kilo.ai/config.json",
   "skills": {
     "paths": ["kb/skills"]
+  },
+  "lsp": {
+    "ruby-lsp": {
+      "command": ["ruby-lsp"],
+      "extensions": [".rb", ".rake", ".gemspec", ".erb"]
+    }
   }
 }

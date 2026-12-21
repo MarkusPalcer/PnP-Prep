@@ -24,12 +24,9 @@ Meine Wissensdatenbank für das Projekt. Wurzel des Indexbaums.
 
 ## Konfiguration
 
-GitHub Copilot verwendet [`.github/copilot-instructions.md`](../.github/copilot-instructions.md),
-das auf diesen Index verweist und die Regeln zur Wissensbasis-Pflege enthält.
-Junie CLI liest die Projektanweisungen aus [`AGENTS.md`](../AGENTS.md). Diese Datei
-verlangt den Einstieg über diesen Index und verweist für Entwicklungs- und
-Testaufgaben auf die TDD-Anker. Eine vorhandene `.junie/AGENTS.md` hat laut
-Junie-Dokumentation Vorrang vor der Root-Anweisung.
+Kilo verwendet [`AGENTS.md`](../AGENTS.md) für die Projektanweisungen. Diese
+Datei verlangt den Einstieg über diesen Index und verweist für Entwicklungs-
+und Testaufgaben auf die TDD-Anker.
 Projektanweisungen verbessern die Auffindbarkeit und Verbindlichkeit, können
 die tatsächliche Befolgung durch einen KI-Agenten aber nicht technisch garantieren.
 Siehe [../tex/latex/pnpcards/Planung.md](../tex/latex/pnpcards/Planung.md) für die Originalplanung.
