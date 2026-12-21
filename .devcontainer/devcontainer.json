@@ -72,11 +72,9 @@
     "source=${localEnv:HOME}${localEnv:USERPROFILE}/.local/share/kilo,target=/home/texlive/.local/share/kilo,type=bind,consistency=cached",
     "source=${localEnv:HOME}${localEnv:USERPROFILE}/.config/kilo,target=/home/texlive/.config/kilo,type=bind,consistency=cached"
   ],
-  "runArgs": ["--security-opt", "seccomp=unconfined", "--cap-add", "SYS_ADMIN"],
   "forwardPorts": [5476, 48101],
   "containerEnv": {
-    "TEXMFHOME": "${containerWorkspaceFolder}",
-    "GITHUB_PERSONAL_ACCESS_TOKEN": "${localEnv:GITHUB_KILO_PAT}"
+    "TEXMFHOME": "${containerWorkspaceFolder}"
   },
   "postCreateCommand": "sudo bundle install"
 }
