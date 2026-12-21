@@ -106,3 +106,40 @@ beside the PDF with the same fixture name and a `.log` extension.
 For temporary Ruby test experiments, add a `playground` task in
 `rakelib/playground.rake`, run it through Rake, and delete the task when the
 experiment is complete.
+
+## Continuous Integration
+
+Pull requests run `.github/workflows/mr.yml` (`mr-checks` job). The job runs in
+a `texlive/texlive:latest` container on `ubuntu-latest`, checks out the
+LatexTesting submodule recursively, and installs Ruby 3.3.8 with
+`ruby/setup-ruby` (Bundler from `Gemfile.lock`, i.e. 4.0.22, with dependency
+caching). It then runs:
+
+```sh
+bundle exec rake test
+bundle exec rubocop Rakefile rakelib
+bundle exec rake doc
+```
+
+RuboCop uses the root `.rubocop.yml` and is scoped to the Rake build code
+(`Rakefile rakelib`); the LatexTesting submodule is excluded because it has its
+own CI, and the pre-existing style offenses in the LaTeX test fixtures are
+outside this lint scope. The job uploads
+everything in `out/` (test PDFs, logs, JUnit XML, and documentation PDFs) as a
+workflow artifact even when a step fails. Superseded runs for the same pull
+request are cancelled via `concurrency`.
+
+`MANUAL_TESTS` is not set in CI, so interactive manual tests are skipped. The
+LatexTesting submodule keeps its own MR workflow at
+`gems/latextesting/.github/workflows/mr.yml` for its specs, RuboCop, and VSIX
+build; the main workflow does not run those.
+
+## Submodule pin and local dependencies
+
+The LatexTesting submodule is pinned to the submodule's current main
+(`22aafc6`), which provides the `build_timeout` DSL used by the fixtures. The
+previous pin predated `build_timeout` and was not on the submodule remote, so
+CI could not check it out. The new pin adds the `chunky_png` runtime
+dependency; it is recorded in `Gemfile.lock`, but installing it locally
+requires `bundle install` (run by the devcontainer's `postCreateCommand` and
+by CI's bundler cache).
