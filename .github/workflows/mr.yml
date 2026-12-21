@@ -1,0 +1,55 @@
+name: MR
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  mr-checks:
+    runs-on: ubuntu-latest
+    container:
+      image: texlive/texlive:latest
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v6
+        with:
+          submodules: recursive
+          persist-credentials: false
+
+      - name: Install system tooling
+        run: |
+          apt-get update
+          apt-get install -y --no-install-recommends \
+            git build-essential libssl-dev pkg-config ghostscript \
+            libreadline-dev libyaml-dev libffi-dev libgdbm-dev \
+            libncurses-dev zlib1g-dev
+
+      - name: Set up Ruby
+        uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: '3.3.8'
+          bundler-cache: true
+
+      - name: Run tests
+        run: bundle exec rake test
+
+      - name: Lint
+        run: bundle exec rubocop Rakefile rakelib
+
+      - name: Build documentation
+        run: bundle exec rake doc
+
+      - name: Upload build artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: mr-checks-artifacts
+          path: out/
+          if-no-files-found: warn

@@ -6,6 +6,8 @@ Style/Encoding:
 
 AllCops:
   TargetRubyVersion: 3.3.8
+  Exclude:
+    - gems/latextesting/**/*
 
 Metrics/BlockLength:
   Enabled: false
