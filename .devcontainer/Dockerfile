@@ -1,6 +1,5 @@
 FROM ubuntu:24.04
 
-# devcontainer remoteUser (ubuntu:24.04 ships no texlive user)
 RUN groupadd -r texlive \
     && useradd -r -g texlive -m -s /bin/bash texlive \
     && mkdir -p /etc/sudoers.d \
@@ -11,7 +10,7 @@ COPY .devcontainer/apt-install.sh /usr/local/bin/apt-install
 RUN chmod +x /usr/local/bin/apt-install
 
 # Add GitHub Client repo
-RUN apt-install wget
+RUN apt-install wget ca-certificates
 RUN mkdir -p -m 755 /etc/apt/keyrings \
 	&& out=/etc/apt/keyrings/githubcli-archive-keyring.gpg \
     && wget -nv -O$out https://cli.github.com/packages/githubcli-archive-keyring.gpg \
@@ -20,17 +19,28 @@ RUN mkdir -p -m 755 /etc/apt/keyrings \
 	&& echo "deb [arch=$(dpkg --print-architecture) signed-by=/etc/apt/keyrings/githubcli-archive-keyring.gpg] https://cli.github.com/packages stable main" > /etc/apt/sources.list.d/github-cli.list
 
 # System tooling matching .github/workflows/mr.yml (ubuntu-latest runner)
-# plus devcontainer tooling (gh, nodejs, npm)
+# Note: ubuntu:24.04 noble apt does not ship ruby3.3; Ruby 3.3 is installed
+# below via ruby-install (same tool used by ruby/setup-ruby@v1 in MR pipeline)
 RUN apt-install \
 	git build-essential libssl-dev pkg-config ghostscript \
-	libreadline-dev libyaml-dev libffi-dev libgdbm-dev libncurses-dev zlib1g-dev \
+	libreadline-dev libyaml-dev libffi-dev libgdbm-dev libgmp-dev \
+	libncurses-dev zlib1g-dev \
 	texlive-latex-base texlive-latex-recommended texlive-latex-extra \
 	latexmk texlive-fonts-recommended \
-	ruby3.3 ruby3.3-dev rake \
 	gh nodejs npm
 
-# Bundler 4.x (matching Gemfile.lock BUNDLED WITH 4.0.22; apt bundler is older)
-RUN gem install bundler
+# Install ruby-install (v0.10.2) and Ruby 3.3 to match MR pipeline ruby-version: '3.3'
+RUN ruby_install_version=0.10.2 \
+    && wget -nv -O /tmp/ruby-install.tar.gz "https://github.com/postmodern/ruby-install/releases/download/v${ruby_install_version}/ruby-install-${ruby_install_version}.tar.gz" \
+    && tar -xzf /tmp/ruby-install.tar.gz -C /tmp \
+    && make -C /tmp/ruby-install-${ruby_install_version} install \
+    && rm -rf /tmp/ruby-install-${ruby_install_version} /tmp/ruby-install.tar.gz \
+    && ruby-install --no-install-deps --install-dir /opt/rubies/ruby-3.3 ruby 3.3
+
+ENV PATH=/opt/rubies/ruby-3.3/bin:$PATH
+
+# Bundler matching Gemfile.lock BUNDLED WITH 4.0.22
+RUN gem install bundler -v 4.0.22
 
 RUN chown -R texlive:texlive "$(ruby -e 'print Gem.dir')"
 
