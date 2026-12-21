@@ -1,0 +1,17 @@
+\documentclass{pnpcards}
+\makeatletter
+\let\OriginalPrepareTitle\pnpcards@PrepareTitle
+\renewcommand{\pnpcards@PrepareTitle}[1]{%
+  \begingroup
+    \setbox\pnpcards@titlebox=\hbox{%
+      \fontsize{10pt}{12pt}\selectfont\bfseries #1%
+    }%
+    \typeout{TITLE-UPSCALE-NATURAL-HEIGHT:\the\dimexpr\ht\pnpcards@titlebox+\dp\pnpcards@titlebox\relax}%
+  \endgroup
+  \OriginalPrepareTitle{#1}%
+  \typeout{TITLE-UPSCALE-SCALED-HEIGHT:\the\dimexpr\ht\pnpcards@titlebox+\dp\pnpcards@titlebox\relax}%
+}
+\makeatother
+\begin{document}
+\Card{Hi}{Body}
+\end{document}

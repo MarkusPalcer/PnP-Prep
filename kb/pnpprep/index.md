@@ -95,3 +95,29 @@ Die exakten Titelgrößen-Tests (`47-title-exact-10-pt`, `48-title-exact-7-pt`) 
 nun eine Abweichung von 0,1 pt statt 0,01 pt/0,05 pt, da geräteabhängige
 Schriftmetriken die gerenderte Höhe geringfügig verschieben können.
 
+## Titelskalierung ohne Obergrenze (`\pnpcards@ScaleTitleBox`)
+
+`\pnpcards@ScaleTitleBox` (pnpcards-common.sty:154) skaliert den Titel-Box nach
+oben und unten: Der Skalierfaktor ist `min(available_width/box_width, titleheight/box_height)`
+und wird nur *verkleinert*, bis die Box in den Titel-Bereich (15 mm hoch) passt.
+Es gibt **keine Obergrenze** bei 1×: kurze Titel werden hochskaliert, bis sie den
+Titel-Bereich ausfüllen (Gemessen: „Hi“ von 6,9 pt natürlich auf 42,68 pt =
+15 mm hochskaliert).
+
+Tests:
+- `92-title-upscale.{tex,tests.rb}`: kurzer Titel wird über seine natürliche
+  Größe hinaus hochskaliert (skalierte Höhe > natürliche Höhe, füllt den
+  Titel-Bereich).
+- Die Untergrenze von 7 pt (0,7 × 10 pt) wird bereits durch
+  `44-title-below-minimum-width` und `49-title-just-below-7-pt` abgedeckt
+  (zu langer Titel → `\pnpcards@TitleMinimumError`, Build schlägt fehl).
+
+Ausgewertete, aber nicht umgesetzte Testideen:
+- „Titel knapp über 7 pt, assertiere >= 7 pt“: **kein guter Testfall**, da kurze
+  Titel hochskaliert (auf ~42 pt) und lange Titel an den Bereichgrenzen
+  herunterskaliert werden. Eine zuverlässige Größe „knapp über 7 pt“ lässt sich
+  nicht konstruieren.
+- „Kleinster hinzugefügte Buchstabe → Build schlägt fehl, weil < 7 pt nicht
+  erlaubt“: **bereits abgedeckt** durch `44` und `49` (zu breiter Titel bei
+  0,7-facher Skalierung → Kompilierfehler).
+
