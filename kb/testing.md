@@ -110,7 +110,7 @@ experiment is complete.
 ## Continuous Integration
 
 Pull requests run `.github/workflows/mr.yml` (`mr-checks` job). The job runs on `ubuntu-latest` and installs TeX Live, Ghostscript, and Ruby
-build dependencies via apt, then installs Ruby 3.3.8 with
+build dependencies via apt, then installs Ruby 3.3.x with
 `ruby/setup-ruby` (Bundler from `Gemfile.lock`, i.e. 4.0.22, with dependency
 caching). It then runs:
 
