@@ -40,6 +40,7 @@ RUN ruby_install_version=0.10.2 \
 ENV PATH=/opt/rubies/ruby-3.3/bin:$PATH
 ENV GEM_HOME=/usr/local/bundle
 ENV PATH=$GEM_HOME/bin:$PATH
+ENV BUNDLE_FROZEN=1
 
 # Bundler matching Gemfile.lock BUNDLED WITH 4.0.22
 RUN gem install bundler -v 4.0.22
