@@ -75,7 +75,8 @@
   "runArgs": ["--security-opt", "seccomp=unconfined", "--cap-add", "SYS_ADMIN"],
   "forwardPorts": [5476, 48101],
   "containerEnv": {
-    "TEXMFHOME": "${containerWorkspaceFolder}"
+    "TEXMFHOME": "${containerWorkspaceFolder}",
+    "GITHUB_PERSONAL_ACCESS_TOKEN": "${localEnv:GITHUB_KILO_PAT}"
   },
   "postCreateCommand": "sudo bundle install"
 }
