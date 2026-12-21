@@ -429,6 +429,9 @@ TSWLatexianTemp*
 *.pdf
 
 .junie
-!.junie/
 .junie/*
 !.junie/bridge.md
+
+# Local plans and worktrees
+.kilo/plans/
+.kilo/worktrees/
