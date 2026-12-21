@@ -1,6 +1,6 @@
 ---
 name: feature-done
-description: How to determine whether a feature is complete in the pnpprep/pnpcards LaTeX project, and what to do when a final check fails. Covers the `feature-done` checklist (`rake clean`/`rake clobber`, `rake test`, `rake doc`, clean `git status`, commit/push on the feature branch), a bounded fixing cycle (up to 5 iterations per check), and when to stop and ask for guidance.
+description: How to determine whether a feature is complete in the pnpprep/pnpcards LaTeX project, and what to do when a final check fails. Covers the `feature-done` checklist (clean build via `rake clean`/`rake clobber`, `bundle exec rubocop`, `rake test`, `rake doc`, clean `git status`, commit/push on the feature branch), a bounded fixing cycle (up to 5 iterations per check), and when to stop and ask for guidance.
 ---
 
 # Feature-done checklist
@@ -9,7 +9,7 @@ Use this when you believe a feature is finished and need to decide whether it
 really is, or to drive the last fixes to green. It defines the completion
 checklist and the bounded fixing cycle. It is inspired by the build-error-resolver
 loop (fix, re-run, categorize, stop after a limit) but adapted to this Ruby/LaTeX
-project's tooling: Rake and `latexmk`, no C#/dotnet commands.
+project's tooling: Rake, RuboCop, and `latexmk`; no C#/dotnet commands.
 
 ## Completion checklist
 
@@ -19,14 +19,16 @@ are recorded in the report.
 1. **Clean build state** — `rake clean` (or `rake clobber` if generated
    artifacts or `out/` must be removed). Then rebuild from clean so no stale
    artifacts mask failures.
-2. **Tests** — `rake test`; all fixtures and integration checks must be green.
+2. **Lint** — `bundle exec rubocop` using the root `.rubocop.yml`; all Ruby
+   files must pass. If this fails, use the fixing cycle.
+3. **Tests** — `rake test`; all fixtures and integration checks must be green.
    If this fails, stop and use the fixing cycle.
-3. **Documentation** — `rake doc`; the LaTeX documentation in `doc/` must
+4. **Documentation** — `rake doc`; the LaTeX documentation in `doc/` must
    compile into `out/doc/` without errors. If this fails, use the fixing cycle.
-4. **Working tree** — `git status --short` must show only intentional changes
+5. **Working tree** — `git status --short` must show only intentional changes
    (or be clean). Untracked build output or dirty `Gemfile.lock` indicates a
    problem; clean or document it before claiming done.
-5. **Committed and pushed** — the change is committed and pushed on the feature
+6. **Committed and pushed** — the change is committed and pushed on the feature
    branch. Never commit or push on `main`; all commits/pushes go through the
    worktree on the feature branch (see the `worktrees` skill).
 
@@ -36,12 +38,13 @@ When a check fails, fix the issue and re-run **that check** (not the whole
 suite). Each fix attempt counts as one iteration.
 
 1. **Reproduce** the failing check and read the actual error (compiler log,
-   failing test, or diff).
-2. **Categorize** the failure: test/expectation, LaTeX/class/build, tooling/
-   environment, or unrelated pre-existing issue.
+   failing test, lint offense, or diff).
+2. **Categorize** the failure: test/expectation, LaTeX/class/build, lint/style,
+   tooling/environment, or unrelated pre-existing issue.
 3. **Fix** the smallest correct change. For test failures, make sure the fix
    addresses the intended behavior, not just the assertion. For LaTeX failures,
-   check the log rather than guessing.
+   check the log rather than guessing. For lint failures, fix the offense;
+   change a rule only if it is clearly wrong for this project.
 4. **Re-run** the same check. If green, continue with the next checklist item.
 5. **Repeat** up to **5 iterations** per failing check.
 
@@ -59,8 +62,8 @@ If a check is still failing after 5 iterations:
   guidelines, ask the user to run `bundle install`; do not run it yourself.
 - `rake test` may modify `Gemfile.lock`; restore it afterward if it becomes an
   unintended dirty file, since a dirty `Gemfile.lock` blocks clean checkouts.
-- There is no lint/typecheck command in this repository; `rake test` and
-  `rake doc` are the build checks.
+- Lint runs via `bundle exec rubocop` with the root `.rubocop.yml`
+  (TargetRubyVersion 3.3.8); `rake test` and `rake doc` are the build checks.
 - If a check is known-blocked by an environment problem (missing system
   binary, permissions), treat it as not green, report it, and ask for guidance
   rather than marking the feature complete.
