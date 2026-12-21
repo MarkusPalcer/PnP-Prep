@@ -26,27 +26,30 @@ Ruby toolchains and GitHub CLI (`gh`), configures the workspace extensions, and 
 `sudo bundle install` after creation to install the root bundle and local gem
 dependencies. Authenticate separately with `gh auth login` if needed.
 
-### Persisting Junie CLI data
+### Persisting Kilo account data
 
-The Dev Container bind-mounts the host's `~/.junie` at
-`/home/texlive/.junie`. Before rebuilding the existing container, stop Junie
-but keep the container running, then copy its data to the host so the mount
-does not hide it. From a host shell, identify the running container with
-`docker ps`, replace `CONTAINER_ID` below with its ID, and run:
+The Dev Container bind-mounts the host's Kilo data directories at the same
+paths inside the container: `~/.local/share/kilo-uts` (the account vault),
+`~/.local/share/kilo`, and `~/.config/kilo`. This keeps Kilo account logins,
+settings, and session data across container rebuilds and volume deletions.
+
+If the host directories do not exist, create them before rebuilding so the
+mount is owned by the container user (`texlive`, UID/GID 1000). If you need to
+move an existing Kilo installation into the container, stop Kilo but keep the
+container running, then copy its data to the host so the mount does not hide
+it. From a host shell, identify the running container with `docker ps`,
+replace `CONTAINER_ID` below with its ID, and run:
 
 ```sh
-mkdir -m 700 ~/.junie && \
-  docker cp CONTAINER_ID:/home/texlive/.junie/. ~/.junie/
+mkdir -m 700 ~/.local/share/kilo-uts && \
+  docker cp CONTAINER_ID:/home/texlive/.local/share/kilo-uts/. ~/.local/share/kilo-uts/
 ```
 
 The `mkdir` command assumes the host directory does not already exist. If it
 does, back up and reconcile its contents rather than overwriting them. The
-directory may contain credentials, settings, session history, and logs; keep it
-private and never commit it. The fallback credential file is
-`secure_credentials.json`; credentials stored in an operating-system keychain
-are not included, so reauthentication may still be necessary. The Junie CLI
-installation under `~/.local` is separate and may need to be reinstalled after
-rebuilding the container.
+directory may contain account credentials, tokens, and session data; keep it
+private and never commit it. The Kilo installation under `~/.local` is separate
+and may need to be reinstalled after rebuilding the container.
 
 ## Common Tasks
 

@@ -428,8 +428,6 @@ TSWLatexianTemp*
 
 *.pdf
 
-.junie
-
 # Local plans and worktrees
 .kilo/plans/
 .kilo/worktrees/

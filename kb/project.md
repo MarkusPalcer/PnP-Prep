@@ -56,17 +56,14 @@ PnP-Prep/
   Gemfiles in `gems/*/`.
 - In VS Code, use **Dev Containers: Reopen in Container**. The configured
   `postCreateCommand` runs `sudo bundle install` from the root Gemfile.
-- The `Gemfile` includes `ruby-lsp` as a development dependency so the VS Code
-  Ruby LSP extension can start its server from the project bundle.
-- GitHub Copilot CLI loads the project Ruby LSP configuration from
-  `.github/lsp.json`, using `ruby-lsp` for `.rb` files.
-- Copilot repository instructions include the shared `AGENTS.md`; both assistants
-  use `kb/index.md` as the knowledge-base entry point.
-- Workspace MCP servers belong in the root `.mcp.json` using the `mcpServers`
-  format. Copilot CLI loads this file; JetBrains MCP settings can use the same
-  JSON, but must be configured separately in the IDE. No Junie-specific
-  project LSP configuration is checked in; `.github/lsp.json` is Copilot's
-  project configuration.
+- The `Gemfile` includes `ruby-lsp` as a development dependency so Kilo can
+  start its LSP server from the project bundle.
+- Kilo is configured with `ruby-lsp` for `.rb`, `.rake`, `.gemspec`, and
+  `.erb` files in `kilo.json` (`lsp.ruby-lsp`).
+- Kilo repository instructions are in `AGENTS.md`, and `kb/index.md` is the
+  knowledge-base entry point.
+- MCP servers are configured in the root `kilo.json` under `mcp` using Kilo's
+  MCP format; `.mcp.json` is no longer used.
 - The Dockerfile gives the `texlive` user write access to RubyGems' global
   home, allowing it to install gems and write to the global gem cache.
 - Node.js 22 is installed as a devcontainer feature for developing, testing,
@@ -80,4 +77,6 @@ PnP-Prep/
   standalone gem and adapter development outside PnP-Prep.
 - Konfiguration in `.devcontainer/`
 - KiroCrew wird beim Start automatisch via `start-kirocrew` gestartet
-- Die Host-Konfiguration von GitHub Copilot CLI (`~/.copilot`) wird nach `/home/texlive/.copilot` eingebunden, damit Copilot im Devcontainer die Host-Einstellungen laden und Änderungen persistent speichern kann.
+- Die Host-Daten von Kilo (`~/.local/share/kilo-uts`, `~/.local/share/kilo`,
+  `~/.config/kilo`) werden im Devcontainer eingebunden, damit Konten und
+  Einstellungen über Container-Rebuilds hinweg persistieren.
