@@ -38,9 +38,6 @@ RUN ruby_install_version=0.10.2 \
     && ruby-install --no-install-deps --install-dir /opt/rubies/ruby-3.3 ruby 3.3
 
 ENV PATH=/opt/rubies/ruby-3.3/bin:$PATH
-ENV GEM_HOME=/usr/local/bundle
-ENV PATH=$GEM_HOME/bin:$PATH
-ENV BUNDLE_FROZEN=1
 
 # Bundler matching Gemfile.lock BUNDLED WITH 4.0.22
 RUN gem install bundler -v 4.0.22
@@ -49,8 +46,8 @@ WORKDIR /workspace
 COPY Gemfile Gemfile.lock ./
 COPY gems/latextesting gems/latextesting/
 
-# Install gems at build time so they are available without postCreateCommand
-RUN bundle install
+# Install gems at build time from the lockfile (--frozen: lockfile stays untouched)
+RUN bundle install --frozen
 
 RUN chown -R texlive:texlive /usr/local/bundle /workspace
 
@@ -65,8 +62,8 @@ RUN npm install -g @kilocode/cli
 
 USER texlive
 
-# Prevent bundler from ever writing to the bind-mounted Gemfile.lock at runtime.
-# Stored in ~/.bundle/config which lives in the image (not bind-mounted).
+# Prevent bundler from writing to the bind-mounted Gemfile.lock at runtime.
+# Config lives in /home/texlive/.bundle/config (image-owned, not bind-mounted).
 RUN bundle config set --global frozen true
 
 RUN mkdir -p ~/.config
