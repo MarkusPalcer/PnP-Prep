@@ -50,6 +50,9 @@ COPY gems/latextesting gems/latextesting/
 RUN bundle config set frozen true \
     && bundle install
 
+# Install gems for the latextesting submodule (frozen: lockfile stays untouched)
+RUN cd gems/latextesting && bundle config set frozen true && bundle install
+
 RUN chown -R texlive:texlive /usr/local/bundle /workspace
 
 # texlab LSP server (not in ubuntu:24.04 apt; install from GitHub release)

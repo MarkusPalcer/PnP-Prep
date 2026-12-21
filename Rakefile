@@ -112,6 +112,13 @@ namespace :bundle do
   task :install do
     sh 'bundle config unset frozen'
     sh 'bundle install'
+    begin
+      sh 'cd gems/latextesting && bundle config unset frozen'
+      sh 'cd gems/latextesting && bundle install'
+    ensure
+      sh 'bundle config set frozen true'
+      sh 'cd gems/latextesting && bundle config set frozen true'
+    end
     puts 'Remember to commit the updated Gemfile.lock so docker compose build stays correct.'
   end
 end
