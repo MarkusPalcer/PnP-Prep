@@ -42,8 +42,8 @@ PnP-Prep/
 - Testausgaben landen in `out/test/`
 - Test compiler: `latexmk -pdf -interaction=nonstopmode -shell-escape -synctex=0`
 - CI: pull requests run `.github/workflows/mr.yml`, which executes `rake test`,
-  RuboCop, and `rake doc` in a `texlive/texlive:latest` container; see
-  [Testing](testing.md#continuous-integration) for details.
+  RuboCop, and `rake doc` on `ubuntu-latest` with TeX Live installed via apt;
+  see [Testing](testing.md#continuous-integration) for details.
 
 ## Devcontainer
 
