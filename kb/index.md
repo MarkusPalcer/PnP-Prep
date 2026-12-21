@@ -11,6 +11,7 @@ Meine Wissensdatenbank für das Projekt. Wurzel des Indexbaums.
 | pnpprep | [pnpprep/index.md](pnpprep/index.md) | Bestehende Klasse und Pakete |
 | Development practices | [semantic-anchors.md](semantic-anchors.md) | TDD and Red-Green-Refactor |
 | Testing | [testing.md](testing.md) | Framework overview and repository testing practices |
+| Skills | [skills/index.md](skills/index.md) | Test-creation skill for pnpprep/pnpcards tests |
 | Offene Fragen | [open-questions.md](open-questions.md) | Unsicherheiten und TODOs |
 
 ## Schnellreferenz

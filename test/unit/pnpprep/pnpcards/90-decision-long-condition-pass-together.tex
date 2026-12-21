@@ -1,0 +1,19 @@
+\documentclass{pnpcards}
+\RequirePackage[most]{tcolorbox}
+\RequirePackage{pnp-decision}
+\begin{document}
+\begin{card}{Decision Long Condition}
+\begin{decision}
+  \begin{condition}
+  Frage: Ist der lange Weg frei und kannst du ihn in einem Zug durchziehen
+  ohne dich auszurunzen, und bleibt dabei alles sicher?
+  \end{condition}
+  \begin{pass}[Ja]
+  Der Weg ist frei und du kannst ihn in einem Zug durchziehen.
+  \end{pass}
+  \begin{fail}[Nein]
+  Der Weg ist gesperrt und du musst umkehren.
+  \end{fail}
+\end{decision}
+\end{card}
+\end{document}

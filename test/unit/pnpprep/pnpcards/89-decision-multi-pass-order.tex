@@ -1,0 +1,21 @@
+\documentclass{pnpcards}
+\RequirePackage[most]{tcolorbox}
+\RequirePackage{pnp-decision}
+\begin{document}
+\begin{card}{Decision Multi Pass}
+\begin{decision}
+  \begin{condition}
+  Frage: Ist der Weg frei?
+  \end{condition}
+  \begin{pass}[Ja]
+  Der Weg ist frei und du kannst weitergehen.
+  \end{pass}
+  \begin{pass}[Schnell]
+  Du gehst schnell vorbei und bleibst unterwegs.
+  \end{pass}
+  \begin{fail}[Nein]
+  Der Weg ist gesperrt und du musst umkehren.
+  \end{fail}
+\end{decision}
+\end{card}
+\end{document}

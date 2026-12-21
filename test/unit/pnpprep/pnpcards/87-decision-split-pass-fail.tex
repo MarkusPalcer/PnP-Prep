@@ -1,0 +1,19 @@
+\documentclass{pnpcards}
+\RequirePackage[most]{tcolorbox}
+\RequirePackage{pnp-decision}
+\begin{document}
+\begin{card}{Decision Split}
+\begin{decision}
+  \begin{condition}
+  Frage: Kommt der Zug punktlich?
+  \end{condition}
+  \begin{pass}[Ja]
+  Der Zug kommt punktlich an und die Fahrgaste konnen ihr Ziel erreichen.
+  \end{pass}
+  \begin{fail}[Nein]
+  Der Zug kommt verspetet an. Passagiere muessen Ersatzwege suchen und die
+  gesetzte Verbindung wird zu spat erreichbar, was die weitere Fahrt beeintrachtigt.
+  \end{fail}
+\end{decision}
+\end{card}
+\end{document}

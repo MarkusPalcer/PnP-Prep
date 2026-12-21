@@ -1,0 +1,28 @@
+\documentclass{pnpcards}
+\RequirePackage[most]{tcolorbox}
+\RequirePackage{pnp-decision}
+\begin{document}
+\begin{card}{Decision Too Tall}
+\begin{decision}
+  \begin{condition}
+  Frage: Kommt der Zug punktlich?
+  \end{condition}
+  \begin{pass}[Ja]
+  Der Zug kommt punktlich an und die Fahrgaste konnen ihr Ziel erreichen.
+  \end{pass}
+  \begin{fail}[Nein]
+  Der Zug kommt verspetet an. Passagiere muessen Ersatzwege suchen und die
+  gesetzte Verbindung wird zu spat erreichbar, was die weitere Fahrt beeintrachtigt.
+  Das bedeutet, dass die Reiseverspaeter insgesamt mehr Zeit brauchen als geplant.
+  Zusatzlich muessen sie sich neu orientieren und die Abfahrt des naechsten Zuges
+  abwarten, was den Gesamtablauf der Verbindung deutlich verlangert.
+  Die Verspaetung kann zu Unzufriedenheit der Reisenden fuhren und den Ruf des
+  Verkehrsunternehmens schaden, wenn sie wiederholt auftritt.
+  Im Fall von Bauteilpaufen kann die Strecke ganz gesperrt werden, sodass nur
+  Umleitungen verfugbar sind und die Fahrgaste langer warten muessen als gedacht.
+  Zudem kann die Verspaetung Kaskadeneffekte auslosen, die weitere Verbindungen
+  nach hinten drehen und die Planung der Reisenden unterbrechen.
+  \end{fail}
+\end{decision}
+\end{card}
+\end{document}

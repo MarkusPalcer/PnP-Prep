@@ -1,0 +1,23 @@
+\documentclass{pnpcards}
+\RequirePackage[most]{tcolorbox}
+\RequirePackage{pnp-decision}
+\begin{document}
+\begin{card}{Decision Multi Pass Tall}
+\begin{decision}
+  \begin{condition}
+  Frage: Ist der Weg frei und konnst du ihn schnell nehmen?
+  \end{condition}
+  \begin{pass}[Ja]
+  Der Weg ist frei und du kannst ihn schnell nehmen. Du gehst vorbei und
+  bleibst unterwegs, ohne dich auszurunden.
+  \end{pass}
+  \begin{pass}[Schnell]
+  Du gehst noch schneller vorbei und bleibst ganz unterwegs, ohne Halt zu
+  machen und ohne dich auszurunden, was die Fahrt deutlich verkurzt.
+  \end{pass}
+  \begin{fail}[Nein]
+  Der Weg ist gesperrt und du musst umkehren und eine andere Route wahlen.
+  \end{fail}
+\end{decision}
+\end{card}
+\end{document}
