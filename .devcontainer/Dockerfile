@@ -65,5 +65,9 @@ RUN npm install -g @kilocode/cli
 
 USER texlive
 
+# Prevent bundler from ever writing to the bind-mounted Gemfile.lock at runtime.
+# Stored in ~/.bundle/config which lives in the image (not bind-mounted).
+RUN bundle config set --global frozen true
+
 RUN mkdir -p ~/.config
 RUN mkdir -p ~/.local/share
