@@ -3,6 +3,7 @@ FROM ubuntu:24.04
 # devcontainer remoteUser (ubuntu:24.04 ships no texlive user)
 RUN groupadd -r texlive \
     && useradd -r -g texlive -m -s /bin/bash texlive \
+    && mkdir -p /etc/sudoers.d \
     && echo "texlive ALL=(ALL) NOPASSWD:ALL" > /etc/sudoers.d/texlive \
     && chmod 0440 /etc/sudoers.d/texlive
 
