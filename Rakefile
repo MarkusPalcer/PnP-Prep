@@ -106,3 +106,12 @@ namespace :test do
     end
   end
 end
+
+namespace :bundle do
+  desc 'Unset frozen flag and install gems (run when Gemfile changes; commit Gemfile.lock afterward)'
+  task :install do
+    sh 'bundle config unset frozen'
+    sh 'bundle install'
+    puts 'Remember to commit the updated Gemfile.lock so docker compose build stays correct.'
+  end
+end
