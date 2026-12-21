@@ -14,7 +14,7 @@
   or their scope changes. Keep entries focused on durable project knowledge,
   not one-off instructions or routine task details.
 - The knowledge-base may contain skills in its `skills` folder. If so, the file `kb/skills/index.md` contains a table of skills and when to use them
-- Use the `worktrees` skill when developing a feature: branch from `main`, create a worktree under `.kilo/worktrees/`, commit and push inside the worktree, never commit on `main`.
+- Use the `worktrees` skill when developing a feature: branch from `main`, create a worktree under `kilo-worktrees/`, commit and push inside the worktree, never commit on `main`.
 - Use the `feature-done` skill when you are done with a feature: run the completion checklist (`rake clean`/`rake clobber`, `rake test`, `rake doc`, clean `git status`, commit/push on the feature branch) and follow its bounded fixing cycle when a check fails.
 
 ## Development and Testing
