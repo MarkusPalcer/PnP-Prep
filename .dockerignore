@@ -1,0 +1,15 @@
+.git/
+test/
+tex/
+doc/
+out/
+kilo-worktrees/
+.bundle/
+*.log
+*.aux
+*.pdf
+*.toc
+*.out
+*.synctex.gz
+*.fls
+*.fdb_latexmk
