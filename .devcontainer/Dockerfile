@@ -26,7 +26,7 @@ RUN apt-install \
 	libreadline-dev libyaml-dev libffi-dev libgdbm-dev libgmp-dev \
 	libncurses-dev zlib1g-dev \
 	texlive-latex-base texlive-latex-recommended texlive-latex-extra \
-	texlive-lang-german \
+	texlive-lang-german texlive-fonts-extra cm-super \
 	latexmk texlive-fonts-recommended \
 	gh nodejs npm
 
