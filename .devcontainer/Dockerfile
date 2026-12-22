@@ -60,7 +60,10 @@ COPY Gemfile Gemfile.lock ./
 # Install gems at build time via shell script (frozen: lockfile stays untouched)
 RUN bundle-install
 
-# Switch to the actual workspace directory (clean of Gemfile/gemfile.lock)
+# Switch to the actual workspace directory (clean of Gemfile/gemfile.lock).
+# Do NOT copy Gemfile/Gemfile.lock here: at runtime the checkout is bind-mounted
+# to /workspace by docker-compose/devcontainer. Copying them into the image
+# would shadow the bind-mounted files and break the devcontainer workflow.
 WORKDIR /workspace
 RUN chown -R texlive:texlive /usr/local/bundle
 
