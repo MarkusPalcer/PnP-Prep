@@ -68,7 +68,8 @@
   "mounts": [
     "source=${localEnv:HOME}${localEnv:USERPROFILE}/.gitconfig,target=/home/texlive/.gitconfig,type=bind,consistency=cached",
     "source=${localEnv:HOME}${localEnv:USERPROFILE}/.local/share/kilo,target=/home/texlive/.local/share/kilo,type=bind,consistency=cached",
-    "source=${localEnv:HOME}${localEnv:USERPROFILE}/.config/kilo,target=/home/texlive/.config/kilo,type=bind,consistency=cached"
+    "source=${localEnv:HOME}${localEnv:USERPROFILE}/.config/kilo,target=/home/texlive/.config/kilo,type=bind,consistency=cached",
+    "source=${localEnv:HOME}${localEnv:USERPROFILE}/.config/gh-devcontainer,target=/home/texlive/.config/gh,type=bind,consistency=cached"
   ],
   "forwardPorts": [5476, 48101],
   "containerEnv": {
