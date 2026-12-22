@@ -5,6 +5,7 @@ on:
 
 permissions:
   contents: read
+  packages: write
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
@@ -17,36 +18,59 @@ jobs:
       TEXINPUTS: "${{ github.workspace }}/tex//:"
 
     steps:
-      - name: Check out repository
-        uses: actions/checkout@v6
-        with:
-          submodules: recursive
-          persist-credentials: false
+      - name: Checkout repository
+        uses: actions/checkout@v4
 
-      - name: Install system tooling
+      - name: Calculate Docker build hash
+        id: docker_hash
+        run: ruby script/docker_build_hash.rb
+
+      - name: Login to GHCR
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Check if image exists
+        id: check
         run: |
-          sudo apt-get update
-          sudo apt-get install -y --no-install-recommends \
-            git build-essential libssl-dev pkg-config ghostscript \
-            libreadline-dev libyaml-dev libffi-dev libgdbm-dev \
-            libncurses-dev zlib1g-dev \
-            texlive-latex-base texlive-latex-recommended texlive-latex-extra \
-            latexmk texlive-fonts-recommended
+          IMAGE="ghcr.io/${{ github.repository }}:build-${{ steps.docker_hash.outputs.hash }}"
 
-      - name: Set up Ruby
-        uses: ruby/setup-ruby@v1
+          if docker manifest inspect "$IMAGE" > /dev/null 2>&1; then
+            echo "exists=true" >> "$GITHUB_OUTPUT"
+            echo "Image already exists: $IMAGE"
+          else
+            echo "exists=false" >> "$GITHUB_OUTPUT"
+            echo "Image needs to be built: $IMAGE"
+          fi
+
+      - name: Build and push Docker image
+        if: steps.check.outputs.exists == 'false'
+        uses: docker/build-push-action@v6
         with:
-          ruby-version: '3.3'
-          bundler-cache: true
+          context: .
+          push: true
+          tags: ghcr.io/${{ github.repository }}:build-${{ steps.docker_hash.outputs.hash }}
+
+      - name: Pull Docker image
+        run: |
+          docker pull ghcr.io/${{ github.repository }}:build-${{ steps.docker_hash.outputs.hash }}
 
       - name: Run tests
-        run: bundle exec rake test
+        run: |
+          docker run --rm \
+            ghcr.io/${{ github.repository }}:build-${{ steps.docker_hash.outputs.hash }} \bundle exec rake test
 
       - name: Lint
-        run: bundle exec rubocop Rakefile rakelib
+        run: |
+          docker run --rm \
+            ghcr.io/${{ github.repository }}:build-${{ steps.docker_hash.outputs.hash }} \bundle exec rubocop Rakefile rakelib
 
       - name: Build documentation
-        run: bundle exec rake doc
+        run: |
+          docker run --rm \
+            ghcr.io/${{ github.repository }}:build-${{ steps.docker_hash.outputs.hash }} \bundle exec rake doc
 
       - name: Upload build artifacts
         if: always()
