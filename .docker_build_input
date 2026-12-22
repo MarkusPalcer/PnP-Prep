@@ -1,0 +1,10 @@
+.devcontainer
+
+# Minimum input from latextesting gem for bundle install
+gems/latextesting/Gemfile 
+gems/latextesting/Gemfile.lock 
+gems/latextesting/latextesting.gemspec
+
+# Our own gemfile
+Gemfile
+Gemfile.lock
