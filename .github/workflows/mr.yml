@@ -67,18 +67,24 @@ jobs:
       - name: Run tests
         run: |
           docker run --rm \
+            --user root \
+            -e HOME=/home/texlive \
             -v ${{ github.workspace }}:/workspace:cached \
             ghcr.io/${{ steps.lowercase_repo.outputs.repo }}:build-${{ steps.docker_hash.outputs.hash }} bundle exec rake test
 
       - name: Lint
         run: |
           docker run --rm \
+            --user root \
+            -e HOME=/home/texlive \
             -v ${{ github.workspace }}:/workspace:cached \
             ghcr.io/${{ steps.lowercase_repo.outputs.repo }}:build-${{ steps.docker_hash.outputs.hash }} bundle exec rubocop Rakefile rakelib
 
       - name: Build documentation
         run: |
           docker run --rm \
+            --user root \
+            -e HOME=/home/texlive \
             -v ${{ github.workspace }}:/workspace:cached \
             ghcr.io/${{ steps.lowercase_repo.outputs.repo }}:build-${{ steps.docker_hash.outputs.hash }} bundle exec rake doc
 
