@@ -33,9 +33,7 @@ RUN apt-install \
 
 # TeX Live packages (layer 3: large, changes most often)
 RUN apt-install \
-	texlive-latex-base texlive-latex-recommended texlive-latex-extra \
-	texlive-lang-german texlive-fonts-extra cm-super \
-	latexmk texlive-fonts-recommended
+	texlive-full
 
 # Install ruby-install (v0.10.2) and Ruby 3.3 to match MR pipeline ruby-version: '3.3'
 RUN ruby_install_version=0.10.2 \
