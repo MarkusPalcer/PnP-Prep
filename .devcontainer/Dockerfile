@@ -1,10 +1,10 @@
-FROM ubuntu:24.04
+FROM texlive/texlive:latest
 
-RUN groupadd -r texlive \
-    && useradd -r -g texlive -m -s /bin/bash texlive \
-    && mkdir -p /etc/sudoers.d \
-    && echo "texlive ALL=(ALL) NOPASSWD:ALL" > /etc/sudoers.d/texlive \
-    && chmod 0440 /etc/sudoers.d/texlive
+# texlive/texlive:latest is used instead of ubuntu:24.04 because selective
+# TeX Live apt packages on ubuntu produced font metric mismatches versus the
+# reference container (main branch). Installing texlive-full on ubuntu gave
+# the same result at a larger image size, so the pre-built TeX Live image is
+# the simpler and smaller choice.
 
 COPY .devcontainer/apt-install.sh /usr/local/bin/apt-install
 RUN chmod +x /usr/local/bin/apt-install
@@ -18,10 +18,9 @@ RUN mkdir -p -m 755 /etc/apt/keyrings \
 	&& mkdir -p -m 755 /etc/apt/sources.list.d \
 	&& echo "deb [arch=$(dpkg --print-architecture) signed-by=/etc/apt/keyrings/githubcli-archive-keyring.gpg] https://cli.github.com/packages stable main" > /etc/apt/sources.list.d/github-cli.list
 
-# System tooling matching .github/workflows/mr.yml (ubuntu-latest runner)
-# Note: ubuntu:24.04 noble apt does not ship ruby3.3; Ruby 3.3 is installed
-# below via ruby-install (same tool used by ruby/setup-ruby@v1 in MR pipeline)
 # System tooling + Ruby dev headers (layer 1: changes rarely)
+# texlive/texlive:latest already includes texlive-full and latexmk, so they
+# are not installed here.
 RUN apt-install \
 	git build-essential libssl-dev pkg-config ghostscript \
 	libreadline-dev libyaml-dev libffi-dev libgdbm-dev libgmp-dev \
@@ -30,11 +29,6 @@ RUN apt-install \
 # Devcontainer tooling (layer 2: changes rarely)
 RUN apt-install \
 	gh nodejs npm
-
-# TeX Live packages (layer 3: large, changes most often)
-RUN apt-install \
-	texlive-full \
-	latexmk
 
 # Install ruby-install (v0.10.2) and Ruby 3.3 to match MR pipeline ruby-version: '3.3'
 RUN ruby_install_version=0.10.2 \
@@ -56,6 +50,8 @@ COPY .devcontainer/bundle-install.sh /usr/local/bin/bundle-install
 RUN chmod +x /usr/local/bin/bundle-install
 
 # Install gems in a separate build directory so /workspace stays clean
+# Only copy the minimal latextesting files needed for bundle install
+# (the actual latextesting Ruby source comes from the bind-mounted workspace at runtime)
 WORKDIR /tmp/gem-install
 COPY gems/latextesting/Gemfile gems/latextesting/Gemfile.lock gems/latextesting/latextesting.gemspec gems/latextesting/
 COPY gems/latextesting/lib/latextesting/version.rb gems/latextesting/lib/latextesting/
