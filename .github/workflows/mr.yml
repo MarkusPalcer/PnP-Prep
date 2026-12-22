@@ -56,7 +56,7 @@ jobs:
         uses: docker/build-push-action@v6
         with:
           context: .
-          dockerfile: .devcontainer/Dockerfile
+          file: .devcontainer/Dockerfile
           push: true
           tags: ghcr.io/${{ steps.lowercase_repo.outputs.repo }}:build-${{ steps.docker_hash.outputs.hash }}
 
