@@ -21,14 +21,21 @@ RUN mkdir -p -m 755 /etc/apt/keyrings \
 # System tooling matching .github/workflows/mr.yml (ubuntu-latest runner)
 # Note: ubuntu:24.04 noble apt does not ship ruby3.3; Ruby 3.3 is installed
 # below via ruby-install (same tool used by ruby/setup-ruby@v1 in MR pipeline)
+# System tooling + Ruby dev headers (layer 1: changes rarely)
 RUN apt-install \
 	git build-essential libssl-dev pkg-config ghostscript \
 	libreadline-dev libyaml-dev libffi-dev libgdbm-dev libgmp-dev \
-	libncurses-dev zlib1g-dev \
+	libncurses-dev zlib1g-dev
+
+# Devcontainer tooling (layer 2: changes rarely)
+RUN apt-install \
+	gh nodejs npm
+
+# TeX Live packages (layer 3: large, changes most often)
+RUN apt-install \
 	texlive-latex-base texlive-latex-recommended texlive-latex-extra \
 	texlive-lang-german texlive-fonts-extra cm-super \
-	latexmk texlive-fonts-recommended \
-	gh nodejs npm
+	latexmk texlive-fonts-recommended
 
 # Install ruby-install (v0.10.2) and Ruby 3.3 to match MR pipeline ruby-version: '3.3'
 RUN ruby_install_version=0.10.2 \
