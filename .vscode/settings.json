@@ -1,5 +1,6 @@
 {
   "latextesting.projectRoot": ".",
   "latextesting.testRoot": "test",
-  "latextesting.outputDir": "out"
+  "latextesting.outputDir": "out",
+  "rubyLsp.gemPath": "/usr/local/bundle/gems/ruby-lsp-0.26.11"
 }
