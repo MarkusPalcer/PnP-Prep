@@ -50,6 +50,7 @@ RUN chmod +x /usr/local/bin/bundle-install
 # Install gems in a separate build directory so /workspace stays clean
 WORKDIR /tmp/gem-install
 COPY gems/latextesting/Gemfile gems/latextesting/Gemfile.lock gems/latextesting/latextesting.gemspec gems/latextesting/
+COPY gems/latextesting/lib/latextesting/version.rb gems/latextesting/lib/latextesting/
 COPY Gemfile Gemfile.lock ./
 
 # Install gems at build time via shell script (frozen: lockfile stays untouched)
