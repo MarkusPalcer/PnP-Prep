@@ -46,6 +46,10 @@ ENV TEXMFHOME=/workspace
 # Bundler matching Gemfile.lock BUNDLED WITH 4.0.22
 RUN gem install bundler -v 4.0.22
 
+# Ruby LSP server - must be explicitly installed so it survives container resets.
+# The VS Code extension is configured to use this via rubyLsp.gemPath in .vscode/settings.json.
+RUN gem install ruby-lsp -v 0.26.11
+
 COPY .devcontainer/bundle-install.sh /usr/local/bin/bundle-install
 RUN chmod +x /usr/local/bin/bundle-install
 
