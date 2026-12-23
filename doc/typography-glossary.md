@@ -152,3 +152,11 @@ the bottom of the title area.
   to describe the extents of a text line.
 - **Boundary**: the LatexTesting project's term for a rectangular region (left, top,
   right, bottom) used in layout assertions.
+
+## Contributing new terms
+
+When you introduce or use a new typesetting or typesetting-related term in code,
+tests, requirements, agents, or skills, add it to this glossary in the
+appropriate section (core terms, TeX box model terms, title-area terms, or
+related terminology). Use the precise, standard typesetting nomenclature defined
+here rather than informal descriptions.

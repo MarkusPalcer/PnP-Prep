@@ -148,6 +148,10 @@ descender, overshoot, bounding box, title area, title box, ascender overhead,
 descender overhead. Prefer these over informal descriptions (e.g. say "baseline"
 rather than "bottom line of text").
 
+**Glossary maintenance:** when you introduce or use a new typesetting-related
+term in a test description or fixture, add it to `doc/typography-glossary.md`
+in the appropriate section.
+
 ## Extraction caveats
 
 - The raw hexaPDF `SmartTextExtractor` (e.g. `page.text_runs`) can show phantom
