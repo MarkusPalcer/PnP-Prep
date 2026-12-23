@@ -19,7 +19,7 @@ are recorded in the report.
 1. **Clean build state** — `rake clean` (or `rake clobber` if generated
    artifacts or `out/` must be removed). Then rebuild from clean so no stale
    artifacts mask failures.
-2. **Lint** — `bundle exec rubocop Rakefile rakelib` using the root
+2. **Lint** — `rubocop Rakefile rakelib` using the root
    `.rubocop.yml`; the Rake build code must pass. The LaTeX test fixtures and
    helpers carry pre-existing style offenses and are outside this scoped lint
    (the plan's sanctioned scope); the LatexTesting submodule is excluded in
@@ -65,12 +65,10 @@ If a check is still failing after 5 iterations:
   guidelines, ask the user to run `bundle install`; do not run it yourself.
 - `rake test` may modify `Gemfile.lock`; restore it afterward if it becomes an
   unintended dirty file, since a dirty `Gemfile.lock` blocks clean checkouts.
-- Lint runs via `bundle exec rubocop Rakefile rakelib` with the root
+- Lint runs via `rubocop Rakefile rakelib` with the root
   `.rubocop.yml` (scoped to the Rake build code; see the checklist note);
   `rake test` and `rake doc` are the build checks.
-- If a check is known-blocked by an environment problem (missing system
-  binary, permissions), treat it as not green, report it, and ask for guidance
-  rather than marking the feature complete.
+- Long-running Rake tasks (`rake test`, `rake doc`) should be run in the background and monitored via logs/status.
 
 ## Anchors
 
