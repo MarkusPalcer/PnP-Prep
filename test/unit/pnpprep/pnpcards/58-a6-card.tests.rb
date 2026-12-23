@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 require_relative 'helpers'
+# requirement: REQ-59
 
 fixture 'A6 Card API' do
   file '58-a6-card.tex'

@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 require_relative 'helpers'
+# requirement: REQ-72
 
 fixture 'Adaptive Picture Card' do
   file '71-adaptive-picture-card.tex'

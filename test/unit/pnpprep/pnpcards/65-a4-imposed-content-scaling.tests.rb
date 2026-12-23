@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 require_relative 'helpers'
+# requirement: REQ-66
 
 fixture 'A4 Imposed Content Scaling' do
   file '65-a4-imposed-content-scaling.tex'

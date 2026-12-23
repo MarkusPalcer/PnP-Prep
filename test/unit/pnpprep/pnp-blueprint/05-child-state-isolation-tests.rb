@@ -1,3 +1,4 @@
+# requirement: REQ-98
 fixture "Child State Isolation" do
     file "05-child-state-isolation.tex"
     manual_test "The first parent is displayed as P1."

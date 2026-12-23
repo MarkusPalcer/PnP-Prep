@@ -1,3 +1,4 @@
+# requirement: REQ-107
 fixture 'GM Rules' do
   file '01-gm-rules.tex'
   test 'Compiles successfully' do

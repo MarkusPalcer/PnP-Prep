@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 require_relative 'helpers'
+# requirement: REQ-77
 
 fixture 'PnP-Defaults Panel Environment in pnpcards' do
   file '81-pnp-defaults-panel.tex'

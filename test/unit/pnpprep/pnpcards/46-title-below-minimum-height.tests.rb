@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 require_relative 'helpers'
+# requirement: REQ-46
 
 fixture 'Title Below Minimum Height' do
   file '46-title-below-minimum-height.tex'

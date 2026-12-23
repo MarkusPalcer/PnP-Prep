@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 require_relative 'helpers'
+# requirement: REQ-44
 
 fixture 'Title Below Minimum Width' do
   file '44-title-below-minimum-width.tex'

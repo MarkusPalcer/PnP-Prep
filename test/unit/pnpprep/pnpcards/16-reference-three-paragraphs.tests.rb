@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 require_relative 'helpers'
+# requirement: REQ-16
 
 fixture 'Reference Three Paragraphs' do
   file '16-reference-three-paragraphs.tex'

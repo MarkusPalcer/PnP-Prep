@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 require_relative 'helpers'
+# requirement: REQ-17
 
 fixture 'Empty Cards' do
   file '17-empty-cards.tex'

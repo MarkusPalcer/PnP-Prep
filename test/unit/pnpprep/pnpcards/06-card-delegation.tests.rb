@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 require_relative 'helpers'
+# requirement: REQ-06
 
 fixture 'Card Delegation' do
   file '06-card-delegation.tex'

@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 require_relative 'helpers'
+# requirement: REQ-07
 
 fixture 'Card Reference State' do
   file '07-card-reference-state.tex'

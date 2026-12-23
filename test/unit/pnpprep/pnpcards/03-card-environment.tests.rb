@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 require_relative 'helpers'
+# requirement: REQ-04
 
 fixture 'Card Environment' do
   file '03-card-environment.tex'

@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 require_relative 'helpers'
+# requirement: REQ-36
 
 fixture "Page Limit Natural Then Trailing Break" do
   file "36-page-limit-natural-then-trailing-break.tex"

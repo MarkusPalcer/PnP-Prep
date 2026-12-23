@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 require_relative 'helpers'
+# requirement: REQ-24
 
 fixture 'Supported Card Contents' do
   file '24-supported-card-contents.tex'

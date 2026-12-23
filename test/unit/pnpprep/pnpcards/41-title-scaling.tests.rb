@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 require_relative 'helpers'
+# requirement: REQ-41
 
 fixture 'Title Scaling' do
   file '41-title-scaling.tex'

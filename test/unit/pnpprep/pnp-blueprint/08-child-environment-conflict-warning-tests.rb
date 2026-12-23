@@ -1,3 +1,4 @@
+# requirement: REQ-101
 fixture "Child Environment Conflicts" do
     file "08-child-environment-conflict-warning.tex"
     manual_test "Enemy: Goblin is displayed."

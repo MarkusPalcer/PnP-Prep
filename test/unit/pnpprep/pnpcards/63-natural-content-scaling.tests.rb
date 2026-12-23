@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 require_relative 'helpers'
+# requirement: REQ-64
 
 fixture 'Natural Content Scaling' do
   file '63-natural-content-scaling.tex'

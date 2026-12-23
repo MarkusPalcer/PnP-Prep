@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 require_relative 'helpers'
+# requirement: REQ-15
 
 fixture 'Reference Card Sequence' do
   file '15-reference-card-sequence.tex'

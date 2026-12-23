@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 require_relative 'helpers'
+# requirement: REQ-05
 
 fixture 'Debug Frame Equivalence' do
   file '05-debug-frame-equivalence.tex'

@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 require_relative 'helpers'
+# requirement: REQ-11
 
 fixture 'Reference Too High' do
   file '11-reference-too-high.tex'

@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 require_relative 'helpers'
+# requirement: REQ-23
 
 fixture 'Inline Verbatim' do
   file '23-inline-verbatim.tex'

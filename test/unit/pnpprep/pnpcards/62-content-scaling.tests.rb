@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 require_relative 'helpers'
+# requirement: REQ-63
 
 fixture 'Explicit Content Scaling' do
   file '62-explicit-content-scaling.tex'

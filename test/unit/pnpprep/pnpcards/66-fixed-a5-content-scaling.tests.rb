@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 require_relative 'helpers'
+# requirement: REQ-67
 
 fixture 'Fixed A5 Content Scaling' do
   file '66-fixed-a5-content-scaling.tex'

@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 require_relative 'helpers'
+# requirement: REQ-20
 
 fixture 'Title Width Fitting With Reference' do
   file '20-title-too-wide-with-reference.tex'

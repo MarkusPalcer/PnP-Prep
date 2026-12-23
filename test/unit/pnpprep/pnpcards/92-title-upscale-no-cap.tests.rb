@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 require_relative 'helpers'
+# requirement: REQ-92
 
 fixture 'Title Upscale No Cap' do
   file '92-title-upscale-no-cap.tex'
