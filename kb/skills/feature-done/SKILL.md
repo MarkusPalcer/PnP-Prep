@@ -33,7 +33,9 @@ are recorded in the report.
    problem; clean or document it before claiming done.
 6. **Committed and pushed** — the change is committed and pushed on the feature
    branch. Never commit or push on `main`; all commits/pushes go through the
-   worktree on the feature branch (see the `worktrees` skill).
+   worktree on the feature branch (see the `worktrees` skill). Open a pull
+   request if none exists for the branch, then monitor the CI pipeline and fix
+   any failures.
 
 ## Fixing cycle
 
