@@ -108,6 +108,7 @@ Categorize every finding, using the same severity labels as the `code-review-and
 ## Skills
 
 - `code-review-and-quality` — multi-axis review framework, severity labels, verification story
+- `doc/typography-glossary.md` — typesetting nomenclature (baseline, x-height, cap height, ascender, descender, overshoot, bounding box, TeX box model terms, title-area terms); use when reviewing changes that touch title areas, content areas, or any vertical alignment.
 
 ## Composition
 

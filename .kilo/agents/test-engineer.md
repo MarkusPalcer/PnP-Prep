@@ -94,6 +94,7 @@ When analyzing test coverage:
 
 - `test-creation` — LatexTesting fixture DSL, PDF helpers, umlaut rule, pnpprep/pnpcards test patterns
 - `test-driven-development` — red-green-refactor, Arrange-Act-Assert, prove-it pattern
+- `doc/typography-glossary.md` — typesetting nomenclature (baseline, x-height, cap height, ascender, descender, overshoot, bounding box, TeX box model terms, title-area terms); use when designing tests that assert on vertical text placement within title or content areas.
 
 ## Composition
 

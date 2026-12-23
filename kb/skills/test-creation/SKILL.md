@@ -139,6 +139,15 @@ correct. Use ASCII equivalents instead (`ae`, `oe`, `ss` for ß) or plain words.
 This keeps assertions stable across extractors. (This is a fixture/assertion
 convention, not a statement about the PDF rendering.)
 
+## Typesetting terminology
+
+When writing or reviewing tests that assert on vertical text placement within a
+title area or content area, use the terms defined in
+`doc/typography-glossary.md`: baseline, x-height, cap height, ascender,
+descender, overshoot, bounding box, title area, title box, ascender overhead,
+descender overhead. Prefer these over informal descriptions (e.g. say "baseline"
+rather than "bottom line of text").
+
 ## Extraction caveats
 
 - The raw hexaPDF `SmartTextExtractor` (e.g. `page.text_runs`) can show phantom
