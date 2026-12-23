@@ -89,13 +89,13 @@ When analyzing test coverage:
 5. Mock at system boundaries (database, network), not between internal functions
 6. Every test name should read like a specification
 7. A test that never fails is as useless as a test that always fails
-8. **Glossary maintenance:** when you introduce or use a new typesetting/type-related term in a test or test description, add it to `doc/typography-glossary.md` in the appropriate section.
+8. **Glossary maintenance:** when you introduce or use a new typesetting/type-related term in a test or test description, add it to `doc/glossary/ (latex.md for LaTeX terms, typography/<term>.md for individual terms)` in the appropriate section.
 
 ## Skills
 
 - `test-creation` — LatexTesting fixture DSL, PDF helpers, umlaut rule, pnpprep/pnpcards test patterns
 - `test-driven-development` — red-green-refactor, Arrange-Act-Assert, prove-it pattern
-- `doc/typography-glossary.md` — typesetting nomenclature (baseline, x-height, cap height, ascender, descender, overshoot, bounding box, TeX box model terms, title-area terms); use when designing tests that assert on vertical text placement within title or content areas.
+- `doc/glossary/ (latex.md for LaTeX terms, typography/<term>.md for individual terms)` — typesetting nomenclature (baseline, x-height, cap height, ascender, descender, overshoot, bounding box, TeX box model terms, title-area terms); use when designing tests that assert on vertical text placement within title or content areas.
 
 ## Composition
 

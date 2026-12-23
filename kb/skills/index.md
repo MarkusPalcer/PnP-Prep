@@ -8,6 +8,7 @@
 
 ## Glossary
 
-| Document | Location | Purpose |
-|---|---|---|
-| [Typography & Glyph Metrics Glossary](../../doc/typography-glossary.md) | `doc/typography-glossary.md` | Defines typesetting nomenclature (baseline, x-height, cap height, ascender, descender, overshoot, bounding box, TeX box model terms, title-area terms) used when discussing vertical text alignment, title placement, and glyph fitting. Refer to it when writing or reviewing requirements, tests, agents, and skills that touch title areas, content areas, or any vertical alignment. |
+| Location | Purpose |
+|---|---|
+| `doc/glossary/latex.md` | LaTeX / TeX box-model terms (\\vbox, \\vtop, \\vcenter, minipage, \\raisebox, \\strut, \\topskip, \\prevdepth, fil/fill, bounding rectangle, boundary) |
+| `doc/glossary/typography/<term>.md` | Individual typography terms (baseline, x-height, cap height, ascender, descender, overshoot, stem, bowl, counter, aperture, arm, crossbar, serif, sans-serif, glyph, font-metrics, ascender-height, descent, bounding-box, leading, meanline, title-area, title-box, ascender-overhead, descender-overhead) |
