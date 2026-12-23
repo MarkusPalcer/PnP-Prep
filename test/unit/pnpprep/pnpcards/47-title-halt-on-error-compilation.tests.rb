@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 require_relative 'helpers'
+# requirement: REQ-48
 
 fixture 'Title Halt On Error Compilation' do
   file '47-title-exact-10-pt.tex'

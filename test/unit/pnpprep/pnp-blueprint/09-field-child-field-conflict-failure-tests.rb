@@ -1,3 +1,4 @@
+# requirement: REQ-102
 fixture "Child Environment Name Conflicts With A Field" do
     file "09-field-child-field-conflict-failure.tex"
     expect_compilation_failure

@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 require_relative 'helpers'
+# requirement: REQ-93
 
 fixture 'Title upscale beyond natural size' do
   file '92-title-upscale.tex'

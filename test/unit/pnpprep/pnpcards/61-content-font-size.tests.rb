@@ -2,6 +2,7 @@
 # frozen_string_literal: true
 
 require_relative 'helpers'
+# requirement: REQ-62
 
 {
   'A6 Cards' => '61-content-font-size-a6cards.tex',

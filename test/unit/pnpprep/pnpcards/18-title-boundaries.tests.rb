@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 require_relative 'helpers'
+# requirement: REQ-18
 
 fixture 'Title Boundaries' do
   file '18-title-boundaries.tex'

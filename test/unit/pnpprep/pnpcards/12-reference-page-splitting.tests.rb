@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 require_relative 'helpers'
+# requirement: REQ-12
 
 fixture 'Reference Page Splitting' do
   file '12-reference-page-splitting.tex'

@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 require_relative 'helpers'
+# requirement: REQ-27
 
 fixture 'Natural Overflow Repeated Title' do
   file '27-page-limit-natural-repeated-title.tex'

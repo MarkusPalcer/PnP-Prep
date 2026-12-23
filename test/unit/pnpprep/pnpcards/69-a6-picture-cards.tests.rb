@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 require_relative 'helpers'
+# requirement: REQ-70
 
 fixture 'A6 Picture Cards' do
   file '69-a6-picture-cards.tex'

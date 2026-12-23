@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 require_relative 'helpers'
+# requirement: REQ-57
 
 fixture 'A4 Imposed Layout' do
   file '57-a4-imposed.tex'

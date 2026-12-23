@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 require_relative 'helpers'
+# requirement: REQ-28
 
 fixture 'Natural Overflow Empty Title' do
   file '28-page-limit-natural-empty-title.tex'

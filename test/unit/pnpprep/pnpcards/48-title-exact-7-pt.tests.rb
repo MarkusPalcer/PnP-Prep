@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 require_relative 'helpers'
+# requirement: REQ-49
 
 fixture 'Title Exact 7 pt' do
   file '48-title-exact-7-pt.tex'

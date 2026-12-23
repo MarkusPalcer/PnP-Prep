@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 require_relative 'helpers'
+# requirement: REQ-53
 
 fixture 'Title Scaling Twelve Point' do
   file '52-title-scaling-twelve-point.tex'

@@ -1,4 +1,5 @@
 # frozen_string_literal: true
+# requirement: REQ-68
 
 fixture 'Configured Content Minimum' do
   file '67-configured-content-minimum.tex'

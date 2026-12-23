@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 require_relative 'helpers'
+# requirement: REQ-08
 
 fixture 'Reference Rendering' do
   file '08-reference-rendering.tex'

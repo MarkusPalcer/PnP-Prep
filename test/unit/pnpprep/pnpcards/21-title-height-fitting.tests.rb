@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 require_relative 'helpers'
+# requirement: REQ-21
 
 fixture 'Title Height Fitting' do
   file '21-title-too-high.tex'

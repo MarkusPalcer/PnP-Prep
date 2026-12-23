@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 require_relative 'helpers'
+# requirement: REQ-61
 
 fixture 'A5 Imposed Card Too Long' do
   file '60-a5-imposed-too-long.tex'

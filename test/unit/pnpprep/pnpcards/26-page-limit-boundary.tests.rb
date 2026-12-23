@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 require_relative 'helpers'
+# requirement: REQ-26
 
 fixture 'Page Limit Boundary' do
   file '26-page-limit-boundary.tex'

@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 require_relative 'helpers'
+# requirement: REQ-51
 
 fixture 'Title Empty Dimensions And Formatting' do
   file '50-title-empty-dimensions-and-formatting.tex'

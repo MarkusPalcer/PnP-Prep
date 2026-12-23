@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 require_relative 'helpers'
+# requirement: REQ-74
 
 fixture 'Picture Card Image Fit' do
   file '73-picture-card-image-fit.tex'

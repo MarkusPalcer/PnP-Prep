@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 require_relative 'helpers'
+# requirement: REQ-42
 
 fixture 'Card Specific Title Scaling' do
   file '42-card-specific-title-scaling.tex'

@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 require_relative 'helpers'
+# requirement: REQ-78
 
 fixture 'PnP-Defaults GM Environment in pnpcards' do
   file '82-pnp-defaults-gm.tex'

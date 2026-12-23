@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 require_relative 'helpers'
+# requirement: REQ-25
 
 fixture 'Saved Verbatim Workaround' do
   file '25-saved-verbatim-workaround.tex'

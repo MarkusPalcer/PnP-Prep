@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 require_relative 'helpers'
+# requirement: REQ-60
 
 fixture 'A5 Imposed Adaptive Cards' do
   file '59-a5-imposed-adaptive.tex'

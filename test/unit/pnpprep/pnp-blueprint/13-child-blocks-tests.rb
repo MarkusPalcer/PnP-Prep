@@ -1,3 +1,4 @@
+# requirement: REQ-106
 fixture "Child Blocks" do
     file "13-child-blocks.tex"
     manual_test "Parent 1 is displayed."

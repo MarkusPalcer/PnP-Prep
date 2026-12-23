@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 require_relative 'helpers'
+# requirement: REQ-31
 
 fixture 'Page Limit Shrinkable Glue' do
   file '31-page-limit-shrinkable-glue.tex'

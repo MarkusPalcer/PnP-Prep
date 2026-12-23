@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 require_relative 'helpers'
+# requirement: REQ-43
 
 fixture 'Title Below Minimum With Reference Only' do
   file '43-title-below-minimum-reference-only.tex'

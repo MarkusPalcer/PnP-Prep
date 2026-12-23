@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 require_relative 'helpers'
+# requirement: REQ-54
 
 fixture 'Title Tiny Dimensions' do
   file '53-title-tiny-dimensions.tex'

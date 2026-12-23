@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 require_relative 'helpers'
+# requirement: REQ-79
 
 fixture 'PnP-Defaults GM Note Command in pnpcards' do
   file '83-pnp-defaults-gmnote.tex'

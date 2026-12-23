@@ -1,3 +1,4 @@
+# requirement: REQ-103
 fixture "Child Environment Name Conflicts With A Command" do
     file "10-child-command-conflict-failure.tex"
     expect_compilation_failure

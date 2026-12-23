@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 require_relative 'helpers'
+# requirement: REQ-02
 
 fixture 'A6 Geometry (Implicit)' do
   file '02-a6-geometry.tex'
