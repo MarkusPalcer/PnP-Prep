@@ -74,5 +74,6 @@
   "forwardPorts": [5476, 48101],
   "containerEnv": {
     "TEXMFHOME": "${containerWorkspaceFolder}"
-  }
+  },
+  "postCreateCommand": "npm install skills && npx skills install --agent kilo"
 }
