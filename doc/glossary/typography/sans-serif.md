@@ -1,3 +1,3 @@
 # Sans serif
 
-A typeface without serifs.
+A typeface without [serifs](serif.md).

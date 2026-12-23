@@ -16,7 +16,7 @@ A TeX vertical box aligned at its top edge with respect to the surrounding conte
 ## \vcenter
 
 A TeX primitive that centers a box vertically with respect to the surrounding
-formula axis / baseline.
+formula axis / [baseline](../typography/baseline.md).
 
 ## minipage / parbox alignment
 
@@ -32,17 +32,17 @@ depth. Negative distance lowers the text. Cannot be used in vertical mode.
 ## \strut
 
 A zero-width box that forces a consistent line height and depth so that all lines
-in a paragraph share the same baseline spacing.
+in a paragraph share the same [baseline](../typography/baseline.md) spacing.
 
 ## \topskip
 
-The distance from the top of the page to the baseline of the first line of text.
+The distance from the top of the page to the [baseline](../typography/baseline.md) of the first line of text.
 Setting `\topskip=0pt` removes the automatic push-down of the first baseline.
 
 ## \prevdepth
 
 The depth of the previous line of text; used when joining boxes to avoid double
-spacing between descenders of one line and ascenders of the next.
+spacing between [descenders](../typography/descender.md) of one line and [ascenders](../typography/ascender.md) of the next.
 
 ## fil / fill
 
