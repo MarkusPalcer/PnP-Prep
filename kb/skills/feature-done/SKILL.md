@@ -5,7 +5,7 @@ description: How to determine whether a feature is complete in the pnpprep/pnpca
 
 # Feature-done checklist
 
-Use this when you believe a feature is finished and need to decide whether it
+Use this whenever a change is complete and you need to decide whether it
 really is, or to drive the last fixes to green. It defines the completion
 checklist and the bounded fixing cycle. It is inspired by the build-error-resolver
 loop (fix, re-run, categorize, stop after a limit) but adapted to this Ruby/LaTeX
