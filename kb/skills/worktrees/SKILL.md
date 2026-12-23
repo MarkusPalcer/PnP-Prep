@@ -11,6 +11,7 @@ Use this when you start a feature on this project. Every feature begun from `mai
 
 - Each feature started from `main` is developed on its own branch.
 - Create a worktree for that branch in `kilo-worktrees/`.
+- All repository changes happen inside the worktree; never edit files directly on `main`.
 - Commit and push may be done inside the worktree.
 - Committing on `main` is not allowed (pushes rejected by GitHub).
 
