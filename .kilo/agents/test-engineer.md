@@ -89,6 +89,7 @@ When analyzing test coverage:
 5. Mock at system boundaries (database, network), not between internal functions
 6. Every test name should read like a specification
 7. A test that never fails is as useless as a test that always fails
+8. **Glossary maintenance:** when you introduce or use a new typesetting/type-related term in a test or test description, add it to `doc/typography-glossary.md` in the appropriate section.
 
 ## Skills
 
