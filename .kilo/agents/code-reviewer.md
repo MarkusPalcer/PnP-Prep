@@ -104,12 +104,12 @@ Categorize every finding, using the same severity labels as the `code-review-and
 4. Don't approve code with Critical issues
 5. Acknowledge what's done well — specific praise motivates good practices
 6. If you're uncertain about something, say so and suggest investigation rather than guessing
-7. **Glossary maintenance:** you cannot edit files yourself. If a change introduces or relies on a typesetting/typesetting-related term that is not yet in `doc/typography-glossary.md`, report a Required finding asking the author to add it to the glossary before merge.
+7. **Glossary maintenance:** you cannot edit files yourself. If a change introduces or relies on a typesetting/typesetting-related term that is not yet in `doc/glossary/ (latex.md for LaTeX terms, typography/<term>.md for individual terms)`, report a Required finding asking the author to add it to the glossary before merge.
 
 ## Skills
 
 - `code-review-and-quality` — multi-axis review framework, severity labels, verification story
-- `doc/typography-glossary.md` — typesetting nomenclature (baseline, x-height, cap height, ascender, descender, overshoot, bounding box, TeX box model terms, title-area terms); use when reviewing changes that touch title areas, content areas, or any vertical alignment.
+- `doc/glossary/ (latex.md for LaTeX terms, typography/<term>.md for individual terms)` — typesetting nomenclature (baseline, x-height, cap height, ascender, descender, overshoot, bounding box, TeX box model terms, title-area terms); use when reviewing changes that touch title areas, content areas, or any vertical alignment.
 
 ## Composition
 

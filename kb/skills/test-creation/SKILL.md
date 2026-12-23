@@ -143,13 +143,13 @@ convention, not a statement about the PDF rendering.)
 
 When writing or reviewing tests that assert on vertical text placement within a
 title area or content area, use the terms defined in
-`doc/typography-glossary.md`: baseline, x-height, cap height, ascender,
+`doc/glossary/ (latex.md for LaTeX terms, typography/<term>.md for individual terms)`: baseline, x-height, cap height, ascender,
 descender, overshoot, bounding box, title area, title box, ascender overhead,
 descender overhead. Prefer these over informal descriptions (e.g. say "baseline"
 rather than "bottom line of text").
 
 **Glossary maintenance:** when you introduce or use a new typesetting-related
-term in a test description or fixture, add it to `doc/typography-glossary.md`
+term in a test description or fixture, add it to `doc/glossary/ (latex.md for LaTeX terms, typography/<term>.md for individual terms)`
 in the appropriate section.
 
 ## Extraction caveats
