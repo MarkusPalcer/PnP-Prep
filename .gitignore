@@ -432,3 +432,9 @@ TSWLatexianTemp*
 .kilo/plans/
 .kilo/ideas/
 kilo-worktrees/
+
+# npx skills
+.agents/
+
+# Node Modules
+node_modules/
