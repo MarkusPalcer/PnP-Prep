@@ -24,7 +24,7 @@ fixture 'A4 Imposed Content Scaling' do
     )
     back = PDF_TEXT_LINE_IN_AREA.call(
       generated_pdf.pages[1], 'A4-FALLBACK-SCALE-REFERENCE',
-      left_mm: 0, right_mm: 148.5, top_mm: 0, bottom_mm: 210
+      left_mm: 148.5, right_mm: 297, top_mm: 0, bottom_mm: 210
     )
     expect(front).not_to be_nil
     expect(back).not_to be_nil

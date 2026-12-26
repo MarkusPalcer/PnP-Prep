@@ -55,8 +55,8 @@
 \newcommand{\pnpcards@FlushFourImposedPairs}{%
     \ifnum\pnpcards@fourpaircount>0
         \ifnum\pnpcards@fourpaircount=1
-            \global\setbox\pnpcards@fourfronttwo=\vbox to \textheight{}%
-            \global\setbox\pnpcards@fourbacktwo=\vbox to \textheight{}%
+            \global\setbox\pnpcards@fourfronttwo=\hbox to \textwidth{\vbox to \textheight{}}%
+            \global\setbox\pnpcards@fourbacktwo=\hbox to \textwidth{\vbox to \textheight{}}%
         \fi
         \pnpcards@OutputFourImposedPage
             \pnpcards@fourfrontone\pnpcards@fourfronttwo{1}%

@@ -100,7 +100,8 @@ vollständige A5-Vorder-/Rückseitenpaare, unabhängig davon,
 ob sie von zwei imposed A6-Karten oder einer A5-Karte stammen. Jeweils zwei
 Paare werden auf A4 quer ausgegeben: vorne erstes Paar links und zweites rechts,
 auf der Rückseite zweites Paar links und erstes rechts. Ein einzelnes
-ausstehendes Paar wird am Dokumentende links ausgegeben; rechts bleibt leer.
+ausstehendes Paar wird am Dokumentende ausgegeben; seine Vorderseite steht
+links und seine Rückseite rechts, jeweils die andere Hälfte bleibt leer.
 Die graue gestrichelte Schnittführung zwischen den A5-Seiten erscheint nur auf
 der Vorderseite.
 
