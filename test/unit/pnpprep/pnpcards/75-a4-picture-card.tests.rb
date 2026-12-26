@@ -24,8 +24,8 @@ fixture 'A4 Imposed Picture Card' do
 
     expect(image.width).to be_within(0.5).of(112.5)
     expect(image.height).to be_within(0.5).of(200.0)
-    expect(image.left).to be > 0
-    expect(image.right).to be < 148.5
+    expect(image.left).to be > 148.5
+    expect(image.right).to be < 297.0
     expect(image.top).to be_within(0.5).of(5.0)
   end
 end

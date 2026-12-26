@@ -70,8 +70,9 @@ Kante umgekehrt: links die Rückseite des zweiten Paares, rechts die des ersten.
 Damit lautet die tatsächliche Seitengruppierung `{1, 3}`, `{4, 2}`. Ein
 A5-Seitenpaar kann aus zwei imposed A6-Karten oder einer einzelnen A5-Karte
 bestehen. A5-Seitenpaare werden bis zum Vorliegen eines zweiten Paares
-zurückgestellt. Ein unvollständiges letztes A4-Paar wird am Dokumentende links
-ausgegeben; die rechte Hälfte bleibt leer. Die graue, gestrichelte A5-Schnitt-
+zurückgestellt. Ein unvollständiges letztes A4-Paar wird am Dokumentende
+ausgegeben; auf der Vorderseite steht es links und auf der Rückseite rechts,
+jeweils die andere Hälfte bleibt leer. Die graue, gestrichelte A5-Schnitt-
 führung erscheint nur auf der Vorderseite.
 
 In `a5imposed` sammelt `a6card` weiterhin zwei Karten für den A5-Druckbogen.
