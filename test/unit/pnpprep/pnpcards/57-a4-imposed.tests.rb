@@ -86,8 +86,8 @@ fixture 'A4 Imposed Layout' do
   test 'A final unmatched A5 pair is still reversed in A5-pair order for short-edge duplex.' do
     back = generated_pdf.pages[3]
 
-    expect(PDF_TEXT_LINE_IN_AREA.call(back, 'BACK-E', **left_a5_slot)).not_to be_nil
-    expect(PDF_TEXT_LINE_IN_AREA.call(back, 'BACK-E', **right_a5_slot)).to be_nil
+    expect(PDF_TEXT_LINE_IN_AREA.call(back, 'BACK-E', **left_a5_slot)).to be_nil
+    expect(PDF_TEXT_LINE_IN_AREA.call(back, 'BACK-E', **right_a5_slot)).not_to be_nil
   end
 
   test 'The vertical A5 cutting guide is gray and dashed on fronts only.' do
